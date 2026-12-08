@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What if? · Rose Signals</title>
-<meta name="description" content="What if you had bought Bitcoin a year ago? Free crypto calculator by Rose Signals. Not financial advice.">
-<meta property="og:title" content="What if you had bought…? · Rose Signals">
-<meta property="og:description" content="Pick a coin, an amount and a date. See what it would be worth today. Free.">
+<title>Rose Signals Live · RSI, gold per gram, crypto calculators</title>
+<meta name="description" content="Live RSI for Bitcoin, Ethereum and Solana, gold and silver price per gram, what-if calculator and converter. Free, by Rose Signals. Not financial advice.">
+<meta property="og:title" content="Rose Signals Live">
+<meta property="og:description" content="Live RSI · gold & silver per gram · what-if calculator · converter. Free crypto tools.">
 <meta property="og:image" content="logo.png">
 <meta name="theme-color" content="#0b0710">
 <link rel="icon" href="favicon.png">
@@ -15,232 +15,560 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
-  :root{--ink:#0b0710;--plum:#22102a;--card:#1a1020;--line:#3a2440;--gold:#e8c98a;--rose:#f03e8e;--white:#f6f2ee;--muted:#a093a3;--green:#3ddc97;--red:#ff605c}
+  :root{--ink:#0b0710;--line:#3a2440;--rose:#ff2ea8;--rose2:#ff8fd0;--gold:#f0c45c;--silver:#d2d8e2;--white:#f6f2f6;
+        --muted:#a796ab;--blue:#5a9bff;--orange:#ffa02d;--mid:#7a4a72;--green:#3ddc97;--red:#ff605c}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--ink);color:var(--white);font-family:Montserrat,system-ui,sans-serif}
-  body{min-height:100vh;background:radial-gradient(900px 600px at 10% -10%,#3a1440 0%,transparent 60%),radial-gradient(900px 700px at 110% 110%,#2e1c12 0%,transparent 60%),var(--ink)}
-  .wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
-  header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-  header img{width:46px;height:46px}
-  header .b{font-weight:800;color:var(--rose);font-size:19px;line-height:1.1}
-  header .s{font-size:12.5px;color:var(--muted);font-weight:500}
-  .lang{margin-left:auto;display:flex;gap:6px}
-  .chip{border:1px solid var(--line);background:#ffffff08;color:var(--white);border-radius:999px;padding:8px 13px;font:600 14px Montserrat,sans-serif;cursor:pointer}
-  .chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-  h1{font-size:30px;line-height:1.12;margin:6px 0 4px;font-weight:900;letter-spacing:.2px}
-  .sub{color:var(--muted);font-size:14.5px;margin:0 0 18px;font-weight:500}
-  .panel{background:linear-gradient(180deg,#ffffff0a,#ffffff04);border:1px solid var(--line);border-radius:22px;padding:16px}
-  .lbl{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:4px 0 9px}
-  .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .amt{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-  .amt input{flex:1;min-width:0;background:#00000040;border:1px solid var(--line);color:var(--white);border-radius:14px;padding:12px 14px;font:800 22px Montserrat,sans-serif}
-  .amt .cur{display:flex;gap:6px}
-  .go{width:100%;border:0;border-radius:16px;padding:16px;font:800 17px Montserrat,sans-serif;background:linear-gradient(90deg,#f03e8e,#ff7aa8);color:#fff;cursor:pointer;box-shadow:0 10px 30px #f03e8e40}
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 16px 40px}
+  header{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  header img{width:44px;height:44px;filter:drop-shadow(0 0 10px #ff2ea880)}
+  header .b{font-weight:800;font-size:18px;line-height:1.1}
+  header .b span{color:var(--rose)}
+  header .s{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+  .tog{margin-left:auto;display:flex;gap:5px}
+  .chip{border:1px solid var(--line);background:#ffffff0a;color:var(--white);border-radius:999px;padding:8px 12px;font:700 13.5px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 0 14px #ff2ea860}
+  .chip.sm{padding:6px 10px;font-size:12.5px}
+  nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0 10px;margin:0 -2px;
+      background:linear-gradient(180deg,#0b0710f2 70%,#0b071000)}
+  nav button{border:1px solid var(--line);background:#160c1acc;color:var(--muted);border-radius:16px;padding:9px 2px 8px;font:700 11.5px Montserrat,sans-serif;cursor:pointer;line-height:1.25}
+  nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+  nav button.on{color:#fff;border-color:var(--rose);background:linear-gradient(180deg,#ff2ea833,#ff2ea80d);box-shadow:0 0 16px #ff2ea840 inset}
+  section{display:none}
+  section.on{display:block;animation:up .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1{font-size:26px;line-height:1.15;margin:6px 0 4px;font-weight:900}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px;font-weight:500;line-height:1.45}
+  .panel{background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid var(--line);border-radius:22px;padding:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:12px}
+  .lbl{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose2);font-weight:800;margin:2px 0 9px}
+  .row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .gauge{display:block;width:100%;max-width:360px;margin:0 auto}
+  .needle{transition:transform 1.3s cubic-bezier(.2,.9,.25,1.15);transform-origin:160px 168px}
+  .rsiv{text-align:center;margin-top:-6px}
+  .rsiv .n{font-size:56px;font-weight:900;line-height:1}
+  .rsiv .z{font-size:15px;font-weight:700;margin-top:6px}
+  .rsiv .m{font-size:12px;color:var(--muted);margin-top:6px;font-weight:500}
+  .grid6{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;font-weight:700}
+  .grid6 .h{font-size:11.5px;color:var(--muted);letter-spacing:1px;text-align:center}
+  .grid6 .c{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:#00000030;cursor:pointer;font-size:17px}
+  .grid6 .c.on{border-color:var(--rose)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px;font-weight:600}
+  .ind{border:1px solid #ff2ea866;background:#ff2ea812;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.45;margin-top:12px}
+  .cta{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:800 16px Montserrat,sans-serif;background:linear-gradient(90deg,#ff2ea8,#ff7ac6);color:#fff;cursor:pointer;
+       box-shadow:0 10px 30px #ff2ea845;text-align:center;text-decoration:none;margin-top:12px}
+  .ghost{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:700 14.5px Montserrat,sans-serif;background:#ffffff08;color:var(--white);cursor:pointer;text-align:center;margin-top:8px}
+  .metal{display:flex;gap:14px;align-items:center}
+  .coin{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 22px Montserrat,sans-serif;color:#5a3d10}
+  .coin.au{background:radial-gradient(circle at 35% 30%,#fff1b8,#f0c45c 45%,#a8761c);box-shadow:0 0 22px #f0c45c55}
+  .coin.ag{background:radial-gradient(circle at 35% 30%,#fff,#d2d8e2 45%,#7d8696);color:#3b414c;box-shadow:0 0 22px #d2d8e244}
+  .metal .nm{font-weight:800;font-size:15px}
+  .metal .g{font-weight:900;font-size:28px;line-height:1.1}
+  .metal .oz{font-size:12.5px;color:var(--muted);font-weight:600}
+  .metal .ch{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
+  .sep{height:1px;background:var(--line);margin:14px 0}
+  .inp{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .inp input,.inp select{flex:1;min-width:0;background:#00000045;border:1px solid var(--line);color:var(--white);border-radius:14px;padding:12px 13px;font:800 20px Montserrat,sans-serif}
+  .inp select{font-size:16px;flex:0 0 auto}
+  .result{font-size:34px;font-weight:900;line-height:1.1;margin:4px 0 2px;word-break:break-word}
+  .small{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5}
+  .go{width:100%;border:0;border-radius:16px;padding:15px;font:800 16px Montserrat,sans-serif;background:#ffffff14;border:1px solid var(--rose);color:#fff;cursor:pointer}
   .go:disabled{opacity:.6}
-  .res{margin-top:18px;display:none}
-  .res.show{display:block;animation:up .5s cubic-bezier(.2,.8,.2,1)}
-  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .big{font-size:48px;font-weight:900;line-height:1;margin:8px 0 6px}
-  .pct{font-size:30px;font-weight:900}
-  .meta{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.5;font-weight:500}
-  .note{color:var(--muted);font-size:12px;margin-top:10px;font-style:italic}
-  canvas#card{width:100%;height:auto;border-radius:18px;margin-top:16px;display:block;border:1px solid var(--line)}
-  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .btn{border:1px solid var(--gold);background:transparent;color:var(--white);border-radius:14px;padding:13px 10px;font:700 15px Montserrat,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
-  .btn.full{grid-column:1/-1;background:var(--gold);color:var(--ink);border-color:var(--gold)}
-  .cta{margin-top:22px;text-align:center}
-  .cta a{display:inline-block;margin-top:8px}
-  .err{color:var(--red);font-size:14px;margin-top:10px;display:none}
-  footer{color:#7d7080;font-size:11.5px;text-align:center;margin-top:26px;line-height:1.6}
-  select{background:#00000040;color:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:600 14px Montserrat,sans-serif}
+  .big{font-size:44px;font-weight:900;line-height:1;margin:8px 0 6px}
+  .pct{font-size:28px;font-weight:900}
+  .err{color:var(--red);font-size:13.5px;margin-top:10px;display:none}
+  canvas.card{width:100%;height:auto;border-radius:18px;margin-top:12px;display:none;border:1px solid var(--line)}
+  .swap{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;color:var(--white);font-size:20px;cursor:pointer}
+  .skel{opacity:.35}
+  footer{color:#8a7a8e;font-size:11.5px;text-align:center;margin-top:20px;line-height:1.6}
+  .tgbar{display:none;text-align:center;margin:4px 0 12px}
+  .tgbar a{color:var(--rose2);font-weight:700;font-size:13.5px;text-decoration:none}
 </style>
 </head>
 <body>
+<canvas id="sky"></canvas>
 <div class="wrap">
   <header>
     <img src="logo.png" alt="">
-    <div><div class="b">Rose Signals</div><div class="s" data-t="tag">free crypto tools</div></div>
-    <div class="lang"><button class="chip on" data-l="en">EN</button><button class="chip" data-l="bg">BG</button></div>
+    <div><div class="b">Rose Signals <span>Live</span></div><div class="s" data-t="tag">CRYPTO TOOLS</div></div>
+    <div class="tog">
+      <button class="chip sm" data-l="en">EN</button><button class="chip sm" data-l="bg">BG</button>
+      <button class="chip sm" data-c="usd">$</button><button class="chip sm" data-c="eur">€</button>
+    </div>
   </header>
+  <div class="tgbar" id="tgbar"><a id="tglink" href="https://t.me/RoseSignalsBG_bot?start=web" data-t="openTg">Open in Telegram →</a></div>
 
-  <h1 data-t="h1">What if you had bought…?</h1>
-  <p class="sub" data-t="sub">Pick a coin, an amount and a date. See what it would be worth today.</p>
+  <nav>
+    <button data-tab="rsi"><i>📈</i><span data-t="tRsi">RSI</span></button>
+    <button data-tab="gold"><i>🥇</i><span data-t="tGold">Gold</span></button>
+    <button data-tab="whatif"><i>🔮</i><span data-t="tWhatif">What if</span></button>
+    <button data-tab="cv"><i>💱</i><span data-t="tCv">Convert</span></button>
+  </nav>
 
-  <div class="panel">
-    <div class="lbl" data-t="coin">Coin</div>
-    <div class="row" id="coins"></div>
-    <div class="lbl" data-t="amount">Amount</div>
-    <div class="amt">
-      <input id="amount" type="number" inputmode="decimal" min="1" value="1000">
-      <div class="cur"><button class="chip on" data-c="usd">$</button><button class="chip" data-c="eur">€</button></div>
-    </div>
-    <div class="lbl" data-t="when">When</div>
-    <div class="row" id="periods"></div>
-    <button class="go" id="go" data-t="show">Show result</button>
-    <div class="err" id="err"></div>
-  </div>
-
-  <div class="res" id="res">
+  <!-- ─────────── RSI ─────────── -->
+  <section id="s-rsi">
+    <h1 data-t="rsiH">RSI right now</h1>
+    <p class="sub" data-t="rsiSub">How hard the price moved over the last 14 candles, on a 0–100 scale.</p>
     <div class="panel">
-      <div class="meta" id="line1"></div>
-      <div class="big" id="val"></div>
-      <div class="pct" id="pct"></div>
-      <div class="meta" id="line2"></div>
-      <div class="note" data-t="note">The past doesn't guarantee the future. Not investment advice.</div>
+      <div class="row" id="rsiCoins"></div>
+      <div class="row" id="rsiTfs" style="margin-bottom:4px"></div>
+      <svg class="gauge" viewBox="-16 0 352 200" id="gauge"></svg>
+      <div class="rsiv"><div class="n" id="rsiN">—</div><div class="z" id="rsiZ">&nbsp;</div><div class="m" id="rsiM">&nbsp;</div></div>
+      <div class="legend"><span><i class="dot" style="background:var(--blue)"></i><span data-t="lgLow">below 30 · “oversold”</span></span>
+        <span><i class="dot" style="background:var(--orange)"></i><span data-t="lgHigh">above 70 · “overbought”</span></span></div>
+      <div class="ind" data-t="rsiInd">RSI describes the past. It doesn't predict. Our 3-year test: “buy when RSI is below 35” lost money.</div>
     </div>
-    <canvas id="card" width="1080" height="1350"></canvas>
-    <div class="acts">
-      <button class="btn full" id="share" data-t="share">Share as image</button>
-      <button class="btn" id="dl" data-t="save">Save image</button>
-      <button class="btn" id="again" data-t="again">Try another</button>
+    <div class="panel">
+      <div class="lbl" data-t="allRsi">All six</div>
+      <div class="grid6" id="grid6"></div>
     </div>
-  </div>
+    <a class="cta" data-link="app_rsi" data-t="rsiCta">🔔 Ping me when RSI enters a zone</a>
+    <button class="ghost" data-share="rsi" data-t="shareImg">📸 Share as image</button>
+    <canvas class="card" id="card-rsi" width="1080" height="1350"></canvas>
+  </section>
 
-  <div class="cta">
-    <div class="meta" data-t="cta">Want a ping when your coins move? Alerts, watchlist & portfolio — free in Telegram.</div>
-    <a class="btn full" style="display:inline-block;padding:14px 22px" id="open" href="https://t.me/RoseSignalsBG_bot?start=web" data-t="open">Open the bot</a>
-  </div>
+  <!-- ─────────── ЗЛАТО ─────────── -->
+  <section id="s-gold">
+    <h1 data-t="goldH">Gold & silver today</h1>
+    <p class="sub" data-t="goldSub">Price per gram and per ounce.</p>
+    <div class="panel">
+      <div class="metal"><div class="coin au">Au</div>
+        <div><div class="nm" data-t="gold">Gold</div><div class="g" id="auG">—</div><div class="oz" id="auOz">&nbsp;</div></div>
+        <div class="ch" id="auCh"></div></div>
+      <div class="sep"></div>
+      <div class="metal"><div class="coin ag">Ag</div>
+        <div><div class="nm" data-t="silver">Silver</div><div class="g" id="agG">—</div><div class="oz" id="agOz">&nbsp;</div></div>
+        <div class="ch" id="agCh"></div></div>
+    </div>
+    <div class="panel">
+      <div class="lbl" data-t="howMuch">How much is it worth?</div>
+      <div class="inp"><input id="grams" type="number" inputmode="decimal" min="0" value="10"><span style="font-weight:800" data-t="g">grams</span></div>
+      <div class="row" id="metalPick"></div>
+      <div class="row" id="karats"></div>
+      <div class="result" id="gVal">—</div>
+      <div class="small" id="gNote"></div>
+    </div>
+    <div class="small" style="margin:0 4px 4px" data-t="goldNote">Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.</div>
+    <a class="cta" data-link="app_gold" data-t="goldCta">🔔 Gold price alarm in the bot</a>
+    <button class="ghost" data-share="gold" data-t="shareImg">📸 Share as image</button>
+    <canvas class="card" id="card-gold" width="1080" height="1350"></canvas>
+  </section>
 
-  <footer data-t="foot">Prices: CoinGecko (Coinbase as backup). Just maths — no trading signals, not financial advice.</footer>
+  <!-- ─────────── АМИ АКО ─────────── -->
+  <section id="s-whatif">
+    <h1 data-t="h1">What if you had bought…?</h1>
+    <p class="sub" data-t="sub">Pick a coin, an amount and a date. See what it would be worth today.</p>
+    <div class="panel">
+      <div class="lbl" data-t="coin">Coin</div>
+      <div class="row" id="coins"></div>
+      <div class="lbl" data-t="amount">Amount</div>
+      <div class="inp"><input id="amount" type="number" inputmode="decimal" min="1" value="1000"><span style="font-weight:800" id="amtCur">$</span></div>
+      <div class="lbl" data-t="when">When</div>
+      <div class="row" id="periods"></div>
+      <button class="go" id="go" data-t="show">Show result</button>
+      <div class="err" id="err"></div>
+    </div>
+    <div id="res" style="display:none">
+      <div class="panel">
+        <div class="small" id="line1"></div>
+        <div class="big" id="val"></div>
+        <div class="pct" id="pct"></div>
+        <div class="small" id="line2" style="margin-top:6px"></div>
+        <div class="small" style="font-style:italic;margin-top:8px" data-t="note">The past doesn't guarantee the future. Not investment advice.</div>
+      </div>
+      <button class="ghost" data-share="whatif" data-t="shareImg">📸 Share as image</button>
+      <canvas class="card" id="card-whatif" width="1080" height="1350"></canvas>
+    </div>
+    <a class="cta" data-link="app_whatif" data-t="wiCta">🔮 More coins & dates in the bot</a>
+  </section>
+
+  <!-- ─────────── КОНВЕРТОР ─────────── -->
+  <section id="s-cv">
+    <h1 data-t="cvH">Converter</h1>
+    <p class="sub" data-t="cvSub">Crypto ↔ dollars, euros, gold. Live prices.</p>
+    <div class="panel">
+      <div class="inp"><input id="cvAmt" type="number" inputmode="decimal" min="0" value="1"><select id="cvFrom"></select></div>
+      <div class="inp" style="justify-content:center"><button class="swap" id="cvSwap">⇅</button></div>
+      <div class="inp"><select id="cvTo" style="flex:1"></select></div>
+      <div class="result" id="cvRes">—</div>
+      <div class="small" id="cvUnit"></div>
+      <div class="row" style="margin:12px 0 0" id="cvQuick"></div>
+    </div>
+    <a class="cta" data-link="app_cv" data-t="cvCta">💱 200+ coins in the bot</a>
+  </section>
+
+  <footer data-t="foot">Prices: CoinGecko and Coinbase. Information and tools — no trading signals, not financial advice.</footer>
 </div>
 
 <script>
-const T = {
-  en:{tag:"free crypto tools",h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
-      note:"The past doesn't guarantee the future. Not investment advice.",share:"Share as image",save:"Save image",again:"Try another",
-      cta:"Want a ping when your coins move? Alerts, watchlist & portfolio — free in Telegram.",open:"Open the bot",
-      foot:"Prices: CoinGecko (Coinbase as backup). Just maths — no trading signals, not financial advice.",
-      p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"}, ago:"ago",
-      line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`, line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
-      loading:"Loading prices…", err:"Couldn't load prices right now. Please try again in a minute.",
-      cardTitle:"What if you had bought…?", cardLine:(a,s,d)=>`${a} in ${s} on ${d}`, cardWorth:"would be worth today:",
-      scan:"Scan the QR code or open:", free:"free • English & Bulgarian", shareText:"What if you had bought…? Try it free:" },
-  bg:{tag:"безплатни крипто инструменти",h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
-      note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",share:"Сподели като картинка",save:"Запази картинката",again:"Пробвай друго",
-      cta:"Искаш съобщение, когато монетите ти се движат? Аларми, Watchlist и портфейл — безплатно в Telegram.",open:"Отвори бота",
-      foot:"Цени: CoinGecko (резервно Coinbase). Само сметка — без сигнали за търговия, не е финансов съвет.",
-      p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"}, ago:"назад",
-      line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`, line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
-      loading:"Зареждам цените…", err:"Не успях да заредя цените. Опитай пак след минута.",
-      cardTitle:"Ами ако беше купил…?", cardLine:(a,s,d)=>`${a} в ${s} на ${d}`, cardWorth:"днес щяха да струват:",
-      scan:"Сканирай QR кода или отвори:", free:"безплатно • на български и английски", shareText:"Ами ако беше купил…? Пробвай безплатно:" }
+/* ═══════════ Тексто ═══════════ */
+const T={
+ en:{tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
+  rsiH:"RSI right now",rsiSub:"How hard the price moved over the last 14 candles, on a 0–100 scale.",
+  lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"All six",
+  rsiInd:"RSI describes the past. It doesn't predict. Our 3-year test: “buy when RSI is below 35” lost money.",
+  rsiCta:"🔔 Ping me when RSI enters a zone",shareImg:"📸 Share as image",
+  zLow:"In the blue zone — below 30",zHigh:"In the orange zone — above 70",zMid:"Between 30 and 70 — nothing unusual",
+  closed:(d)=>`Last closed ${d} candle · Coinbase`,loading:"Loading…",err:"Couldn't load prices right now. Try again in a minute.",
+  goldH:"Gold & silver today",goldSub:"Price per gram and per ounce.",gold:"Gold",silver:"Silver",perG:"/ gram",
+  oz:(p)=>`1 ounce (31.1 g): ${p}`,howMuch:"How much is it worth?",g:"grams",
+  karatNote:(k,p)=>`${k} = ${p}% pure gold. Metal value only — shops add workmanship.`,
+  goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
+  goldCta:"🔔 Gold price alarm in the bot",h24:"24h",
+  h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
+  note:"The past doesn't guarantee the future. Not investment advice.",wiCta:"🔮 More coins & dates in the bot",
+  p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"},
+  line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`,line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
+  cvH:"Converter",cvSub:"Crypto ↔ dollars, euros, gold. Live prices.",cvCta:"💱 200+ coins in the bot",
+  foot:"Prices: CoinGecko and Coinbase. Information and tools — no trading signals, not financial advice.",
+  cRsiT:"RSI(14) right now",cGoldT:"Gold & silver today",cWiT:"What if you had bought…?",cWorth:"would be worth today:",
+  cInd:"An indicator, not a buy or sell signal.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
+  shareRsi:"Live RSI for BTC, ETH and SOL — free:",shareGold:"Gold & silver price per gram — free:",shareWi:"What if you had bought…? Try it free:"},
+ bg:{tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
+  rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
+  lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"Всичките шест",
+  rsiInd:"RSI описва миналото. Не предсказва. Нашият тест за 3 години: „купи при RSI под 35“ губи пари.",
+  rsiCta:"🔔 Пиши ми, когато RSI влезе в зона",shareImg:"📸 Сподели като картинка",
+  zLow:"В синята зона — под 30",zHigh:"В оранжевата зона — над 70",zMid:"Между 30 и 70 — нищо необичайно",
+  closed:(d)=>`Последна затворена свещ ${d} · Coinbase`,loading:"Зареждам…",err:"Не успях да заредя цените. Опитай пак след минута.",
+  goldH:"Злато и сребро днес",goldSub:"Цена на грам и на унция.",gold:"Злато",silver:"Сребро",perG:"/ грам",
+  oz:(p)=>`1 унция (31.1 г): ${p}`,howMuch:"Колко струва?",g:"грама",
+  karatNote:(k,p)=>`${k} = ${p}% чисто злато. Само стойността на метала — бижутата струват повече заради изработката.`,
+  goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
+  goldCta:"🔔 Аларма за цената на златото",h24:"24ч",
+  h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
+  note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",wiCta:"🔮 Още монети и дати в бота",
+  p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"},
+  line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`,line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
+  cvH:"Конвертор",cvSub:"Крипто ↔ долари, евро, злато. Цени на живо.",cvCta:"💱 200+ монети в бота",
+  foot:"Цени: CoinGecko и Coinbase. Информация и инструменти — без сигнали за търговия, не е финансов съвет.",
+  cRsiT:"RSI(14) в момента",cGoldT:"Злато и сребро днес",cWiT:"Ами ако беше купил…?",cWorth:"днес щяха да струват:",
+  cInd:"Индикатор, не сигнал за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
+  shareRsi:"RSI на живо за BTC, ETH и SOL — безплатно:",shareGold:"Цена на златото и среброто на грам — безплатно:",shareWi:"Ами ако беше купил…? Пробвай безплатно:"}
 };
+const BOT="https://t.me/RoseSignalsBG_bot";
+const OZ_G=31.1034768;
+const RSI_COINS=["BTC","ETH","SOL"], RSI_TFS=["4h","1d"];
 const COINS=[["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"]];
 const PERIODS={"1m":30,"3m":91,"6m":182,"1y":365};
-let st={lang:"en",cur:"usd",coin:"BTC",period:"1y",last:null};
-try{ const s=JSON.parse(localStorage.getItem("rs_whatif")||"{}"); Object.assign(st,s,{last:null}); }catch(e){}
-const tg=window.Telegram&&Telegram.WebApp; if(tg&&tg.initData){tg.ready();tg.expand(); if((tg.initDataUnsafe.user||{}).language_code==="bg") st.lang="bg";}
-else if((navigator.language||"").startsWith("bg") && !localStorage.getItem("rs_whatif")) st.lang="bg";
+const KARATS=[["24K",99.9],["22K",91.6],["18K",75],["14K",58.5]];
+const CV_ASSETS=[["USD","usd"],["EUR","eur"],["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"],["GOLD","pax-gold"],["SILVER","kinesis-silver"]];
+
+let st={lang:"en",cur:"usd",tab:"rsi",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("rs_live")||"{}"))}catch(e){}
+const tg=window.Telegram&&Telegram.WebApp; const inTg=!!(tg&&tg.initData);
+if(inTg){tg.ready();tg.expand();try{tg.setHeaderColor("#0b0710");tg.setBackgroundColor("#0b0710")}catch(e){}
+  if(!localStorage.getItem("rs_live")&&(tg.initDataUnsafe.user||{}).language_code==="bg") st.lang="bg";}
+else if(!localStorage.getItem("rs_live")&&(navigator.language||"").startsWith("bg")) st.lang="bg";
+const h=(location.hash||"").slice(1); if(["rsi","gold","whatif","cv"].includes(h)) st.tab=h;
 const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem("rs_whatif",JSON.stringify({lang:st.lang,cur:st.cur,coin:st.coin,period:st.period}))}catch(e){}}
-function t(k){return T[st.lang][k]}
+const t=k=>T[st.lang][k];
+function save(){try{localStorage.setItem("rs_live",JSON.stringify(st))}catch(e){}}
+function haptic(){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged()}catch(e){}}
 
-function fmtNum(x){ if(x>=1000) return Math.round(x).toLocaleString("en-US").replace(/,/g," ");
-  if(x>=1) return x.toFixed(2); if(x>=0.01) return x.toPrecision(4); return x.toPrecision(3); }
-function money(x){ const s=st.cur==="eur"?"€":"$"; return `${fmtNum(x)} ${s}`; }
+/* ═══════════ Формат ═══════════ */
+function fmtNum(x){ if(!isFinite(x)) return "—"; const a=Math.abs(x);
+  if(a>=1e6) return (x/1e6).toFixed(2)+"M"; if(a>=1000) return Math.round(x).toLocaleString("en-US").replace(/,/g," ");
+  if(a>=1) return x.toFixed(2); if(a>=0.01) return x.toPrecision(4); if(a===0) return "0"; return x.toPrecision(3); }
+const SIGN={usd:"$",eur:"€"};
+function money(x,cur){ return `${fmtNum(x)} ${SIGN[cur||st.cur]}`; }
 function fmtDate(d){ return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}`; }
+function pctHTML(p){ if(p==null||!isFinite(p)) return ""; const c=p>=0?"var(--green)":"var(--red)"; return `<span style="color:${c}">${p>=0?"▲ +":"▼ "}${p.toFixed(1)}%</span>`; }
 
+/* ═══════════ Мрежа и кеш ═══════════ */
+async function fetchJSON(u){ const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json(); }
+const mem={};
+async function cached(key,ms,fn){
+  const now=Date.now(); if(mem[key]&&now-mem[key].t<ms) return mem[key].v;
+  try{ const s=JSON.parse(sessionStorage.getItem("c_"+key)||"null"); if(s&&now-s.t<ms){mem[key]=s;return s.v;} }catch(e){}
+  const v=await fn(); mem[key]={t:now,v}; try{sessionStorage.setItem("c_"+key,JSON.stringify(mem[key]))}catch(e){} return v;
+}
+
+/* ═══════════ RSI (Уайлдър, само затворени свещи) ═══════════ */
+function wilder(cl,n=14){ if(cl.length<=n) return null; let g=0,l=0;
+  for(let i=1;i<=n;i++){const d=cl[i]-cl[i-1]; g+=Math.max(d,0); l+=Math.max(-d,0);} g/=n; l/=n;
+  for(let i=n+1;i<cl.length;i++){const d=cl[i]-cl[i-1]; g=(g*(n-1)+Math.max(d,0))/n; l=(l*(n-1)+Math.max(-d,0))/n;}
+  return l===0?(g>0?100:50):100-100/(1+g/l); }
+async function cbCandles(sym,gran,end){
+  let u=`https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`;
+  if(end){const s=new Date((end-299*gran)*1000).toISOString(),e=new Date(end*1000).toISOString(); u+=`&start=${s}&end=${e}`;}
+  return (await fetchJSON(u)).map(r=>[r[0],r[4]]).sort((a,b)=>a[0]-b[0]);
+}
+async function rsiOf(sym,tf){
+  return cached(`rsi_${sym}_${tf}`,5*60e3,async()=>{
+    const now=Math.floor(Date.now()/1000), size=tf==="1d"?86400:14400; let rows;
+    if(tf==="1d") rows=await cbCandles(sym,86400);
+    else{ const a=await cbCandles(sym,3600,now-299*3600), b=await cbCandles(sym,3600,now); const m=new Map();
+      for(const [ts,c] of [...a,...b].sort((x,y)=>x[0]-y[0])) m.set(ts-ts%size,c); rows=[...m.entries()].sort((x,y)=>x[0]-y[0]); }
+    rows=rows.filter(([ts])=>ts+size<=now);
+    const v=wilder(rows.map(r=>r[1])); if(v==null) throw new Error("few");
+    return {v, ts:rows[rows.length-1][0], close:rows[rows.length-1][1]};
+  });
+}
+const zcol=v=>v<30?"var(--blue)":v>70?"var(--orange)":"var(--rose2)";
+const zhex=v=>v<30?"#5a9bff":v>70?"#ffa02d":"#ff8fd0";
+function arc(cx,cy,r,a0,a1){ const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+  const [x0,y0]=p(a0),[x1,y1]=p(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
+function buildGauge(){
+  const cx=160,cy=168,R=128; let s=`<defs><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+  for(const [a,b,c] of [[0,30,"#5a9bff"],[30,70,"#7a4a72"],[70,100,"#ffa02d"]]){
+    s+=`<path d="${arc(cx,cy,R,180+a*1.8+.8,180+b*1.8-.8)}" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round" opacity=".95"/>`;}
+  for(let k=0;k<=100;k+=2){ const a=(180+k*1.8)*Math.PI/180, big=k%10===0, r0=R-20, r1=r0-(big?16:8);
+    const c=big?"#ffffff":k<30?"#5a9bff":k>70?"#ffa02d":"#c87ab8";
+    s+=`<line x1="${(cx+r0*Math.cos(a)).toFixed(1)}" y1="${(cy+r0*Math.sin(a)).toFixed(1)}" x2="${(cx+r1*Math.cos(a)).toFixed(1)}" y2="${(cy+r1*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="${big?2.6:1.4}" opacity="${big?.9:.7}"/>`;}
+  for(const k of [0,30,70,100]){ const a=(180+k*1.8)*Math.PI/180, r=R+20;
+    s+=`<text x="${(cx+r*Math.cos(a)).toFixed(1)}" y="${(cy+r*Math.sin(a)+5).toFixed(1)}" fill="#a796ab" font-size="12" font-weight="700" text-anchor="middle" font-family="Montserrat">${k}</text>`;}
+  s+=`<g class="needle" id="needle" style="transform:rotate(0deg)"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R+32}" stroke="#ff8fd0" stroke-width="10" filter="url(#gl)" id="ndGlow"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R+32}" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="${cx}" cy="${cy}" r="13" fill="#ff8fd0" id="hub"/><circle cx="${cx}" cy="${cy}" r="5" fill="#0b0710"/>`;
+  $("gauge").innerHTML=s;
+}
+function setNeedle(v){ $("needle").style.transform=`rotate(${(v-50)*1.8}deg)`; const c=zhex(v); $("ndGlow").setAttribute("stroke",c); $("hub").setAttribute("fill",c); }
+let rsiVals={};
+async function loadRsi(){
+  const sym=st.rsiSym, tf=st.rsiTf; $("rsiN").classList.add("skel");
+  try{ const r=await rsiOf(sym,tf); if(sym!==st.rsiSym||tf!==st.rsiTf) return;
+    rsiVals[sym+tf]=r; $("rsiN").textContent=r.v.toFixed(1); $("rsiN").style.color=zcol(r.v);
+    $("rsiZ").textContent=r.v<30?t("zLow"):r.v>70?t("zHigh"):t("zMid"); $("rsiZ").style.color=zcol(r.v);
+    $("rsiM").textContent=`${sym} · ${t("closed")(tf==="1d"?(st.lang==="bg"?"1д":"1d"):(st.lang==="bg"?"4ч":"4h"))}`;
+    setNeedle(r.v);
+  }catch(e){ $("rsiN").textContent="—"; $("rsiZ").textContent=t("err"); $("rsiZ").style.color="var(--red)"; }
+  $("rsiN").classList.remove("skel"); renderGrid();
+  for(const s of RSI_COINS) for(const f of RSI_TFS) if(!rsiVals[s+f]) rsiOf(s,f).then(r=>{rsiVals[s+f]=r;renderGrid()}).catch(()=>{});
+}
+function renderGrid(){
+  const tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
+  let s=`<div></div>`+RSI_TFS.map(f=>`<div class="h">${tfl(f)}</div>`).join("");
+  for(const c of RSI_COINS){ s+=`<div>${c}</div>`; for(const f of RSI_TFS){ const r=rsiVals[c+f];
+    s+=`<div class="c ${c===st.rsiSym&&f===st.rsiTf?"on":""}" data-pick="${c}|${f}" style="color:${r?zcol(r.v):"var(--muted)"}">${r?r.v.toFixed(0):"…"}</div>`; } }
+  $("grid6").innerHTML=s;
+}
+
+/* ═══════════ Злато ═══════════ */
+let metals=null;
+async function loadMetals(){
+  try{ metals=await cached("metals",5*60e3,()=>fetchJSON("https://api.coingecko.com/api/v3/simple/price?ids=pax-gold,kinesis-silver&vs_currencies=usd,eur&include_24hr_change=true")); }
+  catch(e){ $("auG").textContent="—"; $("auOz").textContent=t("err"); return; }
+  renderMetals();
+}
+function mp(id){ return metals&&metals[id]?{oz:metals[id][st.cur],ch:metals[id][st.cur+"_24h_change"]}:null; }
+function renderMetals(){
+  for(const [k,id] of [["au","pax-gold"],["ag","kinesis-silver"]]){ const m=mp(id); if(!m) continue;
+    $(k+"G").innerHTML=`${money(m.oz/OZ_G)} <span style="font-size:14px;color:var(--muted)">${t("perG")}</span>`;
+    $(k+"Oz").textContent=t("oz")(money(m.oz)); $(k+"Ch").innerHTML=`${pctHTML(m.ch)}<div class="oz">${t("h24")}</div>`; }
+  calcGold();
+}
+function calcGold(){
+  const g=parseFloat($("grams").value)||0, m=mp(st.metal==="au"?"pax-gold":"kinesis-silver"); if(!m){$("gVal").textContent="—";return;}
+  const pur=st.metal==="au"?KARATS.find(k=>k[0]===st.karat)[1]/100:1;
+  $("gVal").textContent=money(g*m.oz/OZ_G*pur);
+  $("gNote").textContent=st.metal==="au"?t("karatNote")(st.karat,KARATS.find(k=>k[0]===st.karat)[1]):"";
+  $("karats").style.display=st.metal==="au"?"flex":"none";
+}
+
+/* ═══════════ Ами ако ═══════════ */
+let last=null;
+async function getHist(sym,days){
+  const id=COINS.find(c=>c[0]===sym)[1];
+  try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
+    const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
+    for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(th[0]-target)) th=x; } return {then:th[1],now:p[p.length-1][1],day:new Date(th[0])};
+  }catch(e){ if(st.cur!=="usd") throw e;
+    const d=new Date(Date.now()-days*864e5), s=new Date(d-864e5).toISOString(), en=new Date(+d+864e5).toISOString();
+    const c=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=86400&start=${s}&end=${en}`);
+    const tk=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/ticker`); if(!c.length) throw new Error("nc");
+    return {then:c[c.length-1][4],now:parseFloat(tk.price),day:d}; }
+}
+async function runWhatif(){
+  const amount=parseFloat($("amount").value); if(!(amount>0)){ $("amount").focus(); return; }
+  $("go").disabled=true; $("go").textContent=t("loading"); $("err").style.display="none";
+  try{ const p=await getHist(st.coin,PERIODS[st.period]);
+    last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur};
+    showWhatif(); $("res").style.display="block"; setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
+  }catch(e){ $("err").textContent=t("err"); $("err").style.display="block"; }
+  $("go").disabled=false; $("go").textContent=t("show");
+}
+function showWhatif(){ if(!last) return; const r=last;
+  $("line1").textContent=t("line1")(money(r.amount,r.cur),r.sym,fmtDate(new Date(r.day)));
+  $("val").textContent=money(r.value,r.cur); $("pct").textContent=(r.pct>=0?"+":"")+r.pct.toFixed(1)+"%"; $("pct").style.color=r.pct>=0?"var(--green)":"var(--red)";
+  $("line2").textContent=t("line2")(money(r.then,r.cur),money(r.now,r.cur),r.mult.toFixed(r.mult>=1?1:2)); }
+
+/* ═══════════ Конвертор ═══════════ */
+let px=null;
+async function loadPx(){
+  try{ px=await cached("px",3*60e3,()=>fetchJSON(`https://api.coingecko.com/api/v3/simple/price?ids=${CV_ASSETS.filter(a=>!["usd","eur"].includes(a[1])).map(a=>a[1]).join(",")}&vs_currencies=usd,eur`)); }
+  catch(e){ $("cvRes").textContent="—"; $("cvUnit").textContent=t("err"); return; }
+  calcCv();
+}
+function usdOf(sym){ const a=CV_ASSETS.find(x=>x[0]===sym); if(!a) return null; if(a[1]==="usd") return 1;
+  if(a[1]==="eur") return px&&px.bitcoin?px.bitcoin.usd/px.bitcoin.eur:null; return px&&px[a[1]]?px[a[1]].usd:null; }
+const label=s=>s==="GOLD"?(st.lang==="bg"?"злато (oz)":"gold (oz)"):s==="SILVER"?(st.lang==="bg"?"сребро (oz)":"silver (oz)"):s;
+function fmtAsset(x,s){ if(s==="USD") return `${fmtNum(x)} $`; if(s==="EUR") return `${fmtNum(x)} €`; return `${fmtNum(x)} ${label(s)}`; }
+function calcCv(){
+  const a=parseFloat($("cvAmt").value)||0, f=usdOf(st.cvFrom), to=usdOf(st.cvTo); if(!f||!to){ $("cvRes").textContent="—"; return; }
+  $("cvRes").textContent="≈ "+fmtAsset(a*f/to,st.cvTo);
+  $("cvUnit").textContent=`1 ${label(st.cvFrom)} ≈ ${fmtAsset(f/to,st.cvTo)}`;
+}
+
+/* ═══════════ Картинки за споделяне ═══════════ */
+const LOGO=new Image(); LOGO.src="logo.png"; const QRF=new Image(); QRF.src="qr.png";
+function qrCanvas(tag){ try{ const q=qrcode(0,"M"); q.addData(`${BOT}?start=${tag}`); q.make();
+  const n=q.getModuleCount(), s=Math.floor(220/(n+2)), c=document.createElement("canvas"); c.width=c.height=s*(n+2);
+  const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.fillStyle="#000";
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+1)*s,(r+1)*s,s,s); return c; }catch(e){ return QRF; } }
+function cardBase(c,title,tag){
+  const x=c.getContext("2d"), W=c.width, H=c.height;
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#120816"); g.addColorStop(.55,"#1c0a22"); g.addColorStop(1,"#3a0f34"); x.fillStyle=g; x.fillRect(0,0,W,H);
+  for(const [cx,cy,r,a] of [[W*.85,H*.12,650,.22],[W*.1,H*.75,600,.14]]){ const rg=x.createRadialGradient(cx,cy,10,cx,cy,r); rg.addColorStop(0,`rgba(255,46,168,${a})`); rg.addColorStop(1,"rgba(255,46,168,0)"); x.fillStyle=rg; x.fillRect(0,0,W,H); }
+  drawStars(x,W,H,40,[[0,0,W,960]],0.6);
+  if(LOGO.complete) x.drawImage(LOGO,70,64,120,120);
+  x.fillStyle="#ff2ea8"; x.font="800 46px Montserrat"; x.fillText("Rose Signals",214,116);
+  x.fillStyle="#a796ab"; x.font="500 29px Montserrat"; x.fillText(st.lang==="bg"?"безплатни крипто инструменти":"free crypto tools",214,162);
+  x.fillStyle="#f6f2f6"; x.font="900 62px Montserrat"; x.fillText(title,70,300);
+  x.strokeStyle="#4a2a48"; x.lineWidth=2; x.beginPath(); x.moveTo(70,980); x.lineTo(W-70,980); x.stroke();
+  const q=qrCanvas(tag), qs=230; x.fillStyle="#fff"; x.beginPath(); x.roundRect(W-70-qs-16,1020,qs+16,qs+16,18); x.fill();
+  try{ x.imageSmoothingEnabled=false; x.drawImage(q,W-70-qs-8,1028,qs,qs); x.imageSmoothingEnabled=true; }catch(e){}
+  x.fillStyle="#a796ab"; x.font="500 31px Montserrat"; x.fillText(t("scan"),70,1080);
+  x.fillStyle="#ff2ea8"; x.font="800 46px Montserrat"; x.fillText("t.me/RoseSignalsBG_bot",70,1152);
+  x.fillStyle="#a796ab"; x.font="500 29px Montserrat"; x.fillText(t("free"),70,1210);
+  return x;
+}
+function fitFont(x,txt,size,w,weight){ let s=size; x.font=`${weight} ${s}px Montserrat`; while(x.measureText(txt).width>w&&s>16){s-=1;x.font=`${weight} ${s}px Montserrat`} }
+function drawRsiCard(){
+  const c=$("card-rsi"), x=cardBase(c,t("cRsiT"),"rsicard"), W=c.width;
+  const cx=W/2, cy=640, R=250;
+  for(const [a,b,col] of [[0,30,"#5a9bff"],[30,70,"#7a4a72"],[70,100,"#ffa02d"]]){ x.strokeStyle=col; x.lineWidth=40; x.lineCap="round";
+    x.beginPath(); x.arc(cx,cy,R,(180+a*1.8+1)*Math.PI/180,(180+b*1.8-1)*Math.PI/180); x.stroke(); }
+  const r=rsiVals[st.rsiSym+st.rsiTf]; if(r){ const a=(180+r.v*1.8)*Math.PI/180; x.strokeStyle="#fff"; x.lineWidth=12; x.lineCap="round";
+    x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+(R-60)*Math.cos(a),cy+(R-60)*Math.sin(a)); x.stroke();
+    x.fillStyle=zhex(r.v); x.beginPath(); x.arc(cx,cy,26,0,7); x.fill();
+    x.fillStyle=zhex(r.v); x.font="900 120px Montserrat"; x.textAlign="center"; x.fillText(r.v.toFixed(1),cx,cy+150);
+    x.fillStyle="#f6f2f6"; x.font="800 40px Montserrat"; x.fillText(`${st.rsiSym} · ${st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf}`,cx,cy+210); x.textAlign="left"; }
+  let y=380; x.font="700 30px Montserrat";
+  const others=RSI_COINS.map(s=>`${s} ${rsiVals[s+"1d"]?rsiVals[s+"1d"].v.toFixed(0):"—"}`).join("   ·   ");
+  x.fillStyle="#a796ab"; x.fillText((st.lang==="bg"?"Дневно: ":"Daily: ")+others,70,y);
+  x.fillStyle="#ff8fd0"; fitFont(x,t("cInd"),32,W-140,700); x.fillText(t("cInd"),70,935);
+}
+function drawGoldCard(){
+  const c=$("card-gold"), x=cardBase(c,t("cGoldT"),"metalcard"), W=c.width; let y=420;
+  for(const [k,id,col,sym] of [["gold","pax-gold","#f0c45c","Au"],["silver","kinesis-silver","#d2d8e2","Ag"]]){ const m=mp(id); if(!m) continue;
+    const g=x.createRadialGradient(150,y+40,10,170,y+60,95); g.addColorStop(0,"#ffffff"); g.addColorStop(.45,col); g.addColorStop(1,k==="gold"?"#a8761c":"#7d8696");
+    x.fillStyle=g; x.beginPath(); x.arc(170,y+60,90,0,7); x.fill();
+    x.fillStyle=k==="gold"?"#5a3d10":"#3b414c"; x.font="900 60px Montserrat"; x.textAlign="center"; x.fillText(sym,170,y+82); x.textAlign="left";
+    x.fillStyle=col; x.font="800 44px Montserrat"; x.fillText(t(k),300,y+10);
+    x.fillStyle="#f6f2f6"; x.font="900 76px Montserrat"; x.fillText(`${money(m.oz/OZ_G)} ${t("perG")}`,300,y+95);
+    x.fillStyle="#a796ab"; x.font="600 30px Montserrat"; x.fillText(t("oz")(money(m.oz)),300,y+145);
+    if(m.ch!=null){ x.fillStyle=m.ch>=0?"#3ddc97":"#ff605c"; x.font="800 34px Montserrat"; const s=`${m.ch>=0?"+":""}${m.ch.toFixed(1)}% · ${t("h24")}`; x.fillText(s,W-70-x.measureText(s).width,y+10); }
+    y+=250; }
+  x.fillStyle="#a796ab"; fitFont(x,"PAXG / KAG · 1 token = 1 oz (31.1 g)",28,W-140,500); x.fillText("PAXG / KAG · 1 token = 1 oz (31.1 g)",70,935);
+}
+function drawWhatifCard(){ if(!last) return; const r=last;
+  const c=$("card-whatif"), x=cardBase(c,t("cWiT"),"webcard"), W=c.width;
+  x.fillStyle="#f6f2f6"; fitFont(x,t("line1")(money(r.amount,r.cur),r.sym,fmtDate(new Date(r.day))).replace(/:$/,""),42,W-140,600);
+  x.fillText(t("line1")(money(r.amount,r.cur),r.sym,fmtDate(new Date(r.day))).replace(/ would be worth today:| днес щяха да струват:/,""),70,400);
+  x.fillStyle="#a796ab"; x.font="500 36px Montserrat"; x.fillText(t("cWorth"),70,480);
+  x.fillStyle="#f6f2f6"; fitFont(x,money(r.value,r.cur),150,W-140,900); x.fillText(money(r.value,r.cur),66,640);
+  x.fillStyle=r.pct>=0?"#3ddc97":"#ff605c"; x.font="900 96px Montserrat"; x.fillText((r.pct>=0?"+":"")+r.pct.toFixed(1)+"%",70,780);
+  x.fillStyle="#f0c45c"; x.font="800 64px Montserrat"; const m="×"+r.mult.toFixed(r.mult>=1?1:2); x.fillText(m,W-70-x.measureText(m).width,775);
+  x.fillStyle="#a796ab"; fitFont(x,t("note"),30,W-140,500); x.fillText(t("note"),70,900);
+}
+async function share(kind){
+  ({rsi:drawRsiCard,gold:drawGoldCard,whatif:drawWhatifCard})[kind]();
+  const c=$("card-"+kind); c.style.display="block";
+  const b=await new Promise(res=>c.toBlob(res,"image/png")); const name=`rose-signals-${kind}.png`;
+  const f=new File([b],name,{type:"image/png"});
+  const text=`${t({rsi:"shareRsi",gold:"shareGold",whatif:"shareWi"}[kind])} ${BOT}?start=webshare`;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],text}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click();
+}
+
+/* ═══════════ Небе: мъглявина + съзвездия + скритото лого ═══════════ */
+function rng(seed){ return ()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+function drawStars(x,W,H,n,avoid,scale){
+  const R=rng(7), pts=[]; let tries=0;
+  while(pts.length<n&&tries<3000){ tries++; const p=[R()*W,R()*H]; if(avoid.some(([a,b,c,d])=>p[0]>a&&p[0]<c&&p[1]>b&&p[1]<d)) continue;
+    if(pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<70*scale)) continue; pts.push(p); }
+  x.strokeStyle="rgba(255,120,210,.35)"; x.lineWidth=1.4*scale;
+  for(const p of pts){ const nb=pts.map(q=>[Math.hypot(q[0]-p[0],q[1]-p[1]),q]).sort((a,b)=>a[0]-b[0]).slice(1,3);
+    for(const [d,q] of nb) if(d<200*scale){ x.beginPath(); x.moveTo(p[0],p[1]); x.lineTo(q[0],q[1]); x.stroke(); } }
+  for(const [i,p] of pts.entries()){ const r=(i%4===0?3.2:2)*scale; x.fillStyle="rgba(255,60,175,.35)"; x.beginPath(); x.arc(p[0],p[1],r*3,0,7); x.fill();
+    x.fillStyle="#ffd0ee"; x.beginPath(); x.arc(p[0],p[1],r,0,7); x.fill(); }
+}
+function hiddenLogo(x,cx,cy,r,scale){
+  const layers=[[r,-90],[r*.58,-68],[r*.28,-46]], P=[];
+  for(const [rad,a0] of layers){ const L=[]; for(let k=0;k<4;k++){ const a=(a0+90*k)*Math.PI/180; L.push([cx+rad*Math.cos(a),cy+rad*Math.sin(a)]); } P.push(L); }
+  x.strokeStyle="rgba(255,160,225,.75)"; x.lineWidth=1.8*scale;
+  P.forEach((L,i)=>{ x.beginPath(); L.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.closePath(); x.stroke();
+    if(i) for(let k=0;k<4;k++){ x.beginPath(); x.moveTo(L[k][0],L[k][1]); x.lineTo(P[i-1][k][0],P[i-1][k][1]); x.stroke(); } });
+  P.flat().forEach((p,i)=>{ const rr=(i<4?3.6:i<8?2.8:2.1)*scale; x.fillStyle="rgba(255,60,175,.45)"; x.beginPath(); x.arc(p[0],p[1],rr*3,0,7); x.fill();
+    x.fillStyle="#ffe0f3"; x.beginPath(); x.arc(p[0],p[1],rr,0,7); x.fill(); });
+}
+function paintSky(){
+  const c=$("sky"), d=Math.min(window.devicePixelRatio||1,2), W=innerWidth, H=innerHeight; c.width=W*d; c.height=H*d;
+  const x=c.getContext("2d"); x.scale(d,d);
+  x.fillStyle="#0b0710"; x.fillRect(0,0,W,H);
+  for(const [cx,cy,r,col] of [[W*.85,H*.08,W*.9,"rgba(160,14,100,.55)"],[W*.05,H*.55,W*.8,"rgba(110,8,72,.45)"],[W*.7,H*.95,W*.9,"rgba(140,10,90,.4)"]]){
+    const g=x.createRadialGradient(cx,cy,5,cx,cy,r); g.addColorStop(0,col); g.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=g; x.fillRect(0,0,W,H); }
+  const R=rng(3); for(let i=0;i<W*H/2500;i++){ x.fillStyle=`rgba(255,${190+R()*50|0},240,${.25+R()*.6})`; x.beginPath(); x.arc(R()*W,R()*H,R()*1.3+.3,0,7); x.fill(); }
+  const side=Math.max(0,(W-520)/2);
+  drawStars(x,W,H,Math.round(W*H/26000),[[side+10,0,W-side-10,H]],1);
+  if(side<60){ x.globalAlpha=.5; drawStars(x,W,H,10,[[0,H*.12,W,H*.86]],.9); x.globalAlpha=1; }
+  if(side>110) hiddenLogo(x,side/2,H*.78,Math.min(70,side*.35),1);
+  else{ x.globalAlpha=.45; hiddenLogo(x,W-34,H*.985-22,22,.6); x.globalAlpha=1; }   // на телефон: малко, в ъгъла
+}
+
+/* ═══════════ Изглед ═══════════ */
+function botLink(tag){ return `${BOT}?start=${tag}`; }
 function render(){
   document.documentElement.lang=st.lang;
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v;});
   document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===st.lang));
   document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===st.cur));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===st.tab));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+st.tab));
+  document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
+  $("rsiCoins").innerHTML=RSI_COINS.map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
+  $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
+  $("metalPick").innerHTML=[["au",t("gold")],["ag",t("silver")]].map(([k,n])=>`<button class="chip ${k===st.metal?"on":""}" data-mt="${k}">${n}</button>`).join("");
+  $("karats").innerHTML=KARATS.map(([k])=>`<button class="chip sm ${k===st.karat?"on":""}" data-k="${k}">${k}</button>`).join("");
   $("coins").innerHTML=COINS.map(([s])=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${s}</button>`).join("");
   $("periods").innerHTML=Object.keys(PERIODS).map(k=>`<button class="chip ${k===st.period?"on":""}" data-p="${k}">${t("p")[k]}</button>`).join("");
-  if(st.last) showResult(st.last);
+  $("amtCur").textContent=SIGN[st.cur];
+  const opts=CV_ASSETS.map(([s])=>`<option value="${s}">${label(s)}</option>`).join("");
+  $("cvFrom").innerHTML=opts; $("cvTo").innerHTML=opts; $("cvFrom").value=st.cvFrom; $("cvTo").value=st.cvTo;
+  $("cvQuick").innerHTML=[["1","BTC","USD"],["1","ETH","EUR"],["100","EUR","BTC"],["1","GOLD","EUR"]].map(([a,f,to])=>`<button class="chip sm" data-q="${a}|${f}|${to}">${a} ${label(f)} → ${label(to)}</button>`).join("");
+  renderGrid(); if(metals) renderMetals(); showWhatif(); if(px) calcCv();
+  $("tgbar").style.display=inTg?"none":"block";
 }
+function show(tab){ st.tab=tab; save(); render(); haptic();
+  if(tab==="rsi") loadRsi(); if(tab==="gold") loadMetals(); if(tab==="cv") loadPx(); window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return;
-  if(b.dataset.l){st.lang=b.dataset.l;save();render()}
-  else if(b.dataset.c){st.cur=b.dataset.c;st.last=null;$("res").classList.remove("show");save();render()}
-  else if(b.dataset.coin){st.coin=b.dataset.coin;save();render()}
-  else if(b.dataset.p){st.period=b.dataset.p;save();render()}
+  const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
+  const b=e.target.closest("button,[data-pick]"); if(!b) return; const d=b.dataset;
+  if(d.tab) show(d.tab);
+  else if(d.l){ st.lang=d.l; save(); render(); }
+  else if(d.c){ st.cur=d.c; last=null; $("res").style.display="none"; save(); render(); if(st.tab==="gold") renderMetals(); }
+  else if(d.rs){ st.rsiSym=d.rs; save(); render(); loadRsi(); haptic(); }
+  else if(d.rt){ st.rsiTf=d.rt; save(); render(); loadRsi(); haptic(); }
+  else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); }
+  else if(d.mt){ st.metal=d.mt; save(); render(); }
+  else if(d.k){ st.karat=d.k; save(); render(); }
+  else if(d.coin){ st.coin=d.coin; save(); render(); }
+  else if(d.p){ st.period=d.p; save(); render(); }
+  else if(d.q){ const [a,f,to]=d.q.split("|"); $("cvAmt").value=a; st.cvFrom=f; st.cvTo=to; save(); render(); }
+  else if(d.share) share(d.share);
 });
-
-async function fetchJSON(u){ const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json(); }
-async function getPrices(sym,days){
-  const id=COINS.find(c=>c[0]===sym)[1];
-  try{
-    const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
-    const p=j.prices; if(!p||p.length<2) throw new Error("empty");
-    const target=Date.now()-days*864e5; let then=p[0];
-    for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(then[0]-target)) then=x; }
-    return {then:then[1], now:p[p.length-1][1], day:new Date(then[0])};
-  }catch(e){
-    if(st.cur!=="usd") throw e;           // Coinbase backup only for USD pairs
-    const d=new Date(Date.now()-days*864e5); const s=new Date(d.getTime()-864e5).toISOString(), en=new Date(d.getTime()+864e5).toISOString();
-    const c=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=86400&start=${s}&end=${en}`);
-    const tk=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/ticker`);
-    if(!c.length) throw new Error("no candle");
-    return {then:c[c.length-1][4], now:parseFloat(tk.price), day:d};
-  }
-}
-
-$("go").onclick=async()=>{
-  const amount=parseFloat($("amount").value); if(!(amount>0)) { $("amount").focus(); return; }
-  $("go").disabled=true; $("go").textContent=t("loading"); $("err").style.display="none";
-  try{
-    const p=await getPrices(st.coin,PERIODS[st.period]);
-    const value=amount*p.now/p.then;
-    st.last={sym:st.coin,amount,value,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur};
-    showResult(st.last);
-    $("res").classList.add("show"); setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),80);
-  }catch(e){ $("err").textContent=t("err"); $("err").style.display="block"; }
-  $("go").disabled=false; $("go").textContent=t("show");
-};
-$("again").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-
-function showResult(r){
-  const a=money(r.amount), d=fmtDate(new Date(r.day));
-  $("line1").textContent=t("line1")(a,r.sym,d);
-  $("val").textContent=money(r.value);
-  $("pct").textContent=(r.pct>=0?"+":"")+r.pct.toFixed(1)+"%"; $("pct").style.color=r.pct>=0?"var(--green)":"var(--red)";
-  $("line2").textContent=t("line2")(money(r.then),money(r.now),r.mult.toFixed(r.mult>=1?1:2));
-  drawCard(r);
-}
-
-const LOGO=new Image(); LOGO.src="logo.png"; const QRF=new Image(); QRF.src="qr.png";
-function qrCanvas(){
-  try{ const q=qrcode(0,"M"); q.addData("https://t.me/RoseSignalsBG_bot?start=webcard"); q.make();
-    const n=q.getModuleCount(), s=Math.floor(220/(n+2)), c=document.createElement("canvas"); c.width=c.height=s*(n+2);
-    const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.fillStyle="#000";
-    for(let r=0;r<n;r++)for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+1)*s,(r+1)*s,s,s);
-    return c; }catch(e){ return QRF; }
-}
-function drawCard(r){
-  const c=$("card"), x=c.getContext("2d"), W=c.width, H=c.height;
-  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#140a18"); g.addColorStop(.55,"#1d0c22"); g.addColorStop(1,"#3a1230"); x.fillStyle=g; x.fillRect(0,0,W,H);
-  const rg=x.createRadialGradient(W*.85,H*.15,10,W*.85,H*.15,700); rg.addColorStop(0,"#f03e8e33"); rg.addColorStop(1,"#f03e8e00"); x.fillStyle=rg; x.fillRect(0,0,W,H);
-  if(LOGO.complete) x.drawImage(LOGO,70,64,130,130);
-  x.fillStyle="#f03e8e"; x.font="800 46px Montserrat"; x.fillText("Rose Signals",222,120);
-  x.fillStyle="#a093a3"; x.font="500 30px Montserrat"; x.fillText(st.lang==="bg"?"безплатен крипто бот в Telegram":"free crypto bot on Telegram",222,168);
-  x.fillStyle="#f6f2ee"; x.font="900 64px Montserrat"; x.fillText(t("cardTitle"),70,320);
-  x.fillStyle="#f6f2ee"; x.font="600 42px Montserrat"; x.fillText(t("cardLine")(money(r.amount),r.sym,fmtDate(new Date(r.day))),70,410);
-  x.fillStyle="#a093a3"; x.font="500 36px Montserrat"; x.fillText(t("cardWorth"),70,490);
-  let fs=150; x.font=`900 ${fs}px Montserrat`; const v=money(r.value); while(x.measureText(v).width>W-140&&fs>70){fs-=8;x.font=`900 ${fs}px Montserrat`}
-  x.fillStyle="#f6f2ee"; x.fillText(v,66,650);
-  x.fillStyle=r.pct>=0?"#3ddc97":"#ff605c"; x.font="900 96px Montserrat"; x.fillText((r.pct>=0?"+":"")+r.pct.toFixed(1)+"%",70,790);
-  x.fillStyle="#e8c98a"; x.font="800 64px Montserrat"; const m="×"+r.mult.toFixed(r.mult>=1?1:2); x.fillText(m,W-70-x.measureText(m).width,785);
-  let nf=30; x.font=`500 ${nf}px Montserrat`; while(x.measureText(t("note")).width>W-140&&nf>20){nf-=1;x.font=`500 ${nf}px Montserrat`}
-  x.fillStyle="#a093a3"; x.fillText(t("note"),70,880);
-  x.strokeStyle="#4a2a48"; x.lineWidth=2; x.beginPath(); x.moveTo(70,960); x.lineTo(W-70,960); x.stroke();
-  const q=qrCanvas(), qs=230; x.fillStyle="#fff"; x.beginPath(); x.roundRect(W-70-qs-16,1000,qs+16,qs+16,18); x.fill();
-  try{ x.imageSmoothingEnabled=false; x.drawImage(q,W-70-qs-8,1008,qs,qs); x.imageSmoothingEnabled=true; }catch(e){}
-  x.fillStyle="#a093a3"; x.font="500 32px Montserrat"; x.fillText(t("scan"),70,1060);
-  x.fillStyle="#f03e8e"; x.font="800 48px Montserrat"; x.fillText("t.me/RoseSignalsBG_bot",70,1135);
-  x.fillStyle="#a093a3"; x.font="500 30px Montserrat"; x.fillText(t("free"),70,1195);
-}
-function cardBlob(){ return new Promise(res=>$("card").toBlob(res,"image/png")); }
-$("dl").onclick=async()=>{ const b=await cardBlob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="rose-signals-whatif.png"; a.click(); };
-$("share").onclick=async()=>{
-  const b=await cardBlob(); const f=new File([b],"rose-signals-whatif.png",{type:"image/png"});
-  const text=`${t("shareText")} https://t.me/RoseSignalsBG_bot?start=webshare`;
-  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],text}); return; }catch(e){ if(e.name==="AbortError") return; } }
-  $("dl").click();
-};
-$("open").onclick=e=>{ if(tg&&tg.initData){ e.preventDefault(); tg.close(); } };
-document.fonts&&document.fonts.ready.then(()=>{ if(st.last) drawCard(st.last); });
-render();
+$("go").onclick=runWhatif;
+$("grams").oninput=calcGold;
+$("cvAmt").oninput=calcCv;
+$("cvFrom").onchange=e=>{st.cvFrom=e.target.value;save();calcCv()};
+$("cvTo").onchange=e=>{st.cvTo=e.target.value;save();calcCv()};
+$("cvSwap").onclick=()=>{[st.cvFrom,st.cvTo]=[st.cvTo,st.cvFrom];save();render()};
+$("tglink").href=botLink("web");
+addEventListener("resize",()=>{clearTimeout(window._r);window._r=setTimeout(paintSky,150)});
+buildGauge(); paintSky(); render(); show(st.tab);
+document.fonts&&document.fonts.ready.then(()=>{});
 </script>
 </body>
 </html>
