@@ -143,7 +143,8 @@
   .synced{font-size:11.5px;color:var(--muted);font-weight:600}
   .addbox input.nudge{animation:nudge .4s;border-color:var(--rose)}
   @keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-  .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px}
+  .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px;border:1.5px solid var(--rose);background:#ff2ea826;color:#fff;font-size:13.5px;padding:8px 14px;box-shadow:0 0 12px #ff2ea840}
+  .minebar .ghost.on{background:var(--green);border-color:var(--green);color:#0b0710;box-shadow:0 0 12px #3ddc9760}
   body:not(.ad) .stick{display:none}
 </style>
 </head>
@@ -329,7 +330,7 @@ const T={
   adF3:"Price alarms, watchlist & portfolio",adF4:"What-if, converter & DCA calculators",
   adMsg:"📉 <b>ETH · RSI on 4 hours: 28.6</b><br>Entered the zone below 30 (textbook “oversold”).<br><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
-  tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"Edit",done:"Done",
+  tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"✏️ Edit",done:"✅ Done",
   mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",
   minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
@@ -363,7 +364,7 @@ const T={
   adF3:"Аларми за цени, Watchlist и портфейл",adF4:"„Ами ако“, конвертор и DCA калкулатори",
   adMsg:"📉 <b>ETH · RSI на 4 часа: 28.6</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
-  tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"Редактирай",done:"Готово",
+  tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"✏️ Редактирай",done:"✅ Готово",
   mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",
   minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineOld:(m)=>`⏳ Цени отпреди ${m} мин — скоро ще се обновят`,mineWait:"⏳ Източникът на цени е зает. Пробвам пак след минута…",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
   syncTg:"☁️ Пази се в Telegram — на всяко устройство",syncLocal:"Пази се на това устройство",
@@ -596,7 +597,7 @@ function mineTag(){ let tag="app_mine"; for(const x of mine){ if((tag+"_"+x).len
 function renderMine(){
   $("mineCta").dataset.link=mineTag(); $("mineCta").href=botLink(mineTag());
   $("mineSync").textContent=mkAge?t("mineOld")(mkAge):(CS?t("syncTg"):t("syncLocal"));
-  $("mineEdit").textContent=editing?t("done"):t("edit"); $("mineEdit").style.visibility=mine.length?"visible":"hidden";
+  $("mineEdit").textContent=editing?t("done"):t("edit"); $("mineEdit").classList.toggle("on",editing); $("mineEdit").style.visibility=mine.length?"visible":"hidden";
   $("mineIn").placeholder=t("minePh");
   const L=$("mineList"); L.classList.toggle("editing",editing);
   if(!mine.length){ L.innerHTML=`<div class="empty">${t("mineEmpty")}<br><button class="chip on" style="margin-top:12px" data-mq="1">${t("mineQuick")}</button></div>`; }
