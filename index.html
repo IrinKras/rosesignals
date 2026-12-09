@@ -331,7 +331,7 @@ const T={
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
   tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"Edit",done:"Done",
   mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",
-  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
+  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
  bg:{tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
@@ -365,7 +365,7 @@ const T={
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
   tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"Редактирай",done:"Готово",
   mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",
-  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
+  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineOld:(m)=>`⏳ Цени отпреди ${m} мин — скоро ще се обновят`,mineWait:"⏳ Източникът на цени е зает. Пробвам пак след минута…",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
   syncTg:"☁️ Пази се в Telegram — на всяко устройство",syncLocal:"Пази се на това устройство",
   mineCta:"🔔 Аларми за тези монети в бота",homeBtn:"📲 Добави на началния екран",homeAdded:"✅ На началния ти екран",rsiNA:"RSI —"}
 };
@@ -553,15 +553,26 @@ function loadCloud(){ if(!CS) return;
   try{ tg.CloudStorage.getItem("coins",(err,v)=>{ if(err||!v) { if(mine.length) saveMine(); return; }
     try{ const c=JSON.parse(v); if(Array.isArray(c)){ mine=c.slice(0,12); try{localStorage.setItem("rs_coins",v)}catch(e){} if(st.tab==="mine") loadMine(); } }catch(e){} }); }catch(e){}
 }
+let mkAge=0;   // >0 = показваме запазени цени отпреди толкова минути
 async function market(){
-  const cur=st.cur;
-  return cached("mk_"+cur,3*60e3,async()=>{
-    const pages=await Promise.all([1,2].map(p=>fetchJSON(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur}&order=market_cap_desc&per_page=125&page=${p}&sparkline=false`)));
-    const seen=new Set();   // при еднакъв символ остава по-голямата монета
-    return pages.flat().filter(c=>{const k=c.symbol.toUpperCase(); if(seen.has(k)) return false; seen.add(k); return true;})
-      .map(c=>({id:c.id,s:c.symbol.toUpperCase(),n:c.name,img:c.image,p:c.current_price,ch:c.price_change_percentage_24h}));
-  });
+  const cur=st.cur, key="rs_mk_"+cur;
+  try{
+    const v=await cached("mk_"+cur,5*60e3,async()=>{
+      const rows=await fetchJSON(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur}&order=market_cap_desc&per_page=250&page=1&sparkline=false`);
+      const seen=new Set();   // при еднакъв символ остава по-голямата монета
+      return rows.filter(c=>{const k=c.symbol.toUpperCase(); if(seen.has(k)) return false; seen.add(k); return true;})
+        .map(c=>({id:c.id,s:c.symbol.toUpperCase(),n:c.name,img:c.image,p:c.current_price,ch:c.price_change_percentage_24h}));
+    });
+    try{ localStorage.setItem(key,JSON.stringify({t:Date.now(),v})); }catch(e){}
+    mkAge=0; return v;
+  }catch(err){   // CoinGecko отказа (лимит) → последните запазени цени до 24 часа
+    let old=null; try{ old=JSON.parse(localStorage.getItem(key)||"null"); }catch(e){}
+    if(old&&Date.now()-old.t<24*3600e3){ mkAge=Math.max(1,Math.round((Date.now()-old.t)/60e3)); return old.v; }
+    throw err;
+  }
 }
+let mineRetry=null;
+function retryMine(){ clearTimeout(mineRetry); mineRetry=setTimeout(()=>{ if(st.tab==="mine") loadMine(); },60e3); }
 async function sparks(ids){   // 7-дневна графика само за моите монети
   if(!ids.length) return {};
   const key="sp_"+st.cur+"_"+ids.slice().sort().join(",");
@@ -583,7 +594,7 @@ function spark(pts){ if(!pts||pts.length<2) return "";
 function mineTag(){ let tag="app_mine"; for(const x of mine){ if((tag+"_"+x).length>64) break; tag+=(tag==="app_mine"?"_":"-")+x; } return tag; }
 function renderMine(){
   $("mineCta").dataset.link=mineTag(); $("mineCta").href=botLink(mineTag());
-  $("mineSync").textContent=CS?t("syncTg"):t("syncLocal");
+  $("mineSync").textContent=mkAge?t("mineOld")(mkAge):(CS?t("syncTg"):t("syncLocal"));
   $("mineEdit").textContent=editing?t("done"):t("edit"); $("mineEdit").style.visibility=mine.length?"visible":"hidden";
   $("mineIn").placeholder=t("minePh");
   const L=$("mineList"); L.classList.toggle("editing",editing);
@@ -600,8 +611,8 @@ function renderMine(){
 }
 async function loadMine(){
   renderMine();
-  try{ mk=await market(); }catch(e){ $("mineSync").textContent=t("err"); return; }
-  renderMine();
+  try{ mk=await market(); }catch(e){ $("mineSync").textContent=t("mineWait"); retryMine(); return; }
+  renderMine(); if(mkAge) retryMine();
   sparks(mine.map(bySym).filter(Boolean).map(c=>c.id)).then(o=>{sp=o;renderMine()}).catch(()=>{});
   for(const s of mine) if(mineRsi[s]===undefined)
     rsiOf(s,"1d").then(r=>{mineRsi[s]=r.v;renderMine()}).catch(()=>{mineRsi[s]=false;renderMine()});
