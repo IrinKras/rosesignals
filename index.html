@@ -196,7 +196,7 @@
       <div class="addbox"><input id="mineIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="mineAdd">+</button></div>
       <div class="sugg" id="mineSugg"></div>
     </div>
-    <a class="cta" data-link="app_mine" data-t="mineCta">🔔 Price alarms for these coins in the bot</a>
+    <a class="cta" id="mineCta" data-link="app_mine" data-t="mineCta">🔔 Price alarms for these coins in the bot</a>
     <button class="cta" id="homeBtn" style="display:none;background:#ffffff12;box-shadow:none;border:1px solid var(--line)" data-t="homeBtn">📲 Add to home screen</button>
   </section>
 
@@ -580,7 +580,9 @@ function spark(pts){ if(!pts||pts.length<2) return "";
   const d=pts.map((v,i)=>`${(i/(pts.length-1)*W).toFixed(1)},${(H-2-(v-mn)/r*(H-4)).toFixed(1)}`).join(" ");
   const col=pts[pts.length-1]>=pts[0]?"#3ddc97":"#ff5c7a";
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; }
+function mineTag(){ let tag="app_mine"; for(const x of mine){ if((tag+"_"+x).length>64) break; tag+=(tag==="app_mine"?"_":"-")+x; } return tag; }
 function renderMine(){
+  $("mineCta").dataset.link=mineTag(); $("mineCta").href=botLink(mineTag());
   $("mineSync").textContent=CS?t("syncTg"):t("syncLocal");
   $("mineEdit").textContent=editing?t("done"):t("edit"); $("mineEdit").style.visibility=mine.length?"visible":"hidden";
   $("mineIn").placeholder=t("minePh");
@@ -767,7 +769,7 @@ function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="rsi") loadRsi(); if(tab==="gold") loadMetals(); if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
-  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) gc("cta/"+(a0.dataset.link||"ad"));
+  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) gc("cta/"+((a0.dataset.link||"ad").startsWith("app_mine")?"app_mine":(a0.dataset.link||"ad")));
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
   const b=e.target.closest("button,[data-pick]"); if(!b) return; const d=b.dataset;
   if(d.tab) show(d.tab);
