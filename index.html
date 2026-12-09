@@ -389,6 +389,7 @@ const qs=new URLSearchParams(location.search);
 let SRC=(qs.get("from")||qs.get("utm_source")||"").toLowerCase().trim();
 SRC=SRC_MAP[SRC]||(/^[a-z0-9]{1,12}$/.test(SRC)?SRC:"");
 if(!SRC&&qs.get("fbclid")) SRC="fb";
+if(!SRC) SRC="web";      // v32: всеки посетител в браузъра вижда горната част; в Telegram — не
 const AD=!!SRC&&!inTg;
 if(AD){ document.body.classList.add("ad"); st.tab="rsi"; }
 const h=(location.hash||"").slice(1); if(["mine","rsi","gold","whatif","cv"].includes(h)) st.tab=h;
