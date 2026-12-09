@@ -141,6 +141,8 @@
   .minebar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
   .ghost{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:7px 12px;font:700 12.5px Montserrat,sans-serif;cursor:pointer}
   .synced{font-size:11.5px;color:var(--muted);font-weight:600}
+  .addbox input.nudge{animation:nudge .4s;border-color:var(--rose)}
+  @keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
   .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px}
   body:not(.ad) .stick{display:none}
 </style>
@@ -329,7 +331,7 @@ const T={
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
   tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"Edit",done:"Done",
   mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",
-  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
+  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
  bg:{tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
@@ -363,7 +365,7 @@ const T={
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
   tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"Редактирай",done:"Готово",
   mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",
-  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
+  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
   syncTg:"☁️ Пази се в Telegram — на всяко устройство",syncLocal:"Пази се на това устройство",
   mineCta:"🔔 Аларми за тези монети в бота",homeBtn:"📲 Добави на началния екран",homeAdded:"✅ На началния ти екран",rsiNA:"RSI —"}
 };
@@ -571,6 +573,8 @@ async function sparks(ids){   // 7-дневна графика само за м�
 let sp={};
 let mk=null, mineRsi={};
 function bySym(s){ return mk&&mk.find(c=>c.s===s); }
+const NO_SUGG=new Set(["USDT","USDC","DAI","USDE","FDUSD","USDS","PYUSD","TUSD","USD1","USDD","USDG","RLUSD","BUIDL","USDTB","USD0","FRAX","GHO","LUSD","CRVUSD","EURC","EURS","WBTC","WETH","STETH","WSTETH","WEETH","CBBTC","RETH","METH","JITOSOL","MSOL","BSOL","LBTC","SOLVBTC","CLBTC","BTCB","WBNB","WTRX","WEETH","EZETH","RSETH","SUSDE","SUSDS","XAUT","PAXG"]);
+const goodSugg=c=>/^[A-Z0-9]{2,7}$/.test(c.s)&&!NO_SUGG.has(c.s)&&!/wrapped|staked|bridged|usd|dollar|stable/i.test(c.n);
 function spark(pts){ if(!pts||pts.length<2) return "";
   const mn=Math.min(...pts),mx=Math.max(...pts),W=200,H=30,r=mx-mn||1;
   const d=pts.map((v,i)=>`${(i/(pts.length-1)*W).toFixed(1)},${(H-2-(v-mn)/r*(H-4)).toFixed(1)}`).join(" ");
@@ -589,7 +593,7 @@ function renderMine(){
       <div style="display:flex;align-items:center;gap:8px"><div class="pr">${c?money(c.p):"…"}<small>${c?pctHTML(c.ch):""}</small></div><button class="rm" data-rm="${s}">✕</button></div>
       <div class="ex">${c?spark(sp[c.id]):""}${rb}</div></div>`; }).join("");
   const q=($("mineIn").value||"").trim().toUpperCase();
-  const pool=mk?mk.filter(c=>!mine.includes(c.s)&&(q?(c.s.startsWith(q)||c.n.toUpperCase().startsWith(q)):true)).slice(0,q?8:6):[];
+  const pool=mk?mk.filter(c=>!mine.includes(c.s)&&goodSugg(c)&&(q?(c.s.startsWith(q)||c.n.toUpperCase().startsWith(q)):true)).slice(0,q?8:6):[];
   $("mineSugg").innerHTML=pool.map(c=>`<button class="chip sm" data-ma="${c.s}">+ ${c.s}</button>`).join("");
 }
 async function loadMine(){
@@ -601,7 +605,8 @@ async function loadMine(){
     rsiOf(s,"1d").then(r=>{mineRsi[s]=r.v;renderMine()}).catch(()=>{mineRsi[s]=false;renderMine()});
 }
 function addCoin(s){
-  s=(s||"").trim().toUpperCase(); if(!s) return;
+  s=(s||"").trim().toUpperCase();
+  if(!s){ const i=$("mineIn"); i.focus(); i.classList.remove("nudge"); void i.offsetWidth; i.classList.add("nudge"); $("mineSync").textContent=t("mineType"); return; }
   if(mk&&!bySym(s)){ const m=mk.find(c=>c.n.toUpperCase()===s); if(m) s=m.s; else { $("mineSync").textContent=t("mineNo")(s); return; } }
   if(mine.includes(s)) return; if(mine.length>=12){ $("mineSync").textContent=t("mineMax"); return; }
   mine.push(s); saveMine(); $("mineIn").value=""; gc("mine-add/"+s); haptic(); loadMine();
