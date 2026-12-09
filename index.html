@@ -30,9 +30,9 @@
   .chip{border:1px solid var(--line);background:#ffffff0a;color:var(--white);border-radius:999px;padding:8px 12px;font:700 13.5px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
   .chip.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 0 14px #ff2ea860}
   .chip.sm{padding:6px 10px;font-size:12.5px}
-  nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0 10px;margin:0 -2px;
+  nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 0 10px;margin:0 -2px;
       background:linear-gradient(180deg,#0b0710f2 70%,#0b071000)}
-  nav button{border:1px solid var(--line);background:#160c1acc;color:var(--muted);border-radius:16px;padding:9px 2px 8px;font:700 11.5px Montserrat,sans-serif;cursor:pointer;line-height:1.25}
+  nav button{border:1px solid var(--line);background:#160c1acc;color:var(--muted);border-radius:16px;padding:9px 1px 8px;font:700 10.5px Montserrat,sans-serif;cursor:pointer;line-height:1.25}
   nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
   nav button.on{color:#fff;border-color:var(--rose);background:linear-gradient(180deg,#ff2ea833,#ff2ea80d);box-shadow:0 0 16px #ff2ea840 inset}
   section{display:none}
@@ -120,6 +120,29 @@
   .stick.on{transform:none}
   .stick .bigcta{max-width:492px;margin:0 auto;padding:15px 14px;font-size:16.5px}
   body.ad .wrap{padding-bottom:110px}
+  /* ═══ v32: Моите монети ═══ */
+  .mine{display:grid;gap:8px}
+  .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:#00000030}
+  .mrow img{width:34px;height:34px;border-radius:50%;background:#ffffff10}
+  .mrow .nm{font-weight:800;font-size:15.5px;line-height:1.15}
+  .mrow .nm small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .mrow .pr{text-align:right;font-weight:800;font-size:15px;line-height:1.2}
+  .mrow .pr small{display:block;font-size:12px;font-weight:700}
+  .mrow .ex{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:2px}
+  .mrow svg{flex:1;height:30px}
+  .rsib{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;border:1px solid var(--line);white-space:nowrap}
+  .rm{border:0;background:#ff4d6d22;color:#ff8fa3;border-radius:10px;width:30px;height:30px;font-size:15px;cursor:pointer;display:none}
+  .editing .rm{display:block}
+  .addbox{display:flex;gap:8px;margin-top:4px}
+  .addbox input{flex:1;min-width:0;border:1px solid var(--line);background:#00000040;color:#fff;border-radius:14px;padding:12px 14px;font:700 15px Montserrat,sans-serif;text-transform:uppercase}
+  .addbox button{border:0;border-radius:14px;padding:0 16px;font:800 15px Montserrat,sans-serif;background:var(--rose);color:#fff;cursor:pointer}
+  .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .empty{text-align:center;padding:18px 6px 6px;color:var(--muted);font-weight:600;font-size:14px;line-height:1.5}
+  .minebar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
+  .ghost{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:7px 12px;font:700 12.5px Montserrat,sans-serif;cursor:pointer}
+  .synced{font-size:11.5px;color:var(--muted);font-weight:600}
+  .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px}
+  body:not(.ad) .stick{display:none}
 </style>
 </head>
 <body>
@@ -154,11 +177,26 @@
   </div>
 
   <nav>
+    <button data-tab="mine"><i>⭐</i><span data-t="tMine">My coins</span></button>
     <button data-tab="rsi"><i>📈</i><span data-t="tRsi">RSI</span></button>
     <button data-tab="gold"><i>🥇</i><span data-t="tGold">Gold</span></button>
     <button data-tab="whatif"><i>🔮</i><span data-t="tWhatif">What if</span></button>
     <button data-tab="cv"><i>💱</i><span data-t="tCv">Convert</span></button>
   </nav>
+
+  <!-- ─────────── v32: Моите монети ─────────── -->
+  <section id="s-mine">
+    <h1 data-t="mineH">My coins</h1>
+    <p class="sub" data-t="mineSub">Your coins with live prices, 24h change, 7-day chart and daily RSI.</p>
+    <div class="panel">
+      <div class="minebar"><span class="synced" id="mineSync"></span><button class="ghost" id="mineEdit" data-t="edit">Edit</button></div>
+      <div class="mine" id="mineList"></div>
+      <div class="addbox"><input id="mineIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="mineAdd">+</button></div>
+      <div class="sugg" id="mineSugg"></div>
+    </div>
+    <a class="cta" data-link="app_mine" data-t="mineCta">🔔 Price alarms for these coins in the bot</a>
+    <button class="cta" id="homeBtn" style="display:none;background:#ffffff12;box-shadow:none;border:1px solid var(--line)" data-t="homeBtn">📲 Add to home screen</button>
+  </section>
 
   <!-- ─────────── RSI ─────────── -->
   <section id="s-rsi">
@@ -277,7 +315,7 @@ const T={
   p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"},
   line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`,line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
   cvH:"Converter",cvSub:"Crypto ↔ dollars, euros, gold. Live prices.",cvCta:"💱 200+ coins in the bot",
-  foot:"Prices: CoinGecko and Coinbase. Information and tools — no trading signals, not financial advice.",
+  foot:"Prices: CoinGecko and Coinbase. Information and tools — no trading signals, not financial advice. Anonymous visit counter (GoatCounter): no cookies, no personal data.",
   cRsiT:"RSI(14) right now",cGoldT:"Gold & silver today",cWiT:"What if you had bought…?",cWorth:"would be worth today:",
   cInd:"An indicator, not a buy or sell signal.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
   shareRsi:"Live RSI for BTC, ETH and SOL — free:",shareGold:"Gold & silver price per gram — free:",shareWi:"What if you had bought…? Try it free:",
@@ -288,7 +326,12 @@ const T={
   adF1:"RSI alerts for BTC, ETH & SOL, 4h and 1 day",adF2:"Gold & silver per gram, 24K to 14K",
   adF3:"Price alarms, watchlist & portfolio",adF4:"What-if, converter & DCA calculators",
   adMsg:"📉 <b>ETH · RSI on 4 hours: 28.6</b><br>Entered the zone below 30 (textbook “oversold”).<br><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
-  adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it"},
+  adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
+  tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"Edit",done:"Done",
+  mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",
+  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
+  syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
+  mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
  bg:{tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
   rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
   lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"Всичките шест",
@@ -306,7 +349,7 @@ const T={
   p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"},
   line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`,line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
   cvH:"Конвертор",cvSub:"Крипто ↔ долари, евро, злато. Цени на живо.",cvCta:"💱 200+ монети в бота",
-  foot:"Цени: CoinGecko и Coinbase. Информация и инструменти — без сигнали за търговия, не е финансов съвет.",
+  foot:"Цени: CoinGecko и Coinbase. Информация и инструменти — без сигнали за търговия, не е финансов съвет. Анонимен брояч на посещения (GoatCounter): без бисквитки и без лични данни.",
   cRsiT:"RSI(14) в момента",cGoldT:"Злато и сребро днес",cWiT:"Ами ако беше купил…?",cWorth:"днес щяха да струват:",
   cInd:"Индикатор, не сигнал за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
   shareRsi:"RSI на живо за BTC, ETH и SOL — безплатно:",shareGold:"Цена на златото и среброто на грам — безплатно:",shareWi:"Ами ако беше купил…? Пробвай безплатно:",
@@ -317,7 +360,12 @@ const T={
   adF1:"RSI известия за BTC, ETH и SOL, 4 часа и 1 ден",adF2:"Злато и сребро на грам, от 24K до 14K",
   adF3:"Аларми за цени, Watchlist и портфейл",adF4:"„Ами ако“, конвертор и DCA калкулатори",
   adMsg:"📉 <b>ETH · RSI на 4 часа: 28.6</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
-  adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай"}
+  adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
+  tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"Редактирай",done:"Готово",
+  mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",
+  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
+  syncTg:"☁️ Пази се в Telegram — на всяко устройство",syncLocal:"Пази се на това устройство",
+  mineCta:"🔔 Аларми за тези монети в бота",homeBtn:"📲 Добави на началния екран",homeAdded:"✅ На началния ти екран",rsiNA:"RSI —"}
 };
 const BOT="https://t.me/RoseSignalsBG_bot";
 const OZ_G=31.1034768;
@@ -341,7 +389,7 @@ SRC=SRC_MAP[SRC]||(/^[a-z0-9]{1,12}$/.test(SRC)?SRC:"");
 if(!SRC&&qs.get("fbclid")) SRC="fb";
 const AD=!!SRC&&!inTg;
 if(AD){ document.body.classList.add("ad"); st.tab="rsi"; }
-const h=(location.hash||"").slice(1); if(["rsi","gold","whatif","cv"].includes(h)) st.tab=h;
+const h=(location.hash||"").slice(1); if(["mine","rsi","gold","whatif","cv"].includes(h)) st.tab=h;
 const $=id=>document.getElementById(id);
 const t=k=>T[st.lang][k];
 function save(){try{localStorage.setItem("rs_live",JSON.stringify(st))}catch(e){}}
@@ -491,6 +539,92 @@ function calcCv(){
   $("cvUnit").textContent=`1 ${label(st.cvFrom)} ≈ ${fmtAsset(f/to,st.cvTo)}`;
 }
 
+/* ═══════════ v32: Моите монети ═══════════ */
+const CS=inTg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast("6.9");
+let mine=[]; let editing=false;
+try{ mine=JSON.parse(localStorage.getItem("rs_coins")||"[]"); }catch(e){ mine=[]; }
+function saveMine(){
+  try{ localStorage.setItem("rs_coins",JSON.stringify(mine)); }catch(e){}
+  if(CS) try{ tg.CloudStorage.setItem("coins",JSON.stringify(mine)); }catch(e){}
+}
+function loadCloud(){ if(!CS) return;
+  try{ tg.CloudStorage.getItem("coins",(err,v)=>{ if(err||!v) { if(mine.length) saveMine(); return; }
+    try{ const c=JSON.parse(v); if(Array.isArray(c)){ mine=c.slice(0,12); try{localStorage.setItem("rs_coins",v)}catch(e){} if(st.tab==="mine") loadMine(); } }catch(e){} }); }catch(e){}
+}
+async function market(){
+  const cur=st.cur;
+  return cached("mk_"+cur,3*60e3,async()=>{
+    const pages=await Promise.all([1,2].map(p=>fetchJSON(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur}&order=market_cap_desc&per_page=125&page=${p}&sparkline=false`)));
+    const seen=new Set();   // при еднакъв символ остава по-голямата монета
+    return pages.flat().filter(c=>{const k=c.symbol.toUpperCase(); if(seen.has(k)) return false; seen.add(k); return true;})
+      .map(c=>({id:c.id,s:c.symbol.toUpperCase(),n:c.name,img:c.image,p:c.current_price,ch:c.price_change_percentage_24h}));
+  });
+}
+async function sparks(ids){   // 7-дневна графика само за моите монети
+  if(!ids.length) return {};
+  const key="sp_"+st.cur+"_"+ids.slice().sort().join(",");
+  return cached(key,10*60e3,async()=>{
+    const rows=await fetchJSON(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${st.cur}&ids=${ids.join(",")}&sparkline=true`);
+    const o={}; for(const c of rows) o[c.id]=((c.sparkline_in_7d||{}).price||[]).filter((_,i,a)=>i%4===0||i===a.length-1); return o;
+  });
+}
+let sp={};
+let mk=null, mineRsi={};
+function bySym(s){ return mk&&mk.find(c=>c.s===s); }
+function spark(pts){ if(!pts||pts.length<2) return "";
+  const mn=Math.min(...pts),mx=Math.max(...pts),W=200,H=30,r=mx-mn||1;
+  const d=pts.map((v,i)=>`${(i/(pts.length-1)*W).toFixed(1)},${(H-2-(v-mn)/r*(H-4)).toFixed(1)}`).join(" ");
+  const col=pts[pts.length-1]>=pts[0]?"#3ddc97":"#ff5c7a";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; }
+function renderMine(){
+  $("mineSync").textContent=CS?t("syncTg"):t("syncLocal");
+  $("mineEdit").textContent=editing?t("done"):t("edit"); $("mineEdit").style.visibility=mine.length?"visible":"hidden";
+  $("mineIn").placeholder=t("minePh");
+  const L=$("mineList"); L.classList.toggle("editing",editing);
+  if(!mine.length){ L.innerHTML=`<div class="empty">${t("mineEmpty")}<br><button class="chip on" style="margin-top:12px" data-mq="1">${t("mineQuick")}</button></div>`; }
+  else L.innerHTML=mine.map(s=>{ const c=bySym(s); const r=mineRsi[s];
+    const rb=r==null?"":r===false?`<span class="rsib" style="color:var(--muted)">${t("rsiNA")}</span>`:`<span class="rsib" style="color:${zcol(r)};border-color:${zcol(r)}">RSI ${r.toFixed(0)}</span>`;
+    return `<div class="mrow"><img src="${c?c.img:"logo.png"}" alt="" loading="lazy">
+      <div class="nm">${s}<small>${c?c.n:"…"}</small></div>
+      <div style="display:flex;align-items:center;gap:8px"><div class="pr">${c?money(c.p):"…"}<small>${c?pctHTML(c.ch):""}</small></div><button class="rm" data-rm="${s}">✕</button></div>
+      <div class="ex">${c?spark(sp[c.id]):""}${rb}</div></div>`; }).join("");
+  const q=($("mineIn").value||"").trim().toUpperCase();
+  const pool=mk?mk.filter(c=>!mine.includes(c.s)&&(q?(c.s.startsWith(q)||c.n.toUpperCase().startsWith(q)):true)).slice(0,q?8:6):[];
+  $("mineSugg").innerHTML=pool.map(c=>`<button class="chip sm" data-ma="${c.s}">+ ${c.s}</button>`).join("");
+}
+async function loadMine(){
+  renderMine();
+  try{ mk=await market(); }catch(e){ $("mineSync").textContent=t("err"); return; }
+  renderMine();
+  sparks(mine.map(bySym).filter(Boolean).map(c=>c.id)).then(o=>{sp=o;renderMine()}).catch(()=>{});
+  for(const s of mine) if(mineRsi[s]===undefined)
+    rsiOf(s,"1d").then(r=>{mineRsi[s]=r.v;renderMine()}).catch(()=>{mineRsi[s]=false;renderMine()});
+}
+function addCoin(s){
+  s=(s||"").trim().toUpperCase(); if(!s) return;
+  if(mk&&!bySym(s)){ const m=mk.find(c=>c.n.toUpperCase()===s); if(m) s=m.s; else { $("mineSync").textContent=t("mineNo")(s); return; } }
+  if(mine.includes(s)) return; if(mine.length>=12){ $("mineSync").textContent=t("mineMax"); return; }
+  mine.push(s); saveMine(); $("mineIn").value=""; gc("mine-add/"+s); haptic(); loadMine();
+}
+/* Добави на началния екран (Telegram 8.0+) */
+function homeScreen(){
+  const b=$("homeBtn"); if(!(inTg&&tg.isVersionAtLeast&&tg.isVersionAtLeast("8.0")&&tg.addToHomeScreen)) return;
+  try{ tg.checkHomeScreenStatus(stt=>{ if(stt==="unsupported") return; b.style.display="block";
+    if(stt==="added"){ b.textContent=t("homeAdded"); b.disabled=true; } }); }catch(e){}
+  b.onclick=()=>{ try{ tg.addToHomeScreen(); gc("home-screen"); }catch(e){} };
+  try{ tg.onEvent("homeScreenAdded",()=>{ b.textContent=t("homeAdded"); b.disabled=true; }); }catch(e){}
+}
+
+/* ═══════════ v32: анонимен брояч (GoatCounter — без бисквитки, без лични данни) ═══════════ */
+const GC_URL="https://rosesignals.goatcounter.com/count";
+const gcQ=[];
+function gc(path){ const ev={path:path,title:path,event:true};
+  if(window.goatcounter&&window.goatcounter.count) try{ window.goatcounter.count(ev); }catch(e){} else gcQ.push(ev); }
+(function(){ const sc=document.createElement("script"); sc.async=true; sc.src="https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter=GC_URL; sc.dataset.goatcounterSettings=JSON.stringify({no_onload:true});
+  sc.onload=()=>{ gcQ.splice(0).forEach(ev=>{ try{window.goatcounter.count(ev)}catch(e){} }); };
+  document.head.appendChild(sc); })();
+
 /* ═══════════ Картинки за споделяне ═══════════ */
 const LOGO=new Image(); LOGO.src="logo.png"; const QRF=new Image(); QRF.src="qr.png";
 function qrCanvas(tag){ try{ const q=qrcode(0,"M"); q.addData(`${BOT}?start=${tag}`); q.make();
@@ -620,18 +754,20 @@ function render(){
   const opts=CV_ASSETS.map(([s])=>`<option value="${s}">${label(s)}</option>`).join("");
   $("cvFrom").innerHTML=opts; $("cvTo").innerHTML=opts; $("cvFrom").value=st.cvFrom; $("cvTo").value=st.cvTo;
   $("cvQuick").innerHTML=[["1","BTC","USD"],["1","ETH","EUR"],["100","EUR","BTC"],["1","GOLD","EUR"]].map(([a,f,to])=>`<button class="chip sm" data-q="${a}|${f}|${to}">${a} ${label(f)} → ${label(to)}</button>`).join("");
-  renderGrid(); if(metals) renderMetals(); showWhatif(); if(px) calcCv();
+  renderGrid(); if(metals) renderMetals(); showWhatif(); if(px) calcCv(); renderMine();
   $("tgbar").style.display=inTg?"none":"block";
 }
-function show(tab){ st.tab=tab; save(); render(); haptic();
+function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
+  if(tab==="mine") loadMine();
   if(tab==="rsi") loadRsi(); if(tab==="gold") loadMetals(); if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
+  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) gc("cta/"+(a0.dataset.link||"ad"));
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
   const b=e.target.closest("button,[data-pick]"); if(!b) return; const d=b.dataset;
   if(d.tab) show(d.tab);
   else if(d.l){ st.lang=d.l; save(); render(); }
-  else if(d.c){ st.cur=d.c; last=null; $("res").style.display="none"; save(); render(); if(st.tab==="gold") renderMetals(); }
+  else if(d.c){ st.cur=d.c; last=null; $("res").style.display="none"; save(); render(); if(st.tab==="gold") renderMetals(); if(st.tab==="mine") loadMine(); }
   else if(d.rs){ st.rsiSym=d.rs; save(); render(); loadRsi(); haptic(); }
   else if(d.rt){ st.rsiTf=d.rt; save(); render(); loadRsi(); haptic(); }
   else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); }
@@ -640,9 +776,16 @@ document.addEventListener("click",e=>{
   else if(d.coin){ st.coin=d.coin; save(); render(); }
   else if(d.p){ st.period=d.p; save(); render(); }
   else if(d.q){ const [a,f,to]=d.q.split("|"); $("cvAmt").value=a; st.cvFrom=f; st.cvTo=to; save(); render(); }
-  else if(d.share) share(d.share);
+  else if(d.share){ gc("share/"+d.share); share(d.share); }
+  else if(d.ma) addCoin(d.ma);
+  else if(d.mq){ mine=["BTC","ETH","SOL"]; saveMine(); gc("mine-quick"); haptic(); loadMine(); }
+  else if(d.rm){ mine=mine.filter(x=>x!==d.rm); saveMine(); haptic(); renderMine(); }
 });
 $("go").onclick=runWhatif;
+$("mineAdd").onclick=()=>addCoin($("mineIn").value);
+$("mineIn").oninput=()=>renderMine();
+$("mineIn").onkeydown=e=>{ if(e.key==="Enter") addCoin($("mineIn").value); };
+$("mineEdit").onclick=()=>{ editing=!editing; renderMine(); };
 $("grams").oninput=calcGold;
 $("cvAmt").oninput=calcCv;
 $("cvFrom").onchange=e=>{st.cvFrom=e.target.value;save();calcCv()};
@@ -650,7 +793,9 @@ $("cvTo").onchange=e=>{st.cvTo=e.target.value;save();calcCv()};
 $("cvSwap").onclick=()=>{[st.cvFrom,st.cvTo]=[st.cvTo,st.cvFrom];save();render()};
 $("tglink").href=botLink("web");
 addEventListener("resize",()=>{clearTimeout(window._r);window._r=setTimeout(paintSky,150)});
-buildGauge(); paintSky(); render(); show(st.tab);
+if(!AD&&!h&&mine.length) st.tab="mine";
+gc("open/"+(AD?"ad-"+SRC:inTg?"telegram":"web"));
+buildGauge(); paintSky(); render(); show(st.tab); loadCloud(); homeScreen();
 if(AD){ window.scrollTo({top:0}); document.body.dataset.ready="1";
   if("IntersectionObserver" in window) new IntersectionObserver(([e])=>$("stick").classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0)).observe($("heroCta"));
   else $("stick").classList.add("on"); }
