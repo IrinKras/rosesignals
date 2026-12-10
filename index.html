@@ -63,6 +63,10 @@
   .coin{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 22px Montserrat,sans-serif;color:#5a3d10}
   .coin.au{background:radial-gradient(circle at 35% 30%,#fff1b8,#f0c45c 45%,#a8761c);box-shadow:0 0 22px #f0c45c55}
   .coin.ag{background:radial-gradient(circle at 35% 30%,#fff,#d2d8e2 45%,#7d8696);color:#3b414c;box-shadow:0 0 22px #d2d8e244}
+  .coin.pt{background:radial-gradient(circle at 35% 30%,#f4fbff,#b0c8de 45%,#5d7590);color:#263a50;box-shadow:0 0 22px #b0c8de44}
+  .coin.pd{background:radial-gradient(circle at 35% 30%,#fbf6ff,#c8bad6 45%,#76688a);color:#3a2f48;box-shadow:0 0 22px #c8bad644}
+  .spotsrc{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.45}
+  .spotsrc a{color:var(--rose2)}
   .metal .nm{font-weight:800;font-size:15px}
   .metal .g{font-weight:900;font-size:28px;line-height:1.1}
   .metal .oz{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -235,6 +239,17 @@
       <div class="metal"><div class="coin ag">Ag</div>
         <div><div class="nm" data-t="silver">Silver</div><div class="g" id="agG">—</div><div class="oz" id="agOz">&nbsp;</div></div>
         <div class="ch" id="agCh"></div></div>
+      <div id="spotRows" style="display:none">
+        <div class="sep"></div>
+        <div class="metal"><div class="coin pt">Pt</div>
+          <div><div class="nm" data-t="platinum">Platinum</div><div class="g" id="ptG">—</div><div class="oz" id="ptOz">&nbsp;</div></div>
+          <div class="ch" id="ptCh"></div></div>
+        <div class="sep"></div>
+        <div class="metal"><div class="coin pd">Pd</div>
+          <div><div class="nm" data-t="palladium">Palladium</div><div class="g" id="pdG">—</div><div class="oz" id="pdOz">&nbsp;</div></div>
+          <div class="ch" id="pdCh"></div></div>
+        <div class="spotsrc" id="spotSrc"></div>
+      </div>
     </div>
     <div class="panel">
       <div class="lbl" data-t="howMuch">How much is it worth?</div>
@@ -311,6 +326,10 @@ const T={
   goldH:"Gold & silver today",goldSub:"Price per gram and per ounce.",gold:"Gold",silver:"Silver",perG:"/ gram",
   oz:(p)=>`1 ounce (31.1 g): ${p}`,howMuch:"How much is it worth?",g:"grams",
   karatNote:(k,p)=>`${k} = ${p}% pure gold. Metal value only — shops add workmanship.`,
+  platinum:"Platinum",palladium:"Palladium",goldH4:"Precious metals today",
+  purNote:(k,p,m)=>`${k} = ${p}% pure ${m}. Metal value only — shops add workmanship.`,
+  spotSrc:(h,ago)=>`Platinum &amp; palladium: spot price, updated every ${h} h (last: ${ago}). <a href="https://metalcharts.org" target="_blank" rel="noopener">Metal prices by MetalCharts</a>`,
+  agoH:(n)=>n<1?"under 1 h ago":`${n} h ago`,
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
   goldCta:"🔔 Gold price alarm in the bot",h24:"24h",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
@@ -345,6 +364,10 @@ const T={
   goldH:"Злато и сребро днес",goldSub:"Цена на грам и на унция.",gold:"Злато",silver:"Сребро",perG:"/ грам",
   oz:(p)=>`1 унция (31.1 г): ${p}`,howMuch:"Колко струва?",g:"грама",
   karatNote:(k,p)=>`${k} = ${p}% чисто злато. Само стойността на метала — бижутата струват повече заради изработката.`,
+  platinum:"Платина",palladium:"Паладий",goldH4:"Ценни метали днес",
+  purNote:(k,p,m)=>`${k} = ${p}% чист${m==="платина"?"а":""} ${m}. Само стойността на метала — бижутата струват повече заради изработката.`,
+  spotSrc:(h,ago)=>`Платина и паладий: спот цена, обновява се на всеки ${h} ч (последно: ${ago}). <a href="https://metalcharts.org" target="_blank" rel="noopener">Metal prices by MetalCharts</a>`,
+  agoH:(n)=>n<1?"преди по-малко от 1 ч":`преди ${n} ч`,
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
   goldCta:"🔔 Аларма за цената на златото",h24:"24ч",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
@@ -376,6 +399,7 @@ const RSI_COINS=["BTC","ETH","SOL"], RSI_TFS=["4h","1d"];
 const COINS=[["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"]];
 const PERIODS={"1m":30,"3m":91,"6m":182,"1y":365};
 const KARATS=[["24K",99.9],["22K",91.6],["18K",75],["14K",58.5]];
+const PURITY={au:KARATS,ag:[],pt:[["Pt950",95],["Pt900",90]],pd:[["Pd950",95],["Pd500",50]]};
 const CV_ASSETS=[["USD","usd"],["EUR","eur"],["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"],["GOLD","pax-gold"],["SILVER","kinesis-silver"]];
 
 let st={lang:"en",cur:"usd",tab:"rsi",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
@@ -485,18 +509,40 @@ async function loadMetals(){
   renderMetals();
 }
 function mp(id){ return metals&&metals[id]?{oz:metals[id][st.cur],ch:metals[id][st.cur+"_24h_change"]}:null; }
+/* v33: платина и паладий от metals.json (пише го ботът на всеки 6 часа) */
+let spot=null;
+async function loadSpot(){
+  try{ spot=await cached("spot",30*60e3,()=>fetchJSON("metals.json?h="+Math.floor(Date.now()/36e5))); }catch(e){ spot=null; }
+  renderMetals();
+}
+function spotOf(sym){ if(!spot||!spot.usd||!spot.usd[sym]) return null; const r=st.cur==="eur"?spot.eur_rate:1; if(!r) return null;
+  return {oz:spot.usd[sym].p*r,ch:spot.usd[sym].ch}; }
+function metalOz(k){ return k==="au"?mp("pax-gold"):k==="ag"?mp("kinesis-silver"):k==="pt"?spotOf("XPT"):spotOf("XPD"); }
+const hasSpot=()=>!!(spotOf("XPT")||spotOf("XPD"));
 function renderMetals(){
-  for(const [k,id] of [["au","pax-gold"],["ag","kinesis-silver"]]){ const m=mp(id); if(!m) continue;
+  const four=hasSpot(); $("spotRows").style.display=four?"block":"none";
+  document.querySelector('#s-gold h1').textContent=four?t("goldH4"):t("goldH");
+  if(four){ const ago=Math.floor((Date.now()-Date.parse(spot.updated))/36e5); $("spotSrc").innerHTML=t("spotSrc")(spot.every_h||6,t("agoH")(ago)); }
+  if(!four&&(st.metal==="pt"||st.metal==="pd")) st.metal="au";
+  renderPick();
+  for(const k of ["au","ag","pt","pd"]){ const m=metalOz(k); if(!m) continue;
     $(k+"G").innerHTML=`${money(m.oz/OZ_G)} <span style="font-size:14px;color:var(--muted)">${t("perG")}</span>`;
     $(k+"Oz").textContent=t("oz")(money(m.oz)); $(k+"Ch").innerHTML=`${pctHTML(m.ch)}<div class="oz">${t("h24")}</div>`; }
   calcGold();
 }
+function curPur(){ const list=PURITY[st.metal]||[]; if(!list.length) return null;
+  let k=list.find(x=>x[0]===st.karat); if(!k){ k=list[0]; st.karat=k[0]; } return k; }
+function renderPick(){
+  const ms=[["au",t("gold")],["ag",t("silver")]].concat(hasSpot()?[["pt",t("platinum")],["pd",t("palladium")]]:[]);
+  $("metalPick").innerHTML=ms.map(([k,n])=>`<button class="chip ${k===st.metal?"on":""}" data-mt="${k}">${n}</button>`).join("");
+  const k=curPur(); $("karats").innerHTML=(PURITY[st.metal]||[]).map(([x])=>`<button class="chip sm ${k&&x===k[0]?"on":""}" data-k="${x}">${x}</button>`).join("");
+}
 function calcGold(){
-  const g=parseFloat($("grams").value)||0, m=mp(st.metal==="au"?"pax-gold":"kinesis-silver"); if(!m){$("gVal").textContent="—";return;}
-  const pur=st.metal==="au"?KARATS.find(k=>k[0]===st.karat)[1]/100:1;
+  const g=parseFloat($("grams").value)||0, m=metalOz(st.metal); if(!m){$("gVal").textContent="—";return;}
+  const k=curPur(), pur=k?k[1]/100:1;
   $("gVal").textContent=money(g*m.oz/OZ_G*pur);
-  $("gNote").textContent=st.metal==="au"?t("karatNote")(st.karat,KARATS.find(k=>k[0]===st.karat)[1]):"";
-  $("karats").style.display=st.metal==="au"?"flex":"none";
+  $("gNote").textContent=!k?"":st.metal==="au"?t("karatNote")(k[0],k[1]):t("purNote")(k[0],k[1],t(st.metal==="pt"?"platinum":"palladium").toLowerCase());
+  $("karats").style.display=k?"flex":"none";
 }
 
 /* ═══════════ Ами ако ═══════════ */
@@ -766,20 +812,19 @@ function render(){
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
   $("rsiCoins").innerHTML=RSI_COINS.map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
-  $("metalPick").innerHTML=[["au",t("gold")],["ag",t("silver")]].map(([k,n])=>`<button class="chip ${k===st.metal?"on":""}" data-mt="${k}">${n}</button>`).join("");
-  $("karats").innerHTML=KARATS.map(([k])=>`<button class="chip sm ${k===st.karat?"on":""}" data-k="${k}">${k}</button>`).join("");
+  renderPick();
   $("coins").innerHTML=COINS.map(([s])=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${s}</button>`).join("");
   $("periods").innerHTML=Object.keys(PERIODS).map(k=>`<button class="chip ${k===st.period?"on":""}" data-p="${k}">${t("p")[k]}</button>`).join("");
   $("amtCur").textContent=SIGN[st.cur];
   const opts=CV_ASSETS.map(([s])=>`<option value="${s}">${label(s)}</option>`).join("");
   $("cvFrom").innerHTML=opts; $("cvTo").innerHTML=opts; $("cvFrom").value=st.cvFrom; $("cvTo").value=st.cvTo;
   $("cvQuick").innerHTML=[["1","BTC","USD"],["1","ETH","EUR"],["100","EUR","BTC"],["1","GOLD","EUR"]].map(([a,f,to])=>`<button class="chip sm" data-q="${a}|${f}|${to}">${a} ${label(f)} → ${label(to)}</button>`).join("");
-  renderGrid(); if(metals) renderMetals(); showWhatif(); if(px) calcCv(); renderMine();
+  renderGrid(); if(metals||spot) renderMetals(); showWhatif(); if(px) calcCv(); renderMine();
   $("tgbar").style.display=inTg?"none":"block";
 }
 function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="mine") loadMine();
-  if(tab==="rsi") loadRsi(); if(tab==="gold") loadMetals(); if(tab==="cv") loadPx();
+  if(tab==="rsi") loadRsi(); if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
   const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) gc("cta/"+((a0.dataset.link||"ad").startsWith("app_mine")?"app_mine":(a0.dataset.link||"ad")));
