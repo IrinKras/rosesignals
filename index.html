@@ -346,7 +346,7 @@ const T={
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
   hBelow:"below 30",hAbove:"above 70",hLow:"lowest",hHigh:"highest",
   mapH:"RSI map · top 20",mapSub:"The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.",
-  mapNote:"🔔 Bot alerts cover BTC, ETH and SOL. RSI is an indicator, not a buy or sell signal.",mapShare:"📸 Share the RSI map",
+  mapNote:"🔔 The bot can message you for the top 10 coins (/rsi). RSI is an indicator, not a buy or sell signal.",mapShare:"📸 Share the RSI map",
   mBelow:"below 30 (1d)",mMid:"between 30–70",mAbove:"above 70 (1d)",mCoin:"COIN",mapErr:"Couldn't load the map right now. Try again in a minute.",
   shareMap:"RSI map of the top 20 coins — free:",cMapT:"RSI map · top 20",
   rsiInd:"RSI shows how strong the recent move was — it doesn't predict the next one. A coin can stay below 30 or above 70 for days. One piece of information, not a buy or sell signal.",
@@ -390,7 +390,7 @@ const T={
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
   hBelow:"под 30",hAbove:"над 70",hLow:"най-нисък",hHigh:"най-висок",
   mapH:"RSI карта · топ 20",mapSub:"Целият пазар с един поглед: дневен и 4-часов RSI за 20-те най-големи монети.",
-  mapNote:"🔔 Известията в бота са за BTC, ETH и SOL. RSI е индикатор, не сигнал за покупка или продажба.",mapShare:"📸 Сподели RSI картата",
+  mapNote:"🔔 Ботът може да ти пише за топ 10 монети (/rsi). RSI е индикатор, не сигнал за покупка или продажба.",mapShare:"📸 Сподели RSI картата",
   mBelow:"под 30 (1д)",mMid:"между 30–70",mAbove:"над 70 (1д)",mCoin:"МОНЕТА",mapErr:"Картата не се зареди. Опитай пак след минута.",
   shareMap:"RSI карта на топ 20 монети — безплатно:",cMapT:"RSI карта · топ 20",
   rsiInd:"RSI показва колко силно се е движила цената досега — не предсказва следващото движение. Монета може да стои под 30 или над 70 дни наред. Една информация, не сигнал за покупка или продажба.",
@@ -503,6 +503,7 @@ async function rsiOf(sym,tf){
     return {v, ts:rows[rows.length-1][0], close:rows[rows.length-1][1], hist:wilderSeries(cl).slice(-30)};
   });
 }
+const rsiR=v=>{ const r=Math.round(v); return (r===30||r===70)?v.toFixed(1):String(r); };   // близо до границата → 29.6 / 30.2
 const zcol=v=>v<30?"var(--blue)":v>70?"var(--orange)":"var(--rose2)";
 const zhex=v=>v<30?"#5a9bff":v>70?"#ffa02d":"#ff8fd0";
 function arc(cx,cy,r,a0,a1){ const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
@@ -573,7 +574,7 @@ async function loadMap(force){
 }
 function renderMap(){
   if(!mapRows||!mapRows.length) return;
-  const cls=v=>v==null?"":v<30?"lo":v>70?"hi":"", txt=v=>v==null?"—":v.toFixed(0), tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
+  const cls=v=>v==null?"":v<30?"lo":v>70?"hi":"", txt=v=>v==null?"—":rsiR(v), tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
   const lo=mapRows.filter(r=>r.d<30).length, hi=mapRows.filter(r=>r.d>70).length;
   $("mapBody").innerHTML=`<div class="msum"><div style="color:var(--blue)">${lo}<small>${t("mBelow")}</small></div><div>${mapRows.length-lo-hi}<small>${t("mMid")}</small></div><div style="color:var(--orange)">${hi}<small>${t("mAbove")}</small></div></div>
     <div class="hmap"><div class="h" style="text-align:left">${t("mCoin")}</div><div class="h">${tfl("4h")}</div><div class="h">${tfl("1d")}</div>`+
@@ -588,14 +589,14 @@ function drawMapCard(){
   mapRows.slice(0,20).forEach((r,i)=>{ const col=i<10?0:1, row=i%10, X=70+col*(colW+40), Y=top+row*rowH;
     x.fillStyle="#f6f2f6"; x.font="800 32px Montserrat"; x.fillText(`${i+1}. ${r.s}`,X,Y+30);
     const v=r.d, bx=X+colW-110; x.fillStyle=v<30?"rgba(90,155,255,.22)":v>70?"rgba(255,160,45,.22)":"rgba(255,255,255,.06)";
-    x.beginPath(); x.roundRect(bx,Y,110,44,12); x.fill(); x.fillStyle=zhex(v); x.font="900 30px Montserrat"; x.textAlign="center"; x.fillText(v.toFixed(0),bx+55,Y+32); x.textAlign="left"; });
+    x.beginPath(); x.roundRect(bx,Y,110,44,12); x.fill(); x.fillStyle=zhex(v); x.font="900 30px Montserrat"; x.textAlign="center"; x.fillText(rsiR(v),bx+55,Y+32); x.textAlign="left"; });
   x.fillStyle="#ff8fd0"; fitFont(x,t("cInd"),30,W-140,700); x.fillText(t("cInd"),70,952);
 }
 function renderGrid(){
   const tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
   let s=`<div></div>`+RSI_TFS.map(f=>`<div class="h">${tfl(f)}</div>`).join("");
   for(const c of RSI_COINS){ s+=`<div>${c}</div>`; for(const f of RSI_TFS){ const r=rsiVals[c+f];
-    s+=`<div class="c ${c===st.rsiSym&&f===st.rsiTf?"on":""}" data-pick="${c}|${f}" style="color:${r?zcol(r.v):"var(--muted)"}">${r?r.v.toFixed(0):"…"}</div>`; } }
+    s+=`<div class="c ${c===st.rsiSym&&f===st.rsiTf?"on":""}" data-pick="${c}|${f}" style="color:${r?zcol(r.v):"var(--muted)"}">${r?rsiR(r.v):"…"}</div>`; } }
   $("grid6").innerHTML=s;
 }
 
@@ -746,7 +747,7 @@ function renderMine(){
   const L=$("mineList"); L.classList.toggle("editing",editing);
   if(!mine.length){ L.innerHTML=`<div class="empty">${t("mineEmpty")}<br><button class="chip on" style="margin-top:12px" data-mq="1">${t("mineQuick")}</button></div>`; }
   else L.innerHTML=mine.map(s=>{ const c=bySym(s); const r=mineRsi[s];
-    const rb=r==null?"":r===false?`<span class="rsib" style="color:var(--muted)">${t("rsiNA")}</span>`:`<span class="rsib" style="color:${zcol(r)};border-color:${zcol(r)}">RSI ${r.toFixed(0)}</span>`;
+    const rb=r==null?"":r===false?`<span class="rsib" style="color:var(--muted)">${t("rsiNA")}</span>`:`<span class="rsib" style="color:${zcol(r)};border-color:${zcol(r)}">RSI ${rsiR(r)}</span>`;
     return `<div class="mrow"><img src="${c?c.img:"logo.png"}" alt="" loading="lazy">
       <div class="nm">${s}<small>${c?c.n:"…"}</small></div>
       <div style="display:flex;align-items:center;gap:8px"><div class="pr">${c?money(c.p):"…"}<small>${c?pctHTML(c.ch):""}</small></div><button class="rm" data-rm="${s}">✕</button></div>
@@ -824,7 +825,7 @@ function drawRsiCard(){
     x.fillStyle=zhex(r.v); x.font="900 120px Montserrat"; x.textAlign="center"; x.fillText(r.v.toFixed(1),cx,cy+150);
     x.fillStyle="#f6f2f6"; x.font="800 40px Montserrat"; x.fillText(`${st.rsiSym} · ${st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf}`,cx,cy+210); x.textAlign="left"; }
   let y=380; x.font="700 30px Montserrat";
-  const others=RSI_COINS.map(s=>`${s} ${rsiVals[s+"1d"]?rsiVals[s+"1d"].v.toFixed(0):"—"}`).join("   ·   ");
+  const others=RSI_COINS.map(s=>`${s} ${rsiVals[s+"1d"]?rsiR(rsiVals[s+"1d"].v):"—"}`).join("   ·   ");
   x.fillStyle="#a796ab"; x.fillText((st.lang==="bg"?"Дневно: ":"Daily: ")+others,70,y);
   x.fillStyle="#ff8fd0"; fitFont(x,t("cInd"),32,W-140,700); x.fillText(t("cInd"),70,935);
 }
