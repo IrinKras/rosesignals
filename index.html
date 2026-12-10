@@ -731,17 +731,26 @@ function drawRsiCard(){
   x.fillStyle="#ff8fd0"; fitFont(x,t("cInd"),32,W-140,700); x.fillText(t("cInd"),70,935);
 }
 function drawGoldCard(){
-  const c=$("card-gold"), x=cardBase(c,t("cGoldT"),"metalcard"), W=c.width; let y=420;
-  for(const [k,id,col,sym] of [["gold","pax-gold","#f0c45c","Au"],["silver","kinesis-silver","#d2d8e2","Ag"]]){ const m=mp(id); if(!m) continue;
-    const g=x.createRadialGradient(150,y+40,10,170,y+60,95); g.addColorStop(0,"#ffffff"); g.addColorStop(.45,col); g.addColorStop(1,k==="gold"?"#a8761c":"#7d8696");
-    x.fillStyle=g; x.beginPath(); x.arc(170,y+60,90,0,7); x.fill();
-    x.fillStyle=k==="gold"?"#5a3d10":"#3b414c"; x.font="900 60px Montserrat"; x.textAlign="center"; x.fillText(sym,170,y+82); x.textAlign="left";
-    x.fillStyle=col; x.font="800 44px Montserrat"; x.fillText(t(k),300,y+10);
-    x.fillStyle="#f6f2f6"; x.font="900 76px Montserrat"; x.fillText(`${money(m.oz/OZ_G)} ${t("perG")}`,300,y+95);
-    x.fillStyle="#a796ab"; x.font="600 30px Montserrat"; x.fillText(t("oz")(money(m.oz)),300,y+145);
-    if(m.ch!=null){ x.fillStyle=m.ch>=0?"#3ddc97":"#ff605c"; x.font="800 34px Montserrat"; const s=`${m.ch>=0?"+":""}${m.ch.toFixed(1)}% · ${t("h24")}`; x.fillText(s,W-70-x.measureText(s).width,y+10); }
-    y+=250; }
-  x.fillStyle="#a796ab"; fitFont(x,"PAXG / KAG · 1 token = 1 oz (31.1 g)",28,W-140,500); x.fillText("PAXG / KAG · 1 token = 1 oz (31.1 g)",70,935);
+  const four=hasSpot(), c=$("card-gold"), x=cardBase(c,four?t("goldH4"):t("cGoldT"),"metalcard"), W=c.width;
+  const rows=[["gold","au","#f0c45c","Au","#a8761c","#5a3d10"],["silver","ag","#d2d8e2","Ag","#7d8696","#3b414c"]]
+    .concat(four?[["platinum","pt","#b0c8de","Pt","#5d7590","#263a50"],["palladium","pd","#c8bad6","Pd","#76688a","#3a2f48"]]:[]);
+  // 2 метала: големи редове; 4 метала: компактни (v33)
+  const L=four?{y:360,step:138,r:54,cx:130,sym:38,nm:36,big:56,oz:24,ch:28,tx:215,dy:[0,62,102]}
+              :{y:420,step:250,r:90,cx:170,sym:60,nm:44,big:76,oz:30,ch:34,tx:300,dy:[10,95,145]};
+  let y=L.y;
+  for(const [k,mk,col,sym,dark,ink] of rows){ const m=metalOz(mk); if(!m) continue;
+    const cy=y+(four?30:60);
+    const g=x.createRadialGradient(L.cx-20,cy-20,6,L.cx,cy,L.r+5); g.addColorStop(0,"#ffffff"); g.addColorStop(.45,col); g.addColorStop(1,dark);
+    x.fillStyle=g; x.beginPath(); x.arc(L.cx,cy,L.r,0,7); x.fill();
+    x.fillStyle=ink; x.font=`900 ${L.sym}px Montserrat`; x.textAlign="center"; x.fillText(sym,L.cx,cy+L.sym*0.36); x.textAlign="left";
+    x.fillStyle=col; x.font=`800 ${L.nm}px Montserrat`; x.fillText(t(k),L.tx,y+L.dy[0]);
+    x.fillStyle="#f6f2f6"; x.font=`900 ${L.big}px Montserrat`; x.fillText(`${money(m.oz/OZ_G)} ${t("perG")}`,L.tx,y+L.dy[1]);
+    if(m.ch!=null){ x.fillStyle=m.ch>=0?"#3ddc97":"#ff605c"; x.font=`800 ${L.ch}px Montserrat`; const s2=`${m.ch>=0?"+":""}${m.ch.toFixed(1)}% · ${t("h24")}`; x.fillText(s2,W-70-x.measureText(s2).width,y+L.dy[0]); }
+    x.fillStyle="#a796ab"; x.font=`600 ${L.oz}px Montserrat`; const oz=t("oz")(money(m.oz));
+    if(four) x.fillText(oz,W-70-x.measureText(oz).width,y+L.dy[1]); else x.fillText(oz,L.tx,y+L.dy[2]);
+    y+=L.step; }
+  const src=four?"Au/Ag: PAXG / KAG tokens · Pt/Pd: spot, metalcharts.org":"PAXG / KAG · 1 token = 1 oz (31.1 g)";
+  x.fillStyle="#a796ab"; fitFont(x,src,28,W-140,500); x.fillText(src,70,935);
 }
 function drawWhatifCard(){ if(!last) return; const r=last;
   const c=$("card-whatif"), x=cardBase(c,t("cWiT"),"webcard"), W=c.width;
