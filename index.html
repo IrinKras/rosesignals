@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rose Signals Live · RSI, gold per gram, crypto calculators</title>
-<meta name="description" content="Live RSI for Bitcoin, Ethereum and Solana, gold and silver price per gram, what-if calculator and converter. Free, by Rose Signals. Not financial advice.">
-<meta property="og:title" content="Rose Signals Live">
-<meta property="og:description" content="Live RSI · gold & silver per gram · what-if calculator · converter. Free crypto tools.">
-<meta property="og:image" content="logo.png">
+<meta name="description" content="Free crypto tools: live RSI for the top 20 coins, gold, silver, platinum and palladium prices, DCA and what-if calculators, price alerts in Telegram. No trading signals. Not financial advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://irinkras.github.io/rosesignals/">
+<meta property="og:title" content="Rose Signals · Free crypto tools">
+<meta property="og:description" content="Live RSI · gold & metals · DCA calculator · alerts in Telegram. No trading signals.">
+<meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og.png">
 <meta name="theme-color" content="#0b0710">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +145,9 @@
   .stick.on{transform:none}
   .stick .bigcta{max-width:492px;margin:0 auto;padding:15px 14px;font-size:16.5px}
   body.ad .wrap{padding-bottom:110px}
+  body.ad:not(.more) .hist, body.ad:not(.more) #mapPanel{display:none}
+  .morebtn{display:none;width:100%;margin:4px 0 14px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--white);font:700 14px Montserrat,sans-serif;cursor:pointer}
+  body.ad:not(.more) .morebtn{display:block}
   /* ═══ v32: Моите монети ═══ */
   .mine{display:grid;gap:8px}
   .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:#00000030}
@@ -252,6 +261,7 @@
       <button class="ghost" data-share="rsi" data-t="shareImg" style="margin-top:12px">📸 Share as image</button>
       <canvas class="card" id="card-rsi" width="1080" height="1350"></canvas>
     </div>
+    <button class="morebtn" id="moreBtn" data-t="moreBtn">▾ More: RSI history and RSI map of the top 20</button>
     <div class="panel" id="mapPanel">
       <div class="lbl" data-t="mapH">RSI map · top 20</div>
       <p class="sub" style="margin:0 0 10px" data-t="mapSub">The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.</p>
@@ -365,7 +375,7 @@ const T={
   lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
   hBelow:"below 30",hAbove:"above 70",hLow:"lowest",hHigh:"highest",
-  mapH:"RSI map · top 20",mapSub:"The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.",
+  mapH:"RSI map · top 20",moreBtn:"▾ More: RSI history and RSI map of the top 20",mapSub:"The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.",
   mapNote:"🔔 The bot can message you for the top 10 coins (/rsi). RSI is an indicator, not a buy or sell signal.",mapShare:"📸 Share the RSI map",
   mBelow:"below 30 (1d)",mMid:"between 30–70",mAbove:"above 70 (1d)",mCoin:"COIN",mapErr:"Couldn't load the map right now. Try again in a minute.",
   shareMap:"RSI map of the top 20 coins — free:",cMapT:"RSI map · top 20",
@@ -413,7 +423,7 @@ const T={
   lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
   hBelow:"под 30",hAbove:"над 70",hLow:"най-нисък",hHigh:"най-висок",
-  mapH:"RSI карта · топ 20",mapSub:"Целият пазар с един поглед: дневен и 4-часов RSI за 20-те най-големи монети.",
+  mapH:"RSI карта · топ 20",moreBtn:"▾ Още: RSI история и RSI карта на топ 20",mapSub:"Целият пазар с един поглед: дневен и 4-часов RSI за 20-те най-големи монети.",
   mapNote:"🔔 Ботът може да ти пише за топ 10 монети (/rsi). RSI е индикатор, не сигнал за покупка или продажба.",mapShare:"📸 Сподели RSI картата",
   mBelow:"под 30 (1д)",mMid:"между 30–70",mAbove:"над 70 (1д)",mCoin:"МОНЕТА",mapErr:"Картата не се зареди. Опитай пак след минута.",
   shareMap:"RSI карта на топ 20 монети — безплатно:",cMapT:"RSI карта · топ 20",
@@ -1062,7 +1072,7 @@ function render(){
 }
 function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="mine") loadMine();
-  if(tab==="rsi"){ loadRsi(); loadMap(); } if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
+  if(tab==="rsi"){ loadRsi(); if(!AD||document.body.classList.contains("more")) loadMap(); } if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
   const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L.startsWith("app_alarm_")?"alarm-"+L.slice(10):L.startsWith("app_dcar_")?"dca-remind":L)); }
@@ -1085,6 +1095,7 @@ document.addEventListener("click",e=>{
     last=null; $("res").style.display="none"; save(); render(); haptic(); }
   else if(d.q){ const [a,f,to]=d.q.split("|"); $("cvAmt").value=a; st.cvFrom=f; st.cvTo=to; save(); render(); }
   else if(d.share){ gc("share/"+d.share); share(d.share); }
+  else if(e.target.closest("#moreBtn")){ document.body.classList.add("more"); gc("ad-more"); loadMap(); }
   else if(d.ma) addCoin(d.ma);
   else if(d.mq){ mine=["BTC","ETH","SOL"]; saveMine(); gc("mine-quick"); haptic(); loadMine(); }
   else if(d.rm){ mine=mine.filter(x=>x!==d.rm); saveMine(); haptic(); renderMine(); }
