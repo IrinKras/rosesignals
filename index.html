@@ -289,7 +289,7 @@
       <div class="small" id="gNote"></div>
     </div>
     <div class="small" style="margin:0 4px 4px" data-t="goldNote">Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.</div>
-    <a class="cta" id="goldCta" data-link="app_alarm_PAXG">🔔 Gold price alarm in the bot</a>
+    <a class="cta" id="goldCta" data-link="app_alarm_METALS">🔔 Gold price alarm in the bot</a>
     <button class="ghost" data-share="gold" data-t="shareImg">📸 Share as image</button>
     <canvas class="card" id="card-gold" width="1080" height="1350"></canvas>
   </section>
@@ -366,7 +366,7 @@ const T={
   spotSrc:(h,ago)=>`Platinum &amp; palladium: spot price, updated every ${h} h (last: ${ago}). <a href="https://metalcharts.org" target="_blank" rel="noopener">Metal prices by MetalCharts</a>`,
   agoH:(n)=>n<1?"under 1 h ago":`${n} h ago`,
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
-  goldCta:"🔔 Gold price alarm in the bot",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
+  goldCta:"🔔 Gold, silver, platinum & palladium price alarm",goldCta2:"🔔 Gold & silver price alarm",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
   note:"The past doesn't guarantee the future. Not investment advice.",wiCta:"🔮 More coins & dates in the bot",
   p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"},
@@ -410,7 +410,7 @@ const T={
   spotSrc:(h,ago)=>`Платина и паладий: спот цена, обновява се на всеки ${h} ч (последно: ${ago}). <a href="https://metalcharts.org" target="_blank" rel="noopener">Metal prices by MetalCharts</a>`,
   agoH:(n)=>n<1?"преди по-малко от 1 ч":`преди ${n} ч`,
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
-  goldCta:"🔔 Аларма за цената на златото",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
+  goldCta:"🔔 Аларма за злато, сребро, платина и паладий",goldCta2:"🔔 Аларма за цената на злато и сребро",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
   note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",wiCta:"🔮 Още монети и дати в бота",
   p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"},
@@ -941,7 +941,7 @@ function render(){
   { const ra=$("rsiAlert"), ok=BOT_RSI.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;
     ra.textContent=ok?t("rsiAlert")(st.rsiSym,fl):t("rsiAlertNo"); ra.classList.toggle("off",!ok);
     ra.dataset.link=ok?`app_rsion_${st.rsiSym}_${st.rsiTf}`:"app_rsi"; }
-  { const gcA=$("goldCta"), m=st.metal||"au"; gcA.textContent=t("goldCtaM")[m]||t("goldCta"); gcA.dataset.link="app_alarm_"+({au:"PAXG",ag:"KAG",pt:"XPT",pd:"XPD"}[m]||"PAXG"); }
+  $("goldCta").textContent=t(hasSpot()?"goldCta":"goldCta2");
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
   $("rsiCoins").innerHTML=(RSI_COINS.includes(st.rsiSym)?RSI_COINS:RSI_COINS.concat([st.rsiSym])).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
