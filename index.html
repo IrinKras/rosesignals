@@ -163,6 +163,8 @@
   .addbox input.nudge{animation:nudge .4s;border-color:var(--rose)}
   @keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
   .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px;border:1.5px solid var(--rose);background:#ff2ea826;color:#fff;font-size:13.5px;padding:8px 14px;box-shadow:0 0 12px #ff2ea840}
+  .alertbtn{display:block;margin:14px 0 2px;padding:12px;border:2px solid var(--rose);border-radius:14px;background:#ff2ea826;color:#fff;font:800 14.5px Montserrat,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 14px #ff2ea840}
+  .alertbtn.off{border:1px dashed var(--line);background:transparent;color:var(--muted);box-shadow:none;font-weight:600;font-size:13px}
   button.ghost[data-share]{display:block;width:100%;margin-top:12px;padding:13px 12px;border:2px solid var(--green);border-radius:14px;background:#3ddc971f;color:var(--green);font:800 15px Montserrat,sans-serif;box-shadow:0 0 14px #3ddc9740}
   button.ghost[data-share]:active{transform:scale(.98);background:#3ddc9740}
   .minebar .ghost.on{background:var(--green);border-color:var(--green);color:#0b0710;box-shadow:0 0 12px #3ddc9760}
@@ -233,6 +235,7 @@
       <div class="rsiv"><div class="n" id="rsiN">—</div><div class="z" id="rsiZ">&nbsp;</div><div class="m" id="rsiM">&nbsp;</div></div>
       <div class="legend"><span><i class="dot" style="background:var(--blue)"></i><span data-t="lgLow">below 30 · “oversold”</span></span>
         <span><i class="dot" style="background:var(--orange)"></i><span data-t="lgHigh">above 70 · “overbought”</span></span></div>
+      <a class="alertbtn" id="rsiAlert" data-link="app_rsi">🔔</a>
       <div class="hist"><div class="lbl" id="histL" style="margin-top:12px">&nbsp;</div><div id="histSvg"></div><div class="hstat" id="histS"></div></div>
       <div class="ind" data-t="rsiInd">RSI shows how strong the recent move was — it doesn&#39;t predict the next one.</div>
     </div>
@@ -352,7 +355,7 @@ const T={
   mBelow:"below 30 (1d)",mMid:"between 30–70",mAbove:"above 70 (1d)",mCoin:"COIN",mapErr:"Couldn't load the map right now. Try again in a minute.",
   shareMap:"RSI map of the top 20 coins — free:",cMapT:"RSI map · top 20",
   rsiInd:"RSI shows how strong the recent move was — it doesn't predict the next one. A coin can stay below 30 or above 70 for days. One piece of information, not a buy or sell signal.",
-  rsiCta:"🔔 Ping me when RSI enters a zone",shareImg:"📸 Share as image",
+  rsiCta:"🔔 Ping me when RSI enters a zone",rsiAlert:(c,f)=>`🔔 Message me: ${c} · ${f} below 30 / above 70`,rsiAlertNo:"🔔 Bot alerts cover the top 10 coins: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Share as image",
   zLow:"In the blue zone — below 30",zHigh:"In the orange zone — above 70",zMid:"Between 30 and 70 — nothing unusual",
   closed:(d)=>`Last closed ${d} candle · Coinbase`,loading:"Loading…",err:"Couldn't load prices right now. Try again in a minute.",
   goldH:"Gold & silver today",goldSub:"Price per gram and per ounce.",gold:"Gold",silver:"Silver",perG:"/ gram",
@@ -396,7 +399,7 @@ const T={
   mBelow:"под 30 (1д)",mMid:"между 30–70",mAbove:"над 70 (1д)",mCoin:"МОНЕТА",mapErr:"Картата не се зареди. Опитай пак след минута.",
   shareMap:"RSI карта на топ 20 монети — безплатно:",cMapT:"RSI карта · топ 20",
   rsiInd:"RSI показва колко силно се е движила цената досега — не предсказва следващото движение. Монета може да стои под 30 или над 70 дни наред. Една информация, не сигнал за покупка или продажба.",
-  rsiCta:"🔔 Пиши ми, когато RSI влезе в зона",shareImg:"📸 Сподели като картинка",
+  rsiCta:"🔔 Пиши ми, когато RSI влезе в зона",rsiAlert:(c,f)=>`🔔 Пиши ми: ${c} · ${f} под 30 / над 70`,rsiAlertNo:"🔔 Ботът пише за топ 10 монети: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Сподели като картинка",
   zLow:"В синята зона — под 30",zHigh:"В оранжевата зона — над 70",zMid:"Между 30 и 70 — нищо необичайно",
   closed:(d)=>`Последна затворена свещ ${d} · Coinbase`,loading:"Зареждам…",err:"Не успях да заредя цените. Опитай пак след минута.",
   goldH:"Злато и сребро днес",goldSub:"Цена на грам и на унция.",gold:"Злато",silver:"Сребро",perG:"/ грам",
@@ -918,6 +921,7 @@ function paintSky(){
 }
 
 /* ═══════════ Изглед ═══════════ */
+const BOT_RSI=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","LTC","DOT"];
 function botLink(tag){ return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
 const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard()};
 function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&c.style.display==="block") try{ CARD_DRAW[k](); }catch(e){} } }
@@ -930,6 +934,9 @@ function render(){
   document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===st.cur));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===st.tab));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+st.tab));
+  { const ra=$("rsiAlert"), ok=BOT_RSI.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;
+    ra.textContent=ok?t("rsiAlert")(st.rsiSym,fl):t("rsiAlertNo"); ra.classList.toggle("off",!ok);
+    ra.dataset.link=ok?`app_rsion_${st.rsiSym}_${st.rsiTf}`:"app_rsi"; }
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
   $("rsiCoins").innerHTML=(RSI_COINS.includes(st.rsiSym)?RSI_COINS:RSI_COINS.concat([st.rsiSym])).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
@@ -949,7 +956,7 @@ function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="rsi"){ loadRsi(); loadMap(); } if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
-  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) gc("cta/"+((a0.dataset.link||"ad").startsWith("app_mine")?"app_mine":(a0.dataset.link||"ad")));
+  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L)); }
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
   const ms=e.target.closest("[data-msym]");     // v34: монета от RSI картата → на циферблата
   if(ms){ st.rsiSym=ms.dataset.msym; st.rsiTf="1d"; save(); render(); loadRsi(); haptic(); gc("rsi-map-pick");
