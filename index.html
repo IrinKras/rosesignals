@@ -235,8 +235,10 @@
       <div class="ind" data-t="rsiInd">RSI shows how strong the recent move was — it doesn&#39;t predict the next one.</div>
     </div>
     <div class="panel">
-      <div class="lbl" data-t="allRsi">All six</div>
+      <div class="lbl" data-t="allRsi">BTC · ETH · SOL</div>
       <div class="grid6" id="grid6"></div>
+      <button class="ghost" data-share="rsi" data-t="shareImg" style="margin-top:12px">📸 Share as image</button>
+      <canvas class="card" id="card-rsi" width="1080" height="1350"></canvas>
     </div>
     <div class="panel" id="mapPanel">
       <div class="lbl" data-t="mapH">RSI map · top 20</div>
@@ -247,8 +249,6 @@
       <canvas class="card" id="card-map" width="1080" height="1350"></canvas>
     </div>
     <a class="cta" data-link="app_rsi" data-t="rsiCta">🔔 Ping me when RSI enters a zone</a>
-    <button class="ghost" data-share="rsi" data-t="shareImg">📸 Share as image</button>
-    <canvas class="card" id="card-rsi" width="1080" height="1350"></canvas>
   </section>
 
   <!-- ─────────── ЗЛАТО ─────────── -->
@@ -342,7 +342,7 @@
 const T={
  en:{tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
   rsiH:"RSI right now",rsiSub:"How hard the price moved over the last 14 candles, on a 0–100 scale.",
-  lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"All six",
+  lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
   hBelow:"below 30",hAbove:"above 70",hLow:"lowest",hHigh:"highest",
   mapH:"RSI map · top 20",mapSub:"The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.",
@@ -386,7 +386,7 @@ const T={
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
  bg:{tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
   rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
-  lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"Всичките шест",
+  lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
   hBelow:"под 30",hAbove:"над 70",hLow:"най-нисък",hHigh:"най-висок",
   mapH:"RSI карта · топ 20",mapSub:"Целият пазар с един поглед: дневен и 4-часов RSI за 20-те най-големи монети.",
@@ -531,7 +531,7 @@ async function loadRsi(){
     rsiText(r,sym,tf);
     setNeedle(r.v); renderHist(r,tf);
   }catch(e){ $("rsiN").textContent="—"; $("rsiZ").textContent=t("err"); $("rsiZ").style.color="var(--red)"; }
-  $("rsiN").classList.remove("skel"); renderGrid();
+  $("rsiN").classList.remove("skel"); renderGrid(); refreshCards();
   for(const s of RSI_COINS) for(const f of RSI_TFS) if(!rsiVals[s+f]) rsiOf(s,f).then(r=>{rsiVals[s+f]=r;renderGrid()}).catch(()=>{});
 }
 function rsiText(r,sym,tf){
@@ -917,6 +917,8 @@ function paintSky(){
 
 /* ═══════════ Изглед ═══════════ */
 function botLink(tag){ return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
+const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard()};
+function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&c.style.display==="block") try{ CARD_DRAW[k](); }catch(e){} } }
 function render(){
   document.documentElement.lang=st.lang;
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v;});
@@ -938,6 +940,7 @@ function render(){
   $("cvQuick").innerHTML=[["1","BTC","USD"],["1","ETH","EUR"],["100","EUR","BTC"],["1","GOLD","EUR"]].map(([a,f,to])=>`<button class="chip sm" data-q="${a}|${f}|${to}">${a} ${label(f)} → ${label(to)}</button>`).join("");
   renderGrid(); if(metals||spot) renderMetals(); showWhatif(); if(px) calcCv(); renderMine(); renderMap(); if(rsiVals[st.rsiSym+st.rsiTf]){ const rv=rsiVals[st.rsiSym+st.rsiTf]; renderHist(rv,st.rsiTf); rsiText(rv,st.rsiSym,st.rsiTf); }
   $("tgbar").style.display=inTg?"none":"block";
+  refreshCards();
 }
 function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="mine") loadMine();
