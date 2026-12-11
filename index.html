@@ -625,6 +625,7 @@ function metalOz(k){ return k==="au"?mp("pax-gold"):k==="ag"?mp("kinesis-silver"
 const hasSpot=()=>!!(spotOf("XPT")||spotOf("XPD"));
 function renderMetals(){
   const four=hasSpot(); $("spotRows").style.display=four?"block":"none";
+  $("goldCta").textContent=t(four?"goldCta":"goldCta2");
   document.querySelector('#s-gold h1').textContent=four?t("goldH4"):t("goldH");
   if(four){ const ago=Math.floor((Date.now()-Date.parse(spot.updated))/36e5); $("spotSrc").innerHTML=t("spotSrc")(spot.every_h||6,t("agoH")(ago)); }
   if(!four&&(st.metal==="pt"||st.metal==="pd")) st.metal="au";
