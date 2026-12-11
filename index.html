@@ -289,7 +289,7 @@
       <div class="small" id="gNote"></div>
     </div>
     <div class="small" style="margin:0 4px 4px" data-t="goldNote">Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.</div>
-    <a class="cta" data-link="app_gold" data-t="goldCta">🔔 Gold price alarm in the bot</a>
+    <a class="cta" id="goldCta" data-link="app_alarm_PAXG">🔔 Gold price alarm in the bot</a>
     <button class="ghost" data-share="gold" data-t="shareImg">📸 Share as image</button>
     <canvas class="card" id="card-gold" width="1080" height="1350"></canvas>
   </section>
@@ -366,7 +366,7 @@ const T={
   spotSrc:(h,ago)=>`Platinum &amp; palladium: spot price, updated every ${h} h (last: ${ago}). <a href="https://metalcharts.org" target="_blank" rel="noopener">Metal prices by MetalCharts</a>`,
   agoH:(n)=>n<1?"under 1 h ago":`${n} h ago`,
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
-  goldCta:"🔔 Gold price alarm in the bot",h24:"24h",
+  goldCta:"🔔 Gold price alarm in the bot",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
   note:"The past doesn't guarantee the future. Not investment advice.",wiCta:"🔮 More coins & dates in the bot",
   p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"},
@@ -410,7 +410,7 @@ const T={
   spotSrc:(h,ago)=>`Платина и паладий: спот цена, обновява се на всеки ${h} ч (последно: ${ago}). <a href="https://metalcharts.org" target="_blank" rel="noopener">Metal prices by MetalCharts</a>`,
   agoH:(n)=>n<1?"преди по-малко от 1 ч":`преди ${n} ч`,
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
-  goldCta:"🔔 Аларма за цената на златото",h24:"24ч",
+  goldCta:"🔔 Аларма за цената на златото",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
   note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",wiCta:"🔮 Още монети и дати в бота",
   p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"},
@@ -923,7 +923,7 @@ function paintSky(){
 /* ═══════════ Изглед ═══════════ */
 const BOT_RSI=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","LTC","DOT"];
 function botLink(tag){
-  if(tag&&tag.startsWith("app_rsion_")) return `${BOT}?start=${AD?tag+"_"+SRC:tag}`;   // v35: конкретно действие → пазим го и извън Telegram
+  if(tag&&(tag.startsWith("app_rsion_")||tag.startsWith("app_alarm_"))) return `${BOT}?start=${AD?tag+"_"+SRC:tag}`;   // v35: конкретно действие → пазим го и извън Telegram
   if(tag&&tag.startsWith("app_mine")&&AD) return `${BOT}?start=${tag}`;
   if(AD&&/^app_(rsi|gold|cv|whatif)$/.test(tag||"")) return `${BOT}?start=${tag}_${SRC}`;   // бутон за конкретен екран → и от браузъра води там
   return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
@@ -941,6 +941,7 @@ function render(){
   { const ra=$("rsiAlert"), ok=BOT_RSI.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;
     ra.textContent=ok?t("rsiAlert")(st.rsiSym,fl):t("rsiAlertNo"); ra.classList.toggle("off",!ok);
     ra.dataset.link=ok?`app_rsion_${st.rsiSym}_${st.rsiTf}`:"app_rsi"; }
+  { const gcA=$("goldCta"), m=st.metal||"au"; gcA.textContent=t("goldCtaM")[m]||t("goldCta"); gcA.dataset.link="app_alarm_"+({au:"PAXG",ag:"KAG",pt:"XPT",pd:"XPD"}[m]||"PAXG"); }
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
   $("rsiCoins").innerHTML=(RSI_COINS.includes(st.rsiSym)?RSI_COINS:RSI_COINS.concat([st.rsiSym])).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
@@ -960,7 +961,7 @@ function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="rsi"){ loadRsi(); loadMap(); } if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
-  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L)); }
+  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L.startsWith("app_alarm_")?"alarm-"+L.slice(10):L)); }
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
   const ms=e.target.closest("[data-msym]");     // v34: монета от RSI картата → на циферблата
   if(ms){ st.rsiSym=ms.dataset.msym; st.rsiTf="1d"; save(); render(); loadRsi(); haptic(); gc("rsi-map-pick");
