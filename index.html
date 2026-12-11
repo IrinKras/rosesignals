@@ -646,16 +646,25 @@ function calcGold(){
 
 /* ═══════════ Ами ако ═══════════ */
 let last=null;
+async function cbClose(prod,d){ const s=new Date(d-864e5).toISOString(), en=new Date(+d+864e5).toISOString();
+  const c=await fetchJSON(`https://api.exchange.coinbase.com/products/${prod}/candles?granularity=86400&start=${s}&end=${en}`);
+  if(!c.length) throw new Error("nc"); return c[c.length-1][4]; }
+async function cbNow(prod){ const tk=await fetchJSON(`https://api.exchange.coinbase.com/products/${prod}/ticker`); return parseFloat(tk.price); }
+async function cbHist(sym,days){
+  const d=new Date(Date.now()-days*864e5), C=st.cur.toUpperCase();
+  try{ return {then:await cbClose(`${sym}-${C}`,d),now:await cbNow(`${sym}-${C}`),day:d}; }
+  catch(e){ if(C==="USD") throw e; }
+  const [tu,nu,fx0,fx1]=await Promise.all([cbClose(`${sym}-USD`,d),cbNow(`${sym}-USD`),cbClose(`USDT-${C}`,d),cbNow(`USDT-${C}`)]);
+  return {then:tu*fx0,now:nu*fx1,day:d};
+}
 async function getHist(sym,days){
   const id=COINS.find(c=>c[0]===sym)[1];
-  try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
-    const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
-    for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(th[0]-target)) th=x; } return {then:th[1],now:p[p.length-1][1],day:new Date(th[0])};
-  }catch(e){ if(st.cur!=="usd") throw e;
-    const d=new Date(Date.now()-days*864e5), s=new Date(d-864e5).toISOString(), en=new Date(+d+864e5).toISOString();
-    const c=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=86400&start=${s}&end=${en}`);
-    const tk=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/ticker`); if(!c.length) throw new Error("nc");
-    return {then:c[c.length-1][4],now:parseFloat(tk.price),day:d}; }
+  return cached(`wi_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
+    try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
+      const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
+      for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(th[0]-target)) th=x; } return {then:th[1],now:p[p.length-1][1],day:th[0]};
+    }catch(e){ const r=await cbHist(sym,days); return {then:r.then,now:r.now,day:+r.day}; }
+  });
 }
 async function runWhatif(){
   const amount=parseFloat($("amount").value); if(!(amount>0)){ $("amount").focus(); return; }
@@ -663,7 +672,7 @@ async function runWhatif(){
   try{ const p=await getHist(st.coin,PERIODS[st.period]);
     last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur};
     showWhatif(); $("res").style.display="block"; setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
-  }catch(e){ $("err").textContent=t("err"); $("err").style.display="block"; }
+  }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=t("err"); $("err").style.display="block"; }
   $("go").disabled=false; $("go").textContent=t("show");
 }
 function showWhatif(){ if(!last) return; const r=last;
