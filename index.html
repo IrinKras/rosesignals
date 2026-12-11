@@ -165,6 +165,11 @@
   .addbox input.nudge{animation:nudge .4s;border-color:var(--rose)}
   @keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
   .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px;border:1.5px solid var(--rose);background:#ff2ea826;color:#fff;font-size:13.5px;padding:8px 14px;box-shadow:0 0 12px #ff2ea840}
+  .dcaleg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .dcaleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .dcarows div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .dcarows span{color:var(--muted)}
+  .dcarows b{font-weight:800;text-align:right}
   .alertbtn{display:block;margin:14px 0 2px;padding:12px;border:2px solid var(--rose);border-radius:14px;background:#ff2ea826;color:#fff;font:800 14.5px Montserrat,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 14px #ff2ea840}
   .alertbtn.off{border:1px dashed var(--line);background:transparent;color:var(--muted);box-shadow:none;font-weight:600;font-size:13px}
   button.ghost[data-share]{display:block;width:100%;margin-top:12px;padding:13px 12px;border:2px solid var(--green);border-radius:14px;background:#3ddc971f;color:var(--green);font:800 15px Montserrat,sans-serif;box-shadow:0 0 14px #3ddc9740}
@@ -301,9 +306,11 @@
     <h1 data-t="h1">What if you had bought…?</h1>
     <p class="sub" data-t="sub">Pick a coin, an amount and a date. See what it would be worth today.</p>
     <div class="panel">
+      <div class="lbl" data-t="wiHow">How</div>
+      <div class="row" id="wimodes"></div>
       <div class="lbl" data-t="coin">Coin</div>
       <div class="row" id="coins"></div>
-      <div class="lbl" data-t="amount">Amount</div>
+      <div class="lbl" id="amtLbl">Amount</div>
       <div class="inp"><input id="amount" type="number" inputmode="decimal" min="1" value="1000"><span style="font-weight:800" id="amtCur">$</span></div>
       <div class="lbl" data-t="when">When</div>
       <div class="row" id="periods"></div>
@@ -316,6 +323,12 @@
         <div class="big" id="val"></div>
         <div class="pct" id="pct"></div>
         <div class="small" id="line2" style="margin-top:6px"></div>
+        <div id="dcaBox" style="display:none">
+          <svg id="dcaChart" viewBox="0 0 320 120" preserveAspectRatio="none" style="width:100%;height:120px;margin:14px 0 4px;display:block"></svg>
+          <div class="dcaleg"><span><i style="background:var(--rose)"></i><b data-t="dcaLegV">Value</b></span><span><i style="background:#a796ab"></i><b data-t="dcaLegI">Invested</b></span></div>
+          <div class="dcarows" id="dcaRows"></div>
+          <a class="alertbtn" id="dcaRem" data-link="app_dca">⏰</a>
+        </div>
         <div class="small" style="font-style:italic;margin-top:8px" data-t="note">The past doesn't guarantee the future. Not investment advice.</div>
       </div>
       <button class="ghost" data-share="whatif" data-t="shareImg">📸 Share as image</button>
@@ -370,6 +383,10 @@ const T={
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
   goldCta:"🔔 Gold, silver, platinum & palladium price alarm",goldCta2:"🔔 Gold & silver price alarm",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
+  wiHow:"How",wiModes:{once:"All at once",m:"Every month",w:"Every week"},amtOnce:"Amount",amtEach:"Amount each time",
+  dLine1:(a,f,s,d)=>`${a} ${f} in ${s} since ${d} would be worth today:`,dFreq:{m:"every month",w:"every week"},
+  dLine2:(n,i)=>`${n} buys · invested ${i}`,dAvg:"Average buy price",dNow:"Price now",dWorst:"Worst moment on the way",dLump:"If you had put it all in at the start",
+  dcaLegV:"Value",dcaLegI:"Invested",dRem:(s,a,f)=>`⏰ Remind me in the bot: ${a} in ${s} ${f}`,cWorthD:"worth today",
   note:"The past doesn't guarantee the future. Not investment advice.",wiCta:"🔮 More coins & dates in the bot",
   p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"},
   line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`,line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
@@ -414,6 +431,10 @@ const T={
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
   goldCta:"🔔 Аларма за злато, сребро, платина и паладий",goldCta2:"🔔 Аларма за цената на злато и сребро",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
+  wiHow:"Как",wiModes:{once:"Наведнъж",m:"Всеки месец",w:"Всяка седмица"},amtOnce:"Сума",amtEach:"Сума всеки път",
+  dLine1:(a,f,s,d)=>`${a} ${f} в ${s} от ${d} днес щяха да струват:`,dFreq:{m:"всеки месец",w:"всяка седмица"},
+  dLine2:(n,i)=>`${n} покупки · вложено ${i}`,dAvg:"Средна цена на покупка",dNow:"Цена сега",dWorst:"Най-лош момент по пътя",dLump:"Ако беше вложил всичко в началото",
+  dcaLegV:"Стойност",dcaLegI:"Вложено",dRem:(s,a,f)=>`⏰ Напомняй ми в бота: ${a} в ${s} ${f}`,cWorthD:"днес струват",
   note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",wiCta:"🔮 Още монети и дати в бота",
   p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"},
   line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`,line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
@@ -445,7 +466,7 @@ const KARATS=[["24K",99.9],["22K",91.6],["18K",75],["14K",58.5]];
 const PURITY={au:KARATS,ag:[],pt:[["Pt950",95],["Pt900",90]],pd:[["Pd950",95],["Pd500",50]]};
 const CV_ASSETS=[["USD","usd"],["EUR","eur"],["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"],["GOLD","pax-gold"],["SILVER","kinesis-silver"]];
 
-let st={lang:"en",cur:"usd",tab:"rsi",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
+let st={lang:"en",cur:"usd",tab:"rsi",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",wiMode:"once",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
 try{Object.assign(st,JSON.parse(localStorage.getItem("rs_live")||"{}"))}catch(e){}
 const tg=window.Telegram&&Telegram.WebApp; const inTg=!!(tg&&tg.initData);
 if(inTg){tg.ready();tg.expand();try{tg.setHeaderColor("#0b0710");tg.setBackgroundColor("#0b0710")}catch(e){}
@@ -472,6 +493,7 @@ function fmtNum(x){ if(!isFinite(x)) return "—"; const a=Math.abs(x);
   if(a>=1) return x.toFixed(2); if(a>=0.01) return x.toPrecision(4); if(a===0) return "0"; return x.toPrecision(3); }
 const SIGN={usd:"$",eur:"€"};
 function money(x,cur){ return `${fmtNum(x)} ${SIGN[cur||st.cur]}`; }
+function amtStr(x,cur){ return Number.isInteger(x)?`${String(x).replace(/\B(?=(\d{3})+(?!\d))/g," ")} ${SIGN[cur||st.cur]}`:money(x,cur); }
 function fmtDate(d){ return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}`; }
 function pctHTML(p){ if(p==null||!isFinite(p)) return ""; const c=p>=0?"var(--green)":"var(--red)"; return `<span style="color:${c}">${p>=0?"▲ +":"▼ "}${p.toFixed(1)}%</span>`; }
 
@@ -674,16 +696,67 @@ async function getHist(sym,days){
     }catch(e){ const r=await cbHist(sym,days); return {then:r.then,now:r.now,day:+r.day}; }
   });
 }
+async function cbCandles(prod,start,end){   // до 300 дневни свещи на заявка
+  return fetchJSON(`https://api.exchange.coinbase.com/products/${prod}/candles?granularity=86400&start=${new Date(start).toISOString()}&end=${new Date(end).toISOString()}`); }
+async function cbSeriesProd(prod,days){
+  const end=Date.now(), out=[]; let a=end-days*864e5-2*864e5;
+  while(a<end){ const b=Math.min(end,a+299*864e5); const c=await cbCandles(prod,a,b); for(const k of c) out.push([k[0]*1000,k[4]]); a=b; }
+  if(out.length<2) throw new Error("nc"); return out.sort((x,y)=>x[0]-y[0]); }
+async function getSeries(sym,days){   // дневни цени за DCA: CoinGecko → Coinbase (в евро или $ × курс)
+  const id=COINS.find(c=>c[0]===sym)[1];
+  return cached(`ser_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
+    try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
+      if(!j.prices||j.prices.length<3) throw new Error("empty"); return j.prices; }
+    catch(e){ const C=st.cur.toUpperCase();
+      try{ return await cbSeriesProd(`${sym}-${C}`,days); }catch(e2){ if(C==="USD") throw e2; }
+      const [u,fx]=await Promise.all([cbSeriesProd(`${sym}-USD`,days),cbNow(`USDT-${C}`)]); return u.map(([t0,p])=>[t0,p*fx]); }
+  });
+}
+function dcaCalc(ser,amount,mode,days){
+  const step=mode==="w"?7*864e5:(365.25/12)*864e5, start=Date.now()-days*864e5, now=ser[ser.length-1][1];
+  let coins=0,inv=0,n=0,worst=0,worstDay=null,j=0; const pts=[];
+  const priceAt=ts=>{ while(j<ser.length-1&&ser[j+1][0]<=ts) j++; return ser[j][1]; };
+  let next=start;
+  for(let i=0;i<ser.length;i++){ const [ts,p]=ser[i]; if(ts<start-864e5) continue;
+    while(next<=ts+864e5&&next<=Date.now()){ const pp=priceAt(next); coins+=amount/pp; inv+=amount; n++; next+=step; }
+    if(inv>0){ const v=coins*p, dd=v/inv-1; if(dd<worst){ worst=dd; worstDay=ts; } pts.push([ts,inv,v]); } }
+  const value=coins*now, first=ser.find(x=>x[0]>=start-864e5)||ser[0];
+  return {n,inv,value,pct:(value/inv-1)*100,avg:inv/coins,now,worst:worst*100,worstDay,lump:inv*now/first[1],pts,start};
+}
+function drawDcaChart(pts){
+  const sv=$("dcaChart"); if(!pts.length){ sv.innerHTML=""; return; }
+  const W=320,H=120,t0=pts[0][0],t1=pts[pts.length-1][0]||t0+1, mx=Math.max(...pts.map(p=>Math.max(p[1],p[2])))*1.05;
+  const X=ts=>((ts-t0)/(t1-t0||1))*W, Y=v=>H-4-(v/mx)*(H-10);
+  const line=k=>pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(" ");
+  sv.innerHTML=`<polyline points="${line(1)}" fill="none" stroke="#a796ab" stroke-width="2" stroke-dasharray="5 4"/>
+    <polyline points="${line(2)}" fill="none" stroke="#ff2ea8" stroke-width="2.6" stroke-linejoin="round"/>`;
+}
 async function runWhatif(){
   const amount=parseFloat($("amount").value); if(!(amount>0)){ $("amount").focus(); return; }
   $("go").disabled=true; $("go").textContent=t("loading"); $("err").style.display="none";
-  try{ const p=await getHist(st.coin,PERIODS[st.period]);
-    last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur};
+  try{ if(st.wiMode!=="once"){ const days=PERIODS[st.period], ser=await getSeries(st.coin,days), d=dcaCalc(ser,amount,st.wiMode,days);
+      last={dca:true,mode:st.wiMode,sym:st.coin,amount,cur:st.cur,day:d.start,...d,mult:d.value/d.inv}; gc("whatif-dca/"+st.wiMode); }
+    else{ const p=await getHist(st.coin,PERIODS[st.period]);
+    last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur}; }
     showWhatif(); $("res").style.display="block"; setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
   }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=t("err"); $("err").style.display="block"; }
   $("go").disabled=false; $("go").textContent=t("show");
 }
 function showWhatif(){ if(!last) return; const r=last;
+  $("dcaBox").style.display=r.dca?"block":"none";
+  if(r.dca){
+    $("line1").textContent=t("dLine1")(amtStr(r.amount,r.cur),t("dFreq")[r.mode],r.sym,fmtDate(new Date(r.day)));
+    $("val").textContent=money(r.value,r.cur); $("pct").textContent=(r.pct>=0?"+":"")+r.pct.toFixed(1)+"%"; $("pct").style.color=r.pct>=0?"var(--green)":"var(--red)";
+    $("line2").textContent=t("dLine2")(r.n,money(r.inv,r.cur));
+    const lp=(r.lump/r.inv-1)*100, pc=v=>`<b style="color:${v>=0?"var(--green)":"var(--red)"}">${v>=0?"+":""}${v.toFixed(1)}%</b>`;
+    $("dcaRows").innerHTML=`<div><span>${t("dAvg")}</span><b>${money(r.avg,r.cur)}</b></div>
+      <div><span>${t("dNow")}</span><b>${money(r.now,r.cur)}</b></div>
+      <div><span>${t("dWorst")}</span>${pc(r.worst)}</div>
+      <div><span>${t("dLump")}</span><b>${money(r.lump,r.cur)} · ${pc(lp).replace(/^<b[^>]*>|<\/b>$/g,"")}</b></div>`;
+    drawDcaChart(r.pts);
+    const ra=$("dcaRem"); ra.textContent=t("dRem")(r.sym,amtStr(r.amount,r.cur),t("dFreq")[r.mode]);
+    ra.dataset.link=`app_dcar_${r.mode}_${r.sym}_${Math.round(r.amount)}_${r.cur}`; ra.href=botLink(ra.dataset.link);
+    return; }
   $("line1").textContent=t("line1")(money(r.amount,r.cur),r.sym,fmtDate(new Date(r.day)));
   $("val").textContent=money(r.value,r.cur); $("pct").textContent=(r.pct>=0?"+":"")+r.pct.toFixed(1)+"%"; $("pct").style.color=r.pct>=0?"var(--green)":"var(--red)";
   $("line2").textContent=t("line2")(money(r.then,r.cur),money(r.now,r.cur),r.mult.toFixed(r.mult>=1?1:2)); }
@@ -882,6 +955,15 @@ function drawGoldCard(){
 }
 function drawWhatifCard(){ if(!last) return; const r=last;
   const c=$("card-whatif"), x=cardBase(c,t("cWiT"),"webcard"), W=c.width;
+  if(r.dca){
+    const l1=t("dLine1")(amtStr(r.amount,r.cur),t("dFreq")[r.mode],r.sym,fmtDate(new Date(r.day))).replace(/ would be worth today:| днес щяха да струват:/,"");
+    x.fillStyle="#f6f2f6"; fitFont(x,l1,40,W-140,600); x.fillText(l1,70,400);
+    x.fillStyle="#a796ab"; x.font="500 36px Montserrat"; x.fillText(t("cWorthD"),70,480);
+    x.fillStyle="#f6f2f6"; fitFont(x,money(r.value,r.cur),150,W-140,900); x.fillText(money(r.value,r.cur),66,640);
+    x.fillStyle=r.pct>=0?"#3ddc97":"#ff605c"; x.font="900 90px Montserrat"; x.fillText((r.pct>=0?"+":"")+r.pct.toFixed(1)+"%",70,770);
+    x.fillStyle="#a796ab"; x.font="600 34px Montserrat"; x.fillText(t("dLine2")(r.n,money(r.inv,r.cur)),70,840);
+    x.fillText(`${t("dWorst")}: ${r.worst.toFixed(1)}%`,70,890);
+    fitFont(x,t("note"),30,W-140,500); x.fillText(t("note"),70,960); return; }
   x.fillStyle="#f6f2f6"; fitFont(x,t("line1")(money(r.amount,r.cur),r.sym,fmtDate(new Date(r.day))).replace(/:$/,""),42,W-140,600);
   x.fillText(t("line1")(money(r.amount,r.cur),r.sym,fmtDate(new Date(r.day))).replace(/ would be worth today:| днес щяха да струват:/,""),70,400);
   x.fillStyle="#a796ab"; x.font="500 36px Montserrat"; x.fillText(t("cWorth"),70,480);
@@ -938,7 +1020,7 @@ function paintSky(){
 /* ═══════════ Изглед ═══════════ */
 const BOT_RSI=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","LTC","DOT"];
 function botLink(tag){
-  if(tag&&(tag.startsWith("app_rsion_")||tag.startsWith("app_alarm_"))) return `${BOT}?start=${AD?tag+"_"+SRC:tag}`;   // v35: конкретно действие → пазим го и извън Telegram
+  if(tag&&(tag.startsWith("app_rsion_")||tag.startsWith("app_alarm_")||tag.startsWith("app_dcar_"))) return `${BOT}?start=${AD?tag+"_"+SRC:tag}`;   // v35: конкретно действие → пазим го и извън Telegram
   if(tag&&tag.startsWith("app_mine")&&AD) return `${BOT}?start=${tag}`;
   if(AD&&/^app_(rsi|gold|cv|whatif)$/.test(tag||"")) return `${BOT}?start=${tag}_${SRC}`;   // бутон за конкретен екран → и от браузъра води там
   return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
@@ -962,6 +1044,8 @@ function render(){
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
   renderPick();
   $("coins").innerHTML=COINS.map(([s])=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${s}</button>`).join("");
+  $("wimodes").innerHTML=["once","m","w"].map(k=>`<button class="chip ${k===st.wiMode?"on":""}" data-wm="${k}">${t("wiModes")[k]}</button>`).join("");
+  $("amtLbl").textContent=t(st.wiMode==="once"?"amtOnce":"amtEach");
   $("periods").innerHTML=Object.keys(PERIODS).map(k=>`<button class="chip ${k===st.period?"on":""}" data-p="${k}">${t("p")[k]}</button>`).join("");
   $("amtCur").textContent=SIGN[st.cur];
   const opts=CV_ASSETS.map(([s])=>`<option value="${s}">${label(s)}</option>`).join("");
@@ -976,7 +1060,7 @@ function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
   if(tab==="rsi"){ loadRsi(); loadMap(); } if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
-  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L.startsWith("app_alarm_")?"alarm-"+L.slice(10):L)); }
+  const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L.startsWith("app_alarm_")?"alarm-"+L.slice(10):L.startsWith("app_dcar_")?"dca-remind":L)); }
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
   const ms=e.target.closest("[data-msym]");     // v34: монета от RSI картата → на циферблата
   if(ms){ st.rsiSym=ms.dataset.msym; st.rsiTf="1d"; save(); render(); loadRsi(); haptic(); gc("rsi-map-pick");
@@ -992,6 +1076,8 @@ document.addEventListener("click",e=>{
   else if(d.k){ st.karat=d.k; save(); render(); }
   else if(d.coin){ st.coin=d.coin; save(); render(); }
   else if(d.p){ st.period=d.p; save(); render(); }
+  else if(d.wm){ st.wiMode=d.wm; if(d.wm!=="once"){ const v=parseFloat($("amount").value); if(!(v>0)||v>=1000) $("amount").value=d.wm==="w"?25:100; if(d.wm==="m"&&st.period==="1m") st.period="3m"; } else { $("amount").value=1000; }
+    last=null; $("res").style.display="none"; save(); render(); haptic(); }
   else if(d.q){ const [a,f,to]=d.q.split("|"); $("cvAmt").value=a; st.cvFrom=f; st.cvTo=to; save(); render(); }
   else if(d.share){ gc("share/"+d.share); share(d.share); }
   else if(d.ma) addCoin(d.ma);
