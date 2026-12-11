@@ -118,7 +118,7 @@
   .live{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
   .live i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #3ddc9799;animation:pulse 1.8s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #3ddc9799}70%{box-shadow:0 0 0 9px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
-  .hero h2{font-size:33px;line-height:1.08;font-weight:900;margin:0 0 12px;letter-spacing:-.4px}
+  .hero h2{font-size:30px;line-height:1.08;font-weight:900;margin:0 0 12px;letter-spacing:-.4px}
   .hero h2 b{background:linear-gradient(90deg,#ff2ea8,#ffa02d);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .lead{color:#cdbfd0;font-size:15.5px;line-height:1.5;font-weight:500;margin:0 0 18px}
   .hero .lead strong{color:#fff}
@@ -128,9 +128,9 @@
   .bigcta:active{transform:scale(.98)}
   .ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 2px 18px;font-size:13.5px;font-weight:600;color:var(--muted)}
   .ticks span:before{content:"✓ ";color:var(--green);font-weight:900}
-  .feats{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
-  .feats li{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:600;line-height:1.35}
-  .feats li i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#3ddc971a;border:1px solid #3ddc9740}
+  .feats{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .feats li{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;line-height:1.25}
+  .feats li i{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#3ddc971a;border:1px solid #3ddc9740}
   .msg{background:#17202b;border:1px solid #2a3646;border-radius:18px;padding:14px 15px 10px;font-size:14.5px;line-height:1.5;font-weight:500;color:#e8eef5}
   .msg .from{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#7cc4ff;margin-bottom:6px}
   .msg .from img{width:22px;height:22px;border-radius:50%}
@@ -406,11 +406,11 @@ const T={
   cInd:"An indicator, not a buy or sell signal.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
   shareRsi:"Live RSI for BTC, ETH and SOL — free:",shareGold:"Gold & silver price per gram — free:",shareWi:"What if you had bought…? Try it free:",
   adPill:"FREE CRYPTO TOOLS",adLive:"Live 24/7",
-  adH:"Live <b>RSI, gold</b> & crypto calculators, <b>free</b> in Telegram",
-  adLead:"Get a message when any of the <strong>top 10 coins</strong> enters an RSI zone. RSI map of the top 20. Gold, silver, platinum &amp; palladium per gram. Price alarms and calculators. <strong>No signals, just tools.</strong>",
+  adH:"Free crypto tools <b>in Telegram</b>",
+  adLead:"The bot messages you when your coins move. <strong>No signals, just tools.</strong>",
   adCta:"Open the free bot",adT1:"100% free",adT2:"Opens in Telegram",adT3:"Leave anytime",
-  adF1:"RSI alerts for the top 10 coins + RSI map of the top 20",adF2:"Gold, silver, platinum & palladium per gram",
-  adF3:"Price alarms, watchlist & portfolio",adF4:"What-if, converter & DCA calculators",
+  adF1:"RSI alerts",adF2:"Gold & metals",
+  adF3:"Price alarms",adF4:"DCA calculator",
   adMsg:"📉 <b>ETH · RSI on 4 hours: 28.6</b><br>Entered the zone below 30 (textbook “oversold”).<br><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
   tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"✏️ Edit",done:"✅ Done",
@@ -454,11 +454,11 @@ const T={
   cInd:"Индикатор, не сигнал за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
   shareRsi:"RSI на живо за BTC, ETH и SOL — безплатно:",shareGold:"Цена на златото и среброто на грам — безплатно:",shareWi:"Ами ако беше купил…? Пробвай безплатно:",
   adPill:"100% БЕЗПЛАТНО",adLive:"На живо 24/7",
-  adH:"<b>RSI на живо, злато</b> и крипто калкулатори, <b>безплатно</b> в Telegram",
-  adLead:"Получаваш съобщение, когато някоя от <strong>топ 10 монети</strong> влезе в RSI зона. RSI карта на топ 20. Злато, сребро, платина и паладий на грам. Аларми за цени и калкулатори. <strong>Без сигнали, само инструменти.</strong>",
+  adH:"Безплатни крипто инструменти <b>в Telegram</b>",
+  adLead:"Ботът ти пише, когато монетите ти се раздвижат. <strong>Без сигнали, само инструменти.</strong>",
   adCta:"Отвори безплатния бот",adT1:"100% безплатно",adT2:"Отваря се в Telegram",adT3:"Спираш, когато искаш",
-  adF1:"RSI известия за топ 10 монети + RSI карта на топ 20",adF2:"Злато, сребро, платина и паладий на грам",
-  adF3:"Аларми за цени, Watchlist и портфейл",adF4:"„Ами ако“, конвертор и DCA калкулатори",
+  adF1:"RSI известия",adF2:"Злато и метали",
+  adF3:"Ценови аларми",adF4:"DCA калкулатор",
   adMsg:"📉 <b>ETH · RSI на 4 часа: 28.6</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
   tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"✏️ Редактирай",done:"✅ Готово",
