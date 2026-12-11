@@ -696,11 +696,11 @@ async function getHist(sym,days){
     }catch(e){ const r=await cbHist(sym,days); return {then:r.then,now:r.now,day:+r.day}; }
   });
 }
-async function cbCandles(prod,start,end){   // до 300 дневни свещи на заявка
+async function cbDaily(prod,start,end){   // до 300 дневни свещи на заявка (DCA)
   return fetchJSON(`https://api.exchange.coinbase.com/products/${prod}/candles?granularity=86400&start=${new Date(start).toISOString()}&end=${new Date(end).toISOString()}`); }
 async function cbSeriesProd(prod,days){
   const end=Date.now(), out=[]; let a=end-days*864e5-2*864e5;
-  while(a<end){ const b=Math.min(end,a+299*864e5); const c=await cbCandles(prod,a,b); for(const k of c) out.push([k[0]*1000,k[4]]); a=b; }
+  while(a<end){ const b=Math.min(end,a+299*864e5); const c=await cbDaily(prod,a,b); for(const k of c) out.push([k[0]*1000,k[4]]); a=b; }
   if(out.length<2) throw new Error("nc"); return out.sort((x,y)=>x[0]-y[0]); }
 async function getSeries(sym,days){   // дневни цени за DCA: CoinGecko → Coinbase (в евро или $ × курс)
   const id=COINS.find(c=>c[0]===sym)[1];
