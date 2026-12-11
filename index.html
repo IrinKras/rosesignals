@@ -925,6 +925,7 @@ const BOT_RSI=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","LTC","DOT"];
 function botLink(tag){
   if(tag&&tag.startsWith("app_rsion_")) return `${BOT}?start=${AD?tag+"_"+SRC:tag}`;   // v35: конкретно действие → пазим го и извън Telegram
   if(tag&&tag.startsWith("app_mine")&&AD) return `${BOT}?start=${tag}`;
+  if(AD&&/^app_(rsi|gold|cv|whatif)$/.test(tag||"")) return `${BOT}?start=${tag}_${SRC}`;   // бутон за конкретен екран → и от браузъра води там
   return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
 const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard()};
 function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&c.style.display==="block") try{ CARD_DRAW[k](); }catch(e){} } }
