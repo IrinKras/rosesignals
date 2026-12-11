@@ -498,7 +498,11 @@ function fmtDate(d){ return `${String(d.getDate()).padStart(2,"0")}.${String(d.g
 function pctHTML(p){ if(p==null||!isFinite(p)) return ""; const c=p>=0?"var(--green)":"var(--red)"; return `<span style="color:${c}">${p>=0?"▲ +":"▼ "}${p.toFixed(1)}%</span>`; }
 
 /* ═══════════ Мрежа и кеш ═══════════ */
-async function fetchJSON(u){ const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json(); }
+async function fetchJSON(u,tries=3){   // v35: при 429/5xx (много заявки наведнъж) — изчакай и опитай пак
+  for(let i=0;;i++){ let r; try{ r=await fetch(u); }catch(e){ if(i>=tries-1) throw e; await new Promise(z=>setTimeout(z,800*(i+1))); continue; }
+    if(r.ok) return r.json();
+    if((r.status===429||r.status>=500)&&i<tries-1){ await new Promise(z=>setTimeout(z,1200*(i+1))); continue; }
+    throw new Error(r.status); } }
 const mem={};
 async function cached(key,ms,fn){
   const now=Date.now(); if(mem[key]&&now-mem[key].t<ms) return mem[key].v;
@@ -559,7 +563,8 @@ async function loadRsi(){
     rsiVals[sym+tf]=r; $("rsiN").textContent=r.v.toFixed(1); $("rsiN").style.color=zcol(r.v);
     rsiText(r,sym,tf);
     setNeedle(r.v); renderHist(r,tf);
-  }catch(e){ $("rsiN").textContent="—"; $("rsiZ").textContent=t("err"); $("rsiZ").style.color="var(--red)"; }
+  }catch(e){ $("rsiN").textContent="—"; $("rsiZ").textContent=t("err"); $("rsiZ").style.color="var(--red)";
+    if(!loadRsi.retried){ loadRsi.retried=true; setTimeout(()=>{ if(sym===st.rsiSym&&tf===st.rsiTf) loadRsi(); },4000); } }
   $("rsiN").classList.remove("skel"); renderGrid(); refreshCards();
   for(const s of RSI_COINS) for(const f of RSI_TFS) if(!rsiVals[s+f]) rsiOf(s,f).then(r=>{rsiVals[s+f]=r;renderGrid()}).catch(()=>{});
 }
