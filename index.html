@@ -149,6 +149,8 @@
   .mrow .pr small{display:block;font-size:12px;font-weight:700}
   .mrow .ex{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:2px}
   .mrow svg{flex:1;height:30px}
+  .since{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);margin-top:-2px}
+  .since b{font-weight:800}
   .rsib{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;border:1px solid var(--line);white-space:nowrap}
   .rm{border:0;background:#ff4d6d22;color:#ff8fa3;border-radius:10px;width:30px;height:30px;font-size:15px;cursor:pointer;display:none}
   .editing .rm{display:block}
@@ -385,7 +387,7 @@ const T={
   adMsg:"📉 <b>ETH · RSI on 4 hours: 28.6</b><br>Entered the zone below 30 (textbook “oversold”).<br><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
   tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"✏️ Edit",done:"✅ Done",
-  mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",
+  mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",sinceL:(d,p,f)=>`📌 Since you added it ${d} at ${f}: ${p}`,sinceD:n=>n<1?"today":`${n} ${n===1?"day":"days"} ago`,
   minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
@@ -429,7 +431,7 @@ const T={
   adMsg:"📉 <b>ETH · RSI на 4 часа: 28.6</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
   tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"✏️ Редактирай",done:"✅ Готово",
-  mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",
+  mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",sinceL:(d,p,f)=>`📌 Добавена ${d} при ${f}: ${p}`,sinceD:n=>n<1?"днес":`преди ${n} ${n===1?"ден":"дни"}`,
   minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineOld:(m)=>`⏳ Цени отпреди ${m} мин — скоро ще се обновят`,mineWait:"⏳ Източникът на цени е зает. Пробвам пак след минута…",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
   syncTg:"☁️ Пази се в Telegram — на всяко устройство",syncLocal:"Пази се на това устройство",
   mineCta:"🔔 Аларми за тези монети в бота",homeBtn:"📲 Добави на началния екран",homeAdded:"✅ На началния ти екран",rsiNA:"RSI —"}
@@ -707,11 +709,23 @@ function calcCv(){
 const CS=inTg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast("6.9");
 let mine=[]; let editing=false;
 try{ mine=JSON.parse(localStorage.getItem("rs_coins")||"[]"); }catch(e){ mine=[]; }
+let since={};   // v35: {SYM:{t:кога е добавена, p:цена тогава, c:валута}}
+try{ since=JSON.parse(localStorage.getItem("rs_since")||"{}")||{}; }catch(e){ since={}; }
 function saveMine(){
-  try{ localStorage.setItem("rs_coins",JSON.stringify(mine)); }catch(e){}
-  if(CS) try{ tg.CloudStorage.setItem("coins",JSON.stringify(mine)); }catch(e){}
+  for(const k of Object.keys(since)) if(!mine.includes(k)) delete since[k];
+  try{ localStorage.setItem("rs_coins",JSON.stringify(mine)); localStorage.setItem("rs_since",JSON.stringify(since)); }catch(e){}
+  if(CS) try{ tg.CloudStorage.setItem("coins",JSON.stringify(mine)); tg.CloudStorage.setItem("since",JSON.stringify(since)); }catch(e){}
 }
+function stampSince(){   // монета без начална цена → записваме сегашната (за старите списъци: „от днес“)
+  if(!mk||mkAge) return; let ch=false;
+  for(const s of mine){ const c=bySym(s); if(c&&c.p&&!since[s]){ since[s]={t:Date.now(),p:c.p,c:st.cur}; ch=true; } }
+  if(ch) saveMine();
+}
+function sinceHTML(s,c){ const x=since[s]; if(!x||!c||!c.p||x.c!==st.cur||!x.p) return "";
+  const pct=(c.p/x.p-1)*100, days=Math.floor((Date.now()-x.t)/864e5);
+  return `<div class="since">${t("sinceL")(t("sinceD")(days),`<b>${pctHTML(pct)}</b>`,money(x.p))}</div>`; }
 function loadCloud(){ if(!CS) return;
+  try{ tg.CloudStorage.getItem("since",(err,v)=>{ if(err||!v) return; try{ const o=JSON.parse(v); if(o&&typeof o==="object"){ for(const k in o){ if(o[k]&&o[k].t&&(!since[k]||o[k].t<since[k].t)) since[k]=o[k]; } try{localStorage.setItem("rs_since",JSON.stringify(since))}catch(e){} if(st.tab==="mine") renderMine(); } }catch(e){} }); }catch(e){}
   try{ tg.CloudStorage.getItem("coins",(err,v)=>{ if(err||!v) { if(mine.length) saveMine(); return; }
     try{ const c=JSON.parse(v); if(Array.isArray(c)){ mine=c.slice(0,12); try{localStorage.setItem("rs_coins",v)}catch(e){} if(st.tab==="mine") loadMine(); } }catch(e){} }); }catch(e){}
 }
@@ -766,7 +780,7 @@ function renderMine(){
     return `<div class="mrow"><img src="${c?c.img:"logo.png"}" alt="" loading="lazy">
       <div class="nm">${s}<small>${c?c.n:"…"}</small></div>
       <div style="display:flex;align-items:center;gap:8px"><div class="pr">${c?money(c.p):"…"}<small>${c?pctHTML(c.ch):""}</small></div><button class="rm" data-rm="${s}">✕</button></div>
-      <div class="ex">${c?spark(sp[c.id]):""}${rb}</div></div>`; }).join("");
+      <div class="ex">${c?spark(sp[c.id]):""}${rb}</div>${sinceHTML(s,c)}</div>`; }).join("");
   const q=($("mineIn").value||"").trim().toUpperCase();
   const pool=mk?mk.filter(c=>!mine.includes(c.s)&&goodSugg(c)&&(q?(c.s.startsWith(q)||c.n.toUpperCase().startsWith(q)):true)).slice(0,q?8:6):[];
   $("mineSugg").innerHTML=pool.map(c=>`<button class="chip sm" data-ma="${c.s}">+ ${c.s}</button>`).join("");
@@ -774,7 +788,7 @@ function renderMine(){
 async function loadMine(){
   renderMine();
   try{ mk=await market(); }catch(e){ $("mineSync").textContent=t("mineWait"); retryMine(); return; }
-  renderMine(); if(mkAge) retryMine();
+  stampSince(); renderMine(); if(mkAge) retryMine();
   sparks(mine.map(bySym).filter(Boolean).map(c=>c.id)).then(o=>{sp=o;renderMine()}).catch(()=>{});
   for(const s of mine) if(mineRsi[s]===undefined)
     rsiOf(s,"1d").then(r=>{mineRsi[s]=r.v;renderMine()}).catch(()=>{mineRsi[s]=false;renderMine()});
