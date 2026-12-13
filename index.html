@@ -9,13 +9,13 @@
 <meta property="og:url" content="https://irinkras.github.io/rosesignals/">
 <meta property="og:title" content="Rose Signals · Free crypto tools">
 <meta property="og:description" content="Live RSI · gold & metals · DCA calculator · alerts in Telegram. No trading signals.">
-<meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png">
+<meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png?v=36">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og.png">
+<meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og.png?v=36">
 <meta name="theme-color" content="#0b0710">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.png?v=36">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -191,7 +191,7 @@
 <canvas id="sky"></canvas>
 <div class="wrap">
   <header>
-    <img src="logo.png" alt="">
+    <img src="logo.png?v=36" alt="">
     <div><div class="b">Rose Signals <span>Live</span></div><div class="s" data-t="tag">CRYPTO TOOLS</div></div>
     <div class="tog">
       <button class="chip sm" data-l="en">EN</button><button class="chip sm" data-l="bg">BG</button>
@@ -213,7 +213,7 @@
       <li><i>⏰</i><span data-t="adF3"></span></li>
       <li><i>🧮</i><span data-t="adF4"></span></li>
     </ul>
-    <div class="msg"><div class="from"><img src="logo.png" alt="">Rose Signals • Crypto Tools</div><div data-th="adMsg"></div><div class="tm">09:14</div></div>
+    <div class="msg"><div class="from"><img src="logo.png?v=36" alt="">Rose Signals • Crypto Tools</div><div data-th="adMsg"></div><div class="tm">09:14</div></div>
     <div class="cap" data-t="adCap"></div>
     <div class="tryit" data-t="adTry">Live right now · try it</div>
   </div>
@@ -865,7 +865,7 @@ function renderMine(){
   if(!mine.length){ L.innerHTML=`<div class="empty">${t("mineEmpty")}<br><button class="chip on" style="margin-top:12px" data-mq="1">${t("mineQuick")}</button></div>`; }
   else L.innerHTML=mine.map(s=>{ const c=bySym(s); const r=mineRsi[s];
     const rb=r==null?"":r===false?`<span class="rsib" style="color:var(--muted)">${t("rsiNA")}</span>`:`<span class="rsib" style="color:${zcol(r)};border-color:${zcol(r)}">RSI ${rsiR(r)}</span>`;
-    return `<div class="mrow"><img src="${c?c.img:"logo.png"}" alt="" loading="lazy">
+    return `<div class="mrow"><img src="${c?c.img:"logo.png?v=36"}" alt="" loading="lazy">
       <div class="nm">${s}<small>${c?c.n:"…"}</small></div>
       <div style="display:flex;align-items:center;gap:8px"><div class="pr">${c?money(c.p):"…"}<small>${c?pctHTML(c.ch):""}</small></div><button class="rm" data-rm="${s}">✕</button></div>
       <div class="ex">${c?spark(sp[c.id]):""}${rb}</div>${sinceHTML(s,c)}</div>`; }).join("");
@@ -908,7 +908,7 @@ function gc(path){ const ev={path:path,title:path,event:true};
   document.head.appendChild(sc); })();
 
 /* ═══════════ Картинки за споделяне ═══════════ */
-const LOGO=new Image(); LOGO.src="logo.png"; const QRF=new Image(); QRF.src="qr.png";
+const LOGO=new Image(); LOGO.src="logo.png?v=36"; const QRF=new Image(); QRF.src="qr.png";
 function qrCanvas(tag){ try{ const q=qrcode(0,"M"); q.addData(`${BOT}?start=${tag}`); q.make();
   const n=q.getModuleCount(), s=Math.floor(220/(n+2)), c=document.createElement("canvas"); c.width=c.height=s*(n+2);
   const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.fillStyle="#000";
