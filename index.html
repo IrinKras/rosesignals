@@ -30,6 +30,10 @@
   header{display:flex;align-items:center;gap:11px;margin-bottom:12px}
   header img{width:44px;height:44px;filter:drop-shadow(0 0 10px #ff2ea880)}
   header .b{font-weight:800;font-size:18px;line-height:1.1}
+  header .b .rw{color:#ff2ea8;font-weight:800;letter-spacing:.04em}
+  header .b .dO{display:inline-block;width:.88em;height:.80em;vertical-align:-.02em;margin:0 .04em}
+  header .b{letter-spacing:.02em;white-space:nowrap;font-size:16px}
+  @media (max-width:400px){ header .b{font-size:14px} header .b>span{display:none} }
   header .b span{color:var(--rose)}
   header .s{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px}
   .tog{margin-left:auto;display:flex;gap:5px}
@@ -192,7 +196,7 @@
 <div class="wrap">
   <header>
     <img src="logo.png?v=36" alt="">
-    <div><div class="b">Rose Signals <span>Live</span></div><div class="s" data-t="tag">CRYPTO TOOLS</div></div>
+    <div><div class="b" aria-label="Rose Signals Live"><b class="rw">R<svg class="dO" viewBox="0 -6 122 112" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M123.7,50.0 L123.5,51.0 L122.9,52.7 L121.9,55.0 L120.6,57.6 L118.9,60.4 L116.8,63.5 L114.4,66.7 L111.7,70.1 L108.7,73.4 L105.5,76.8 L102.1,80.2 L98.5,83.5 L94.8,86.7 L91.1,89.7 L87.3,92.6 L83.5,95.3 L79.7,97.7 L76.1,99.8 L72.7,101.7 L69.5,103.2 L66.6,104.4 L64.1,105.3 L62.1,105.8 L61.0,106.0 L59.9,105.8 L57.9,105.3 L55.4,104.4 L52.5,103.2 L49.3,101.7 L45.9,99.8 L42.3,97.7 L38.5,95.3 L34.7,92.6 L30.9,89.7 L27.2,86.7 L23.5,83.5 L19.9,80.2 L16.5,76.8 L13.3,73.4 L10.3,70.1 L7.6,66.7 L5.2,63.5 L3.1,60.4 L1.4,57.6 L0.1,55.0 L-0.9,52.7 L-1.5,51.0 L-1.7,50.0 L-1.5,49.0 L-0.9,47.3 L0.1,45.0 L1.4,42.4 L3.1,39.6 L5.2,36.5 L7.6,33.3 L10.3,29.9 L13.3,26.6 L16.5,23.2 L19.9,19.8 L23.5,16.5 L27.2,13.3 L30.9,10.3 L34.7,7.4 L38.5,4.7 L42.3,2.3 L45.9,0.2 L49.3,-1.7 L52.5,-3.2 L55.4,-4.4 L57.9,-5.3 L59.9,-5.8 L61.0,-6.0 L62.1,-5.8 L64.1,-5.3 L66.6,-4.4 L69.5,-3.2 L72.7,-1.7 L76.1,0.2 L79.7,2.3 L83.5,4.7 L87.3,7.4 L91.1,10.3 L94.8,13.3 L98.5,16.5 L102.1,19.8 L105.5,23.2 L108.7,26.6 L111.7,29.9 L114.4,33.3 L116.8,36.5 L118.9,39.6 L120.6,42.4 L121.9,45.0 L122.9,47.3 L123.5,49.0ZM104.5,49.3 L104.1,48.1 L103.4,46.5 L102.5,44.7 L101.3,42.7 L99.8,40.6 L98.2,38.4 L96.3,36.0 L94.2,33.7 L92.0,31.3 L89.6,29.0 L87.1,26.7 L84.6,24.4 L81.9,22.3 L79.3,20.3 L76.6,18.5 L74.0,16.8 L71.5,15.3 L69.1,14.0 L66.9,13.0 L64.9,12.1 L63.1,11.5 L61.8,11.1 L61.0,11.0 L60.2,11.1 L58.9,11.5 L57.1,12.1 L55.1,13.0 L52.9,14.0 L50.5,15.3 L48.0,16.8 L45.4,18.5 L42.7,20.3 L40.1,22.3 L37.4,24.4 L34.9,26.7 L32.4,29.0 L30.0,31.3 L27.8,33.7 L25.7,36.0 L23.8,38.4 L22.2,40.6 L20.7,42.7 L19.5,44.7 L18.6,46.5 L17.9,48.1 L17.5,49.3 L17.3,50.0 L17.5,50.7 L17.9,51.9 L18.6,53.5 L19.5,55.3 L20.7,57.3 L22.2,59.4 L23.8,61.6 L25.7,64.0 L27.8,66.3 L30.0,68.7 L32.4,71.0 L34.9,73.3 L37.4,75.6 L40.1,77.7 L42.7,79.7 L45.4,81.5 L48.0,83.2 L50.5,84.7 L52.9,86.0 L55.1,87.0 L57.1,87.9 L58.9,88.5 L60.2,88.9 L61.0,89.0 L61.8,88.9 L63.1,88.5 L64.9,87.9 L66.9,87.0 L69.1,86.0 L71.5,84.7 L74.0,83.2 L76.6,81.5 L79.3,79.7 L81.9,77.7 L84.6,75.6 L87.1,73.3 L89.6,71.0 L92.0,68.7 L94.2,66.3 L96.3,64.0 L98.2,61.6 L99.8,59.4 L101.3,57.3 L102.5,55.3 L103.4,53.5 L104.1,51.9 L104.5,50.7 L104.7,50.0Z"/></svg>SE</b> SIGNALS <span>Live</span></div><div class="s" data-t="tag">CRYPTO TOOLS</div></div>
     <div class="tog">
       <button class="chip sm" data-l="en">EN</button><button class="chip sm" data-l="bg">BG</button>
       <button class="chip sm" data-c="usd">$</button><button class="chip sm" data-c="eur">€</button>
@@ -913,13 +917,25 @@ function qrCanvas(tag){ try{ const q=qrcode(0,"M"); q.addData(`${BOT}?start=${ta
   const n=q.getModuleCount(), s=Math.floor(220/(n+2)), c=document.createElement("canvas"); c.width=c.height=s*(n+2);
   const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.fillStyle="#000";
   for(let r=0;r<n;r++)for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+1)*s,(r+1)*s,s,s); return c; }catch(e){ return QRF; } }
+function drawWordmark(x,X,Y,size){ /* v36c: „ROSE SIGNALS“ с ромб вместо „O“ */
+  x.save(); x.font=`800 ${size}px Montserrat`; const capH=size*0.70, tr=size*0.045; let cx=X;
+  const put=(ch,col)=>{ x.fillStyle=col; x.fillText(ch,cx,Y); cx+=x.measureText(ch).width+tr; };
+  put("R","#ff2ea8");
+  const w=capH*1.22, r=capH*0.56, sw=capH*0.17, mx=cx+w/2, my=Y-capH/2;
+  const ring=(rr)=>{ for(let i=0;i<=96;i++){ const t=2*Math.PI*i/96, c=Math.cos(t), s=Math.sin(t);
+      const px=mx+1.12*rr*Math.sign(c)*Math.pow(Math.abs(c),2/1.35), py=my+rr*Math.sign(s)*Math.pow(Math.abs(s),2/1.35);
+      i?x.lineTo(px,py):x.moveTo(px,py);} x.closePath(); };
+  x.beginPath(); ring(r); ring(r-sw); x.fillStyle="#ff2ea8"; x.fill("evenodd"); cx+=w+tr;
+  put("S","#ff2ea8"); put("E","#ff2ea8"); cx+=size*0.28;
+  for(const ch of "SIGNALS") put(ch,"#f6f2f6");
+  x.restore(); }
 function cardBase(c,title,tag){
   const x=c.getContext("2d"), W=c.width, H=c.height;
   const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#120816"); g.addColorStop(.55,"#1c0a22"); g.addColorStop(1,"#3a0f34"); x.fillStyle=g; x.fillRect(0,0,W,H);
   for(const [cx,cy,r,a] of [[W*.85,H*.12,650,.22],[W*.1,H*.75,600,.14]]){ const rg=x.createRadialGradient(cx,cy,10,cx,cy,r); rg.addColorStop(0,`rgba(255,46,168,${a})`); rg.addColorStop(1,"rgba(255,46,168,0)"); x.fillStyle=rg; x.fillRect(0,0,W,H); }
   drawStars(x,W,H,40,[[0,0,W,960]],0.6);
   if(LOGO.complete) x.drawImage(LOGO,70,64,120,120);
-  x.fillStyle="#ff2ea8"; x.font="800 46px Montserrat"; x.fillText("Rose Signals",214,116);
+  drawWordmark(x,214,116,42);
   x.fillStyle="#a796ab"; x.font="500 29px Montserrat"; x.fillText(st.lang==="bg"?"безплатни крипто инструменти":"free crypto tools",214,162);
   x.fillStyle="#f6f2f6"; x.font="900 62px Montserrat"; x.fillText(title,70,300);
   x.strokeStyle="#4a2a48"; x.lineWidth=2; x.beginPath(); x.moveTo(70,980); x.lineTo(W-70,980); x.stroke();
