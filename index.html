@@ -904,11 +904,23 @@ function homeScreen(){
 /* ═══════════ v32: анонимен брояч (GoatCounter — без бисквитки, без лични данни) ═══════════ */
 const GC_URL="https://rosesignals.goatcounter.com/count";
 const gcQ=[];
-function gc(path){ const ev={path:path,title:path,event:true};
+/* v36c: собственикът не се брои — 7 бързи докосвания на логото горе включват/изключват броенето
+   на това устройство (пази се в localStorage и в Telegram CloudStorage). Работи и при смяна на IP. */
+let GC_OFF=false;
+try{ GC_OFF=localStorage.getItem("rs_nogc")==="1"; }catch(e){}
+try{ if(location.hash==="#nogc"){ GC_OFF=true; localStorage.setItem("rs_nogc","1"); } }catch(e){}
+try{ window.Telegram&&Telegram.WebApp&&Telegram.WebApp.CloudStorage&&Telegram.WebApp.CloudStorage.getItem("nogc",(e,v)=>{ if(v==="1") GC_OFF=true; }); }catch(e){}
+(function(){ let n=0,t0=0; document.addEventListener("click",ev=>{ const lg=ev.target.closest&&ev.target.closest("header img"); if(!lg) return;
+  const now=Date.now(); if(now-t0>3000){ n=0; t0=now; } if(++n<7) return; n=0;
+  GC_OFF=!GC_OFF; const v=GC_OFF?"1":"0";
+  try{ localStorage.setItem("rs_nogc",v); }catch(e){}
+  try{ Telegram.WebApp.CloudStorage.setItem("nogc",v); }catch(e){}
+  const s=document.querySelector("header .s"); if(s){ const old=s.textContent; s.textContent=GC_OFF?"📊 OFF — не се броиш":"📊 ON"; setTimeout(()=>{s.textContent=old},2500); } }); })();
+function gc(path){ if(GC_OFF) return; const ev={path:path,title:path,event:true};
   if(window.goatcounter&&window.goatcounter.count) try{ window.goatcounter.count(ev); }catch(e){} else gcQ.push(ev); }
 (function(){ const sc=document.createElement("script"); sc.async=true; sc.src="https://gc.zgo.at/count.js";
   sc.dataset.goatcounter=GC_URL; sc.dataset.goatcounterSettings=JSON.stringify({no_onload:true});
-  sc.onload=()=>{ gcQ.splice(0).forEach(ev=>{ try{window.goatcounter.count(ev)}catch(e){} }); };
+  sc.onload=()=>{ gcQ.splice(0).forEach(ev=>{ if(!GC_OFF) try{window.goatcounter.count(ev)}catch(e){} }); };
   document.head.appendChild(sc); })();
 
 /* ═══════════ Картинки за споделяне ═══════════ */
