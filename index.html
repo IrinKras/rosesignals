@@ -328,6 +328,8 @@
       <div class="row" id="wimodes"></div>
       <div class="lbl" data-t="coin">Coin</div>
       <div class="row" id="coins"></div>
+      <div class="inp" style="margin-top:8px"><input id="wiSearch" type="text" autocomplete="off" autocapitalize="characters" data-tph="wiSearchPh" placeholder="🔍 Any coin from the top 250…"></div>
+      <div class="row" id="wiSugg"></div>
       <div class="lbl" id="amtLbl">Amount</div>
       <div class="inp"><input id="amount" type="number" inputmode="decimal" min="1" value="1000"><span style="font-weight:800" id="amtCur">$</span></div>
       <div class="lbl" data-t="when">When</div>
@@ -352,6 +354,8 @@
       <div class="panel" id="cmpBox" style="display:none">
         <div class="lbl" data-t="cmpLbl">⚖️ Compare with</div>
         <div class="row" id="cmpCoins"></div>
+        <div class="inp" style="margin-top:8px"><input id="cmpSearch" type="text" autocomplete="off" autocapitalize="characters" placeholder="🔍"></div>
+        <div class="row" id="cmpSugg"></div>
         <div id="cmpRes"></div>
       </div>
       <button class="ghost" data-share="whatif" data-t="shareImg">📸 Share as image</button>
@@ -406,7 +410,7 @@ const T={
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
   goldCta:"🔔 Gold, silver, platinum & palladium price alarm",goldCta2:"🔔 Gold & silver price alarm",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
-  cmpLbl:"⚖️ Compare with",cmpMore:(w,d)=>`${w} did better by ${d}`,
+  cmpLbl:"⚖️ Compare with",wiSearchPh:"🔍 Any coin from the top 250…",cmpMore:(w,d)=>`${w} did better by ${d}`,
   wiHow:"How",wiModes:{once:"All at once",m:"Every month",w:"Every week"},amtOnce:"Amount",amtEach:"Amount each time",
   dLine1:(a,f,s,d)=>`${a} ${f} in ${s} since ${d} would be worth today:`,dFreq:{m:"every month",w:"every week"},
   dLine2:(n,i)=>`${n} buys · invested ${i}`,dAvg:"Average buy price",dNow:"Price now",dWorst:"Worst moment on the way",dLump:"If you had put it all in at the start",
@@ -455,7 +459,7 @@ const T={
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
   goldCta:"🔔 Аларма за злато, сребро, платина и паладий",goldCta2:"🔔 Аларма за цената на злато и сребро",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
-  cmpLbl:"⚖️ Сравни с",cmpMore:(w,d)=>`${w} — с ${d} повече`,
+  cmpLbl:"⚖️ Сравни с",wiSearchPh:"🔍 Всяка монета от топ 250…",cmpMore:(w,d)=>`${w} — с ${d} повече`,
   wiHow:"Как",wiModes:{once:"Наведнъж",m:"Всеки месец",w:"Всяка седмица"},amtOnce:"Сума",amtEach:"Сума всеки път",
   dLine1:(a,f,s,d)=>`${a} ${f} в ${s} от ${d} днес щяха да струват:`,dFreq:{m:"всеки месец",w:"всяка седмица"},
   dLine2:(n,i)=>`${n} покупки · вложено ${i}`,dAvg:"Средна цена на покупка",dNow:"Цена сега",dWorst:"Най-лош момент по пътя",dLump:"Ако беше вложил всичко в началото",
@@ -488,6 +492,14 @@ const RSI_COINS=["BTC","ETH","SOL"], RSI_TFS=["4h","1d"];
 const COINS=[["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"],["GOLD","pax-gold"],["SILVER","kinesis-silver"]];
 /* v36d: златото и среброто в „Ами ако“ идват от PAXG / KAG (1 токен = 1 тройунция) */
 const WI_CB={GOLD:"PAXG",SILVER:"KAG"}, WI_BOT={GOLD:"PAXG",SILVER:"KAG"};
+const WI_EXTRA={};   // v36e: всяка монета от топ 250 — символ → CoinGecko id
+function idOf(sym){ const c=COINS.find(x=>x[0]===sym); if(c) return c[1]; if(WI_EXTRA[sym]) return WI_EXTRA[sym]; const m=bySym(sym); return m?m.id:null; }
+async function idOfAsync(sym){ let id=idOf(sym); if(id) return id; try{ mk=mk||await market(); }catch(e){} id=idOf(sym); if(id) WI_EXTRA[sym]=id; return id; }
+function wiSuggest(inpId,boxId,attr,skip){ const q=($(inpId).value||"").trim().toUpperCase(); const box=$(boxId);
+  if(!q){ box.innerHTML=""; return; }
+  const go=()=>{ const pool=(mk||[]).filter(c=>c.s!==skip&&goodSugg(c)&&(c.s.startsWith(q)||c.n.toUpperCase().startsWith(q))).slice(0,8);
+    box.innerHTML=pool.length?pool.map(c=>`<button class="chip sm" data-${attr}="${c.s}" data-wid="${c.id}">${c.s}</button>`).join(""):`<div class="small">${t("mineNo")(q)}</div>`; };
+  if(mk) go(); else { box.innerHTML=`<div class="small">${t("loading")}</div>`; market().then(v=>{mk=v;go();}).catch(()=>{box.innerHTML=`<div class="small">${t("mineWait")}</div>`;}); } }
 const wiName=s=>s==="GOLD"?(st.lang==="bg"?"злато":"gold"):s==="SILVER"?(st.lang==="bg"?"сребро":"silver"):s;
 const wiChip=s=>s==="GOLD"?"🥇 "+wiName(s):s==="SILVER"?"🥈 "+wiName(s):s;
 const PERIODS={"1m":30,"3m":91,"6m":182,"1y":365};
@@ -722,7 +734,7 @@ async function cbHist(sym,days){ sym=WI_CB[sym]||sym;
   return {then:tu*fx0,now:nu*fx1,day:d};
 }
 async function getHist(sym,days){
-  const id=COINS.find(c=>c[0]===sym)[1];
+  const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`wi_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
     try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
       const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
@@ -737,7 +749,7 @@ async function cbSeriesProd(prod,days){
   while(a<end){ const b=Math.min(end,a+299*864e5); const c=await cbDaily(prod,a,b); for(const k of c) out.push([k[0]*1000,k[4]]); a=b; }
   if(out.length<2) throw new Error("nc"); return out.sort((x,y)=>x[0]-y[0]); }
 async function getSeries(sym,days){   // дневни цени за DCA: CoinGecko → Coinbase (в евро или $ × курс)
-  const id=COINS.find(c=>c[0]===sym)[1];
+  const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`ser_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
     try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
       if(!j.prices||j.prices.length<3) throw new Error("empty"); return j.prices; }
@@ -806,7 +818,8 @@ async function runCmp(sym){ if(!last) return; $("cmpRes").innerHTML=`<div class=
   renderCmp(); }
 function renderCmp(){ const box=$("cmpBox"); if(!box) return; if(!last){ box.style.display="none"; return; }
   box.style.display="block";
-  $("cmpCoins").innerHTML=COINS.filter(([s])=>s!==last.sym).map(([s])=>`<button class="chip sm ${cmp&&cmp.sym===s?"on":""}" data-cmp="${s}">${wiChip(s)}</button>`).join("");
+  const cl=COINS.map(([s])=>s).concat(cmp&&!COINS.some(c=>c[0]===cmp.sym)?[cmp.sym]:[]).filter(s=>s!==last.sym);
+  $("cmpCoins").innerHTML=cl.map(s=>`<button class="chip sm ${cmp&&cmp.sym===s?"on":""}" data-cmp="${s}">${wiChip(s)}</button>`).join("");
   if(!cmp||cmp.sym===last.sym){ $("cmpRes").innerHTML=""; return; }
   const a={sym:last.sym,value:last.value,pct:last.dca?last.pct:last.pct,inv:last.dca?last.inv:last.amount}, b=cmp, mx=Math.max(a.value,b.value,a.inv)||1;
   const col=v=>v>=0?"var(--green)":"var(--red)", pc=v=>(v>=0?"+":"")+v.toFixed(1)+"%";
@@ -1121,7 +1134,8 @@ function render(){
   $("rsiCoins").innerHTML=(RSI_COINS.includes(st.rsiSym)?RSI_COINS:RSI_COINS.concat([st.rsiSym])).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
   renderPick();
-  $("coins").innerHTML=COINS.map(([s])=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${wiChip(s)}</button>`).join("");
+  $("coins").innerHTML=COINS.map(([s])=>s).concat(COINS.some(c=>c[0]===st.coin)?[]:[st.coin]).map(s=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${wiChip(s)}</button>`).join("");
+  $("wiSearch").placeholder=t("wiSearchPh"); $("cmpSearch").placeholder=t("wiSearchPh");
   $("wimodes").innerHTML=["once","m","w"].map(k=>`<button class="chip ${k===st.wiMode?"on":""}" data-wm="${k}">${t("wiModes")[k]}</button>`).join("");
   $("amtLbl").textContent=t(st.wiMode==="once"?"amtOnce":"amtEach");
   $("periods").innerHTML=Object.keys(PERIODS).map(k=>`<button class="chip ${k===st.period?"on":""}" data-p="${k}">${t("p")[k]}</button>`).join("");
@@ -1152,6 +1166,8 @@ document.addEventListener("click",e=>{
   else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); }
   else if(d.mt){ st.metal=d.mt; save(); render(); }
   else if(d.k){ st.karat=d.k; save(); render(); }
+  else if(d.wpick){ WI_EXTRA[d.wpick]=d.wid; st.coin=d.wpick; $("wiSearch").value=""; $("wiSugg").innerHTML=""; save(); render(); haptic(); gc("whatif-any/"+d.wpick); }
+  else if(d.cpick){ WI_EXTRA[d.cpick]=d.wid; $("cmpSearch").value=""; $("cmpSugg").innerHTML=""; runCmp(d.cpick); }
   else if(d.cmp) runCmp(d.cmp);
   else if(d.coin){ st.coin=d.coin; save(); render(); }
   else if(d.p){ st.period=d.p; save(); render(); }
@@ -1167,6 +1183,8 @@ document.addEventListener("click",e=>{
 $("go").onclick=runWhatif;
 $("mineAdd").onclick=()=>addCoin($("mineIn").value);
 $("mineIn").oninput=()=>renderMine();
+$("wiSearch").oninput=()=>wiSuggest("wiSearch","wiSugg","wpick",null);
+$("cmpSearch").oninput=()=>wiSuggest("cmpSearch","cmpSugg","cpick",last&&last.sym);
 $("mineIn").onkeydown=e=>{ if(e.key==="Enter") addCoin($("mineIn").value); };
 $("mineEdit").onclick=()=>{ editing=!editing; renderMine(); };
 $("grams").oninput=calcGold;
