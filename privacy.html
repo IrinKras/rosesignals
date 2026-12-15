@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — Rose Signals • Crypto Tools</title>
+<meta name="description" content="What data Rose Signals keeps, why, and how to delete it.">
+<link rel="icon" href="favicon.png?v=36">
+<style>
+  :root{--ink:#0b0710;--line:#3a2440;--rose:#ff2ea8;--rose2:#ff8fd0;--white:#f6f2f6;--muted:#a796ab;--green:#3ddc97}
+  html,body{margin:0;background:var(--ink);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{background:radial-gradient(900px 500px at 50% -10%,#4a0f3a 0%,transparent 70%),var(--ink)}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 18px 40px;line-height:1.6;font-size:15.5px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-weight:800;letter-spacing:.3px}
+  .brand img{width:40px;height:40px;border-radius:50%}
+  .brand b{color:var(--rose)}
+  .lang{display:flex;gap:6px}
+  .lang button{background:transparent;border:1px solid var(--line);color:var(--white);border-radius:999px;padding:6px 13px;font-weight:700;cursor:pointer}
+  .lang button.on{background:var(--rose);border-color:var(--rose)}
+  h1{font-size:28px;line-height:1.15;margin:6px 0 4px}
+  .upd{color:var(--muted);font-size:13px;margin:0 0 18px}
+  h2{font-size:17px;color:var(--rose2);margin:24px 0 6px}
+  ul{padding-left:20px;margin:6px 0}
+  li{margin:3px 0}
+  .box{border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:12px 15px;margin:14px 0}
+  code{background:#ffffff14;border-radius:6px;padding:1px 6px;font-size:14px}
+  a{color:var(--rose2)}
+  .ok li::marker{content:"✓  ";color:var(--green)}
+  .no li::marker{content:"✕  ";color:#ff605c}
+  footer{color:var(--muted);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+  [data-l]{display:none}
+  body.en [data-l=en],body.bg [data-l=bg]{display:block}
+</style>
+</head>
+<body class="en">
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="logo.png?v=36" alt=""><span><b>ROSE</b> SIGNALS</span></a>
+  <div class="lang"><button data-set="en" class="on">EN</button><button data-set="bg">BG</button></div>
+</header>
+
+<!-- ═══════════ ENGLISH ═══════════ -->
+<section data-l="en">
+<h1>Privacy</h1>
+<p class="upd">Last updated: 16 December 2026</p>
+
+<p>Rose Signals is a free Telegram bot (<a href="https://t.me/RoseSignalsBG_bot">@RoseSignalsBG_bot</a>) and mini app with crypto and precious-metal tools. It is an independent hobby project from Bulgaria. We keep as little data as possible, and you can delete all of it at any time.</p>
+
+<h2>What we keep</h2>
+<ul class="ok">
+  <li>Your Telegram chat number (just a number). No name, username, phone number or photo.</li>
+  <li>Your settings: language, currency (EUR/USD), and whether you get the daily overview and at what time.</li>
+  <li>What you enter yourself: price alarms, RSI alerts, Watchlist, portfolio records, positions, DCA reminders and journal notes.</li>
+  <li>On which days you used the bot and how often each command was used, for overall statistics.</li>
+  <li>Which notifications the bot sent you and whether they were delivered, so we can send fewer that annoy people.</li>
+  <li>Messages you send with <code>/feedback</code>.</li>
+</ul>
+
+<h2>What we never keep</h2>
+<ul class="no">
+  <li>Names, phone numbers or email addresses.</li>
+  <li>Exchange accounts, API keys, passwords or seed phrases.</li>
+  <li>Wallet addresses, money or payment details. The bot doesn't trade and has no access to your accounts.</li>
+</ul>
+
+<h2>Why</h2>
+<p>Only to run the features you use: send your alarms and alerts, show your Watchlist and portfolio, and improve the bot from anonymous totals. We don't sell or share your data, show ads, or build profiles about you.</p>
+
+<h2>Where and how long</h2>
+<ul>
+  <li>The bot runs on a server in the European Union (Microsoft Azure).</li>
+  <li>Nightly backups are kept for up to 14 days, so the bot can be restored after a failure.</li>
+  <li>Your data stays until you delete it. If you block the bot, it simply stops messaging you.</li>
+</ul>
+
+<h2>The mini app and website</h2>
+<ul>
+  <li>The mini app and website are hosted on GitHub Pages.</li>
+  <li>Coins you pick in the mini app are saved on your device and in Telegram's own cloud storage for the app. They are not stored on our server.</li>
+  <li>We count visits with GoatCounter: anonymous, no cookies, no personal data.</li>
+  <li>Prices come from CoinGecko and Coinbase. Your browser loads them directly.</li>
+</ul>
+
+<div class="box">
+<h2 style="margin-top:0">Delete everything</h2>
+<p style="margin:0">Send <code>/deletedata</code> to the bot. It shows what we have and deletes all of it after you confirm. Your data then also disappears from the backups as they are replaced (within 14 days). <code>/privacy</code> in the bot shows a short version of this page.</p>
+</div>
+
+<h2>Your rights</h2>
+<p>Under the GDPR you can ask what we keep, get a copy, correct it or delete it. The fastest way is <code>/deletedata</code>. For anything else, write to the bot with <code>/feedback</code> and we'll answer.</p>
+
+<h2>Telegram</h2>
+<p>Your use of Telegram itself is covered by <a href="https://telegram.org/privacy">Telegram's Privacy Policy</a>.</p>
+
+<p style="color:var(--muted);font-size:13.5px">Rose Signals gives information and tools, not investment advice. There are no trading signals.</p>
+</section>
+
+<!-- ═══════════ БЪЛГАРСКИ ═══════════ -->
+<section data-l="bg">
+<h1>Поверителност</h1>
+<p class="upd">Последна промяна: 16 декември 2026</p>
+
+<p>Rose Signals е безплатен Telegram бот (<a href="https://t.me/RoseSignalsBG_bot">@RoseSignalsBG_bot</a>) и мини приложение с инструменти за крипто и благородни метали. Независим проект от България. Пазим възможно най-малко данни и можеш да изтриеш всичко по всяко време.</p>
+
+<h2>Какво пазим</h2>
+<ul class="ok">
+  <li>Номера на чата ти в Telegram (само число). Без име, потребителско име, телефон или снимка.</li>
+  <li>Настройките ти: език, валута (EUR/USD), дали получаваш сутрешния преглед и в колко часа.</li>
+  <li>Това, което сам въвеждаш: аларми за цена, RSI известия, Watchlist, записи в портфейла, позиции, DCA напомняния и бележки в дневника.</li>
+  <li>В кои дни си ползвал бота и колко пъти е ползвана всяка команда, за обща статистика.</li>
+  <li>Кои известия ти е пратил ботът и дали са стигнали до теб, за да пращаме по-малко досадни.</li>
+  <li>Съобщенията, които пращаш с <code>/feedback</code>.</li>
+</ul>
+
+<h2>Какво никога не пазим</h2>
+<ul class="no">
+  <li>Имена, телефони или имейли.</li>
+  <li>Акаунти в борси, API ключове, пароли или seed фрази.</li>
+  <li>Адреси на портфейли, пари или данни за плащане. Ботът не търгува и няма достъп до сметките ти.</li>
+</ul>
+
+<h2>Защо</h2>
+<p>Само за да работят функциите, които ползваш: алармите и известията, Watchlist-ът и портфейлът, и за да подобряваме бота по анонимни общи бройки. Не продаваме и не споделяме данни, не показваме реклами и не правим профили за хората.</p>
+
+<h2>Къде и колко време</h2>
+<ul>
+  <li>Ботът работи на сървър в Европейския съюз (Microsoft Azure).</li>
+  <li>Нощните резервни копия се пазят до 14 дни, за да може ботът да се възстанови при авария.</li>
+  <li>Данните стоят, докато не ги изтриеш. Ако блокираш бота, той просто спира да ти пише.</li>
+</ul>
+
+<h2>Мини приложението и сайтът</h2>
+<ul>
+  <li>Мини приложението и сайтът се хостват в GitHub Pages.</li>
+  <li>Монетите, които избереш в мини приложението, се пазят на устройството ти и в облачното хранилище на Telegram за приложението. На нашия сървър не се пазят.</li>
+  <li>Посещенията се броят с GoatCounter: анонимно, без бисквитки и без лични данни.</li>
+  <li>Цените идват от CoinGecko и Coinbase и браузърът ти ги тегли директно.</li>
+</ul>
+
+<div class="box">
+<h2 style="margin-top:0">Изтрий всичко</h2>
+<p style="margin:0">Прати <code>/deletedata</code> на бота. Той ти показва какво пазим и изтрива всичко, след като потвърдиш. После данните изчезват и от резервните копия, когато те се подменят (до 14 дни). <code>/privacy</code> в бота показва кратката версия на тази страница.</p>
+</div>
+
+<h2>Твоите права</h2>
+<p>По GDPR можеш да поискаш какво пазим, копие, поправка или изтриване. Най-бързо е с <code>/deletedata</code>. За всичко друго пиши на бота с <code>/feedback</code> и ще ти отговорим.</p>
+
+<h2>Telegram</h2>
+<p>Ползването на самия Telegram е по <a href="https://telegram.org/privacy">Политиката за поверителност на Telegram</a>.</p>
+
+<p style="color:var(--muted);font-size:13.5px">Rose Signals дава информация и инструменти, не инвестиционен съвет. Няма сигнали за търговия.</p>
+</section>
+
+<footer>Rose Signals • Crypto Tools · <a href="./">irinkras.github.io/rosesignals</a> · <a href="https://t.me/RoseSignalsBG_bot">@RoseSignalsBG_bot</a></footer>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get("lang");
+  var l=q||((navigator.language||"").toLowerCase().indexOf("bg")===0?"bg":"en");
+  try{ var s=localStorage.getItem("rs_lang"); if(!q&&s) l=s; }catch(e){}
+  function set(x){ document.body.className=x; document.documentElement.lang=x;
+    document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("on",b.dataset.set===x); });
+    document.title=(x==="bg"?"Поверителност":"Privacy")+" — Rose Signals • Crypto Tools"; }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.onclick=function(){ set(b.dataset.set); try{localStorage.setItem("rs_lang",b.dataset.set)}catch(e){} }; });
+  set(l==="bg"?"bg":"en");
+})();
+</script>
+</body>
+</html>
