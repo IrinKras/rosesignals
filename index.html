@@ -357,6 +357,7 @@
         <div class="inp" style="margin-top:8px"><input id="cmpSearch" type="text" autocomplete="off" autocapitalize="characters" placeholder="🔍"></div>
         <div class="row" id="cmpSugg"></div>
         <div id="cmpRes"></div>
+        <canvas class="card" id="card-cmp" width="1080" height="1350"></canvas>
       </div>
       <button class="ghost" data-share="whatif" data-t="shareImg">📸 Share as image</button>
       <canvas class="card" id="card-whatif" width="1080" height="1350"></canvas>
@@ -410,7 +411,7 @@ const T={
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
   goldCta:"🔔 Gold, silver, platinum & palladium price alarm",goldCta2:"🔔 Gold & silver price alarm",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
-  cmpLbl:"⚖️ Compare with",wiSearchPh:"🔍 Any coin from the top 250…",cmpMore:(w,d)=>`${w} did better by ${d}`,
+  cmpLbl:"⚖️ Compare with",shareCmpBtn:"📸 Share the comparison",shareCmp:"Same money, two choices — compare any coin or gold for free:",cCmpT:"Which did better?",cCmpO:(a,p)=>`${a} invested ${p} ago`,cCmpD:(a,f,p)=>`${a} ${f} for ${p}`,wiSearchPh:"🔍 Any coin from the top 250…",cmpMore:(w,d)=>`${w} did better by ${d}`,
   wiHow:"How",wiModes:{once:"All at once",m:"Every month",w:"Every week"},amtOnce:"Amount",amtEach:"Amount each time",
   dLine1:(a,f,s,d)=>`${a} ${f} in ${s} since ${d} would be worth today:`,dFreq:{m:"every month",w:"every week"},
   dLine2:(n,i)=>`${n} buys · invested ${i}`,dAvg:"Average buy price",dNow:"Price now",dWorst:"Worst moment on the way",dLump:"If you had put it all in at the start",
@@ -459,7 +460,7 @@ const T={
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
   goldCta:"🔔 Аларма за злато, сребро, платина и паладий",goldCta2:"🔔 Аларма за цената на злато и сребро",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
-  cmpLbl:"⚖️ Сравни с",wiSearchPh:"🔍 Всяка монета от топ 250…",cmpMore:(w,d)=>`${w} — с ${d} повече`,
+  cmpLbl:"⚖️ Сравни с",shareCmpBtn:"📸 Сподели сравнението",shareCmp:"Едни и същи пари, два избора — сравни всяка монета или злато безплатно:",cCmpT:"Кое е по-добре?",cCmpO:(a,p)=>`${a} вложени преди ${p}`,cCmpD:(a,f,p)=>`${a} ${f} за ${p}`,wiSearchPh:"🔍 Всяка монета от топ 250…",cmpMore:(w,d)=>`${w} — с ${d} повече`,
   wiHow:"Как",wiModes:{once:"Наведнъж",m:"Всеки месец",w:"Всяка седмица"},amtOnce:"Сума",amtEach:"Сума всеки път",
   dLine1:(a,f,s,d)=>`${a} ${f} в ${s} от ${d} днес щяха да струват:`,dFreq:{m:"всеки месец",w:"всяка седмица"},
   dLine2:(n,i)=>`${n} покупки · вложено ${i}`,dAvg:"Средна цена на покупка",dNow:"Цена сега",dWorst:"Най-лош момент по пътя",dLump:"Ако беше вложил всичко в началото",
@@ -781,9 +782,9 @@ async function runWhatif(){
   const amount=parseFloat($("amount").value); if(!(amount>0)){ $("amount").focus(); return; }
   $("go").disabled=true; $("go").textContent=t("loading"); $("err").style.display="none";
   try{ if(st.wiMode!=="once"){ const days=PERIODS[st.period], ser=await getSeries(st.coin,days), d=dcaCalc(ser,amount,st.wiMode,days);
-      last={dca:true,mode:st.wiMode,sym:st.coin,amount,cur:st.cur,day:d.start,...d,mult:d.value/d.inv}; gc("whatif-dca/"+st.wiMode); }
+      last={dca:true,mode:st.wiMode,sym:st.coin,amount,cur:st.cur,day:d.start,...d,mult:d.value/d.inv,per:st.period}; gc("whatif-dca/"+st.wiMode); }
     else{ const p=await getHist(st.coin,PERIODS[st.period]);
-    last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur}; }
+    last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur,per:st.period}; }
     if(cmp&&cmp.sym!==st.coin){ try{ cmp=await calcFor(cmp.sym); }catch(e){ cmp=null; } } else cmp=null;
     showWhatif(); $("res").style.display="block"; setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
   }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=t("err"); $("err").style.display="block"; }
@@ -821,12 +822,32 @@ function renderCmp(){ const box=$("cmpBox"); if(!box) return; if(!last){ box.sty
   const cl=COINS.map(([s])=>s).concat(cmp&&!COINS.some(c=>c[0]===cmp.sym)?[cmp.sym]:[]).filter(s=>s!==last.sym);
   $("cmpCoins").innerHTML=cl.map(s=>`<button class="chip sm ${cmp&&cmp.sym===s?"on":""}" data-cmp="${s}">${wiChip(s)}</button>`).join("");
   if(!cmp||cmp.sym===last.sym){ $("cmpRes").innerHTML=""; return; }
-  const a={sym:last.sym,value:last.value,pct:last.dca?last.pct:last.pct,inv:last.dca?last.inv:last.amount}, b=cmp, mx=Math.max(a.value,b.value,a.inv)||1;
+  const [a,b]=cmpPair(), mx=Math.max(a.value,b.value,a.inv)||1;
   const col=v=>v>=0?"var(--green)":"var(--red)", pc=v=>(v>=0?"+":"")+v.toFixed(1)+"%";
   const card=x=>`<div class="cmpc"><div class="cmpn">${wiChip(x.sym)}</div><div class="cmpv">${money(x.value,last.cur)}</div>
     <div class="cmpp" style="color:${col(x.pct)}">${pc(x.pct)}</div><div class="cmpbar"><i style="width:${Math.max(3,x.value/mx*100).toFixed(1)}%"></i></div></div>`;
   const win=a.value===b.value?"":t("cmpMore")(wiName(a.value>b.value?a.sym:b.sym),money(Math.abs(a.value-b.value),last.cur));
-  $("cmpRes").innerHTML=`<div class="cmpg">${card(a)}${card(b)}</div><div class="small" style="margin-top:8px;text-align:center">${win}</div>`; }
+  $("cmpRes").innerHTML=`<div class="cmpg">${card(a)}${card(b)}</div><div class="small" style="margin-top:8px;text-align:center">${win}</div>
+    <button class="ghost" data-share="cmp" style="margin-top:12px">${t("shareCmpBtn")}</button>`;
+  if($("card-cmp").style.display==="block") try{ drawCmpCard(); }catch(e){} }
+function cmpPair(){ return [{sym:last.sym,value:last.value,pct:last.pct,inv:last.dca?last.inv:last.amount},cmp]; }
+function cmpTitle(){ const r=last, p=t("p")[r.per||st.period];
+  return r.dca?t("cCmpD")(amtStr(r.amount,r.cur),t("dFreq")[r.mode],p):t("cCmpO")(money(r.amount,r.cur),p); }
+function drawCmpCard(){ if(!last||!cmp) return;
+  const c=$("card-cmp"), x=cardBase(c,t("cCmpT"),"cmpcard"), W=c.width, [a,b]=cmpPair(), mx=Math.max(a.value,b.value,a.inv)||1;
+  x.fillStyle="#f6f2f6"; fitFont(x,cmpTitle(),42,W-140,700); x.fillText(cmpTitle(),70,385);
+  const box=(X,v)=>{ const w=440, y0=430, h=390, cx=X+w/2, col=v.sym==="GOLD"?"#f0c45c":v.sym==="SILVER"?"#d2d8e2":"#ff2ea8";
+    x.fillStyle="rgba(255,255,255,.05)"; x.strokeStyle=col; x.lineWidth=3; x.beginPath(); x.roundRect(X,y0,w,h,34); x.fill(); x.stroke();
+    x.textAlign="center"; x.fillStyle=col; x.font="800 44px Montserrat"; x.fillText(wiName(v.sym).replace(/^./,m=>m.toUpperCase()),cx,y0+75);
+    x.fillStyle="#a796ab"; x.font="500 28px Montserrat"; x.fillText(st.lang==="bg"?"днес":"today",cx,y0+120);
+    x.fillStyle="#f6f2f6"; fitFont(x,money(v.value,last.cur),84,w-50,900); x.fillText(money(v.value,last.cur),cx,y0+215);
+    x.fillStyle=v.pct>=0?"#3ddc97":"#ff605c"; x.font="900 54px Montserrat"; x.fillText((v.pct>=0?"+":"")+v.pct.toFixed(1)+"%",cx,y0+290);
+    const bx=X+45, bw=w-90, by=y0+325; x.fillStyle="#3a2a3e"; x.beginPath(); x.roundRect(bx,by,bw,22,11); x.fill();
+    x.fillStyle=col; x.beginPath(); x.roundRect(bx,by,Math.max(22,bw*v.value/mx),22,11); x.fill(); x.textAlign="left"; };
+  box(70,a); box(W-70-440,b);
+  if(a.value!==b.value){ const win=t("cmpMore")(wiName(a.value>b.value?a.sym:b.sym),money(Math.abs(a.value-b.value),last.cur)).replace(/^./,m=>m.toUpperCase());
+    x.fillStyle="#f6f2f6"; x.textAlign="center"; fitFont(x,win,40,W-140,800); x.fillText(win,W/2,885); x.textAlign="left"; }
+  x.fillStyle="#a796ab"; fitFont(x,t("note"),28,W-140,500); x.fillText(t("note"),70,945); }
 
 /* ═══════════ Конвертор ═══════════ */
 let px=null;
@@ -1064,11 +1085,11 @@ function drawWhatifCard(){ if(!last) return; const r=last;
   x.fillStyle="#a796ab"; fitFont(x,t("note"),30,W-140,500); x.fillText(t("note"),70,900);
 }
 async function share(kind){
-  ({rsi:drawRsiCard,gold:drawGoldCard,whatif:drawWhatifCard,map:drawMapCard})[kind]();
+  ({rsi:drawRsiCard,gold:drawGoldCard,whatif:drawWhatifCard,map:drawMapCard,cmp:drawCmpCard})[kind]();
   const c=$("card-"+kind); c.style.display="block";
   const b=await new Promise(res=>c.toBlob(res,"image/png")); const name=`rose-signals-${kind}.png`;
   const f=new File([b],name,{type:"image/png"});
-  const text=`${t({rsi:"shareRsi",gold:"shareGold",whatif:"shareWi",map:"shareMap"}[kind])} ${BOT}?start=webshare`;
+  const text=`${t({rsi:"shareRsi",gold:"shareGold",whatif:"shareWi",map:"shareMap",cmp:"shareCmp"}[kind])} ${BOT}?start=webshare`;
   if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],text}); return; }catch(e){ if(e.name==="AbortError") return; } }
   const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click();
 }
@@ -1115,7 +1136,7 @@ function botLink(tag){
   if(tag&&tag.startsWith("app_mine")&&AD) return `${BOT}?start=${tag}`;
   if(AD&&/^app_(rsi|gold|cv|whatif)$/.test(tag||"")) return `${BOT}?start=${tag}_${SRC}`;   // бутон за конкретен екран → и от браузъра води там
   return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
-const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard()};
+const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard(),cmp:()=>drawCmpCard()};
 function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&c.style.display==="block") try{ CARD_DRAW[k](); }catch(e){} } }
 function render(){
   document.documentElement.lang=st.lang;
