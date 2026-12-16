@@ -997,6 +997,7 @@ function addCoin(s){
 /* Добави на началния екран (Telegram 8.0+) */
 function homeScreen(){
   const b=$("homeBtn"); if(!(inTg&&tg.isVersionAtLeast&&tg.isVersionAtLeast("8.0")&&tg.addToHomeScreen)) return;
+  if(tg.platform!=="android") return;   // v37: на iPhone Telegram праща в Safari с инструкции → бутонът само на Android
   try{ tg.checkHomeScreenStatus(stt=>{ if(stt==="unsupported") return; b.style.display="block";
     if(stt==="added"){ b.textContent=t("homeAdded"); b.disabled=true; } }); }catch(e){}
   b.onclick=()=>{ try{ tg.addToHomeScreen(); gc("home-screen"); }catch(e){} };
