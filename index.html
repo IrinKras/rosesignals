@@ -25,6 +25,8 @@
         --muted:#a796ab;--blue:#5a9bff;--orange:#ffa02d;--mid:#7a4a72;--green:#3ddc97;--red:#ff605c}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--ink);color:var(--white);font-family:Montserrat,system-ui,sans-serif}
+  /* v36i: Montserrat има „български“ ръкописни форми на кирилицата (Пазаръm nog oko) — изключваме ги навсякъде */
+  *,*::before,*::after{font-feature-settings:"locl" 0}
   #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 16px 40px}
   header{display:flex;align-items:center;gap:11px;margin-bottom:12px}
