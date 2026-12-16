@@ -26,7 +26,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--ink);color:var(--white);font-family:Montserrat,system-ui,sans-serif}
   /* v36i: Montserrat има „български“ ръкописни форми на кирилицата (Пазаръm nog oko) — изключваме ги навсякъде */
-  *,*::before,*::after{font-feature-settings:"locl" 0}
+  *,*::before,*::after{font-feature-settings:"locl" 0 !important}   /* v37: !important — иначе „font:“ в бутоните го нулира */
   #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 16px 40px}
   header{display:flex;align-items:center;gap:11px;margin-bottom:12px}
@@ -275,9 +275,10 @@
     <button class="morebtn" id="moreBtn" data-t="moreBtn">▾ More: RSI history and RSI map of the top 20</button>
     <div class="panel" id="mapPanel">
       <div class="lbl" data-t="mapH">RSI map · top 20</div>
-      <p class="sub" style="margin:0 0 10px" data-t="mapSub">The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.</p>
+      <div class="row" id="mapTabs" style="margin:0 0 8px"></div>
+      <p class="sub" style="margin:0 0 10px" data-t="mapSub">Daily and 4-hour RSI. Tap a coin to see it on the gauge.</p>
       <div id="mapBody"><div class="empty" data-t="loading">Loading…</div></div>
-      <div class="mnote" data-t="mapNote">🔔 Bot alerts cover BTC, ETH and SOL. RSI is an indicator, not a buy or sell signal.</div>
+      <div class="mnote" data-t="mapNote">🔒 Closed candles only · no repainting. RSI is an indicator, not a buy or sell signal.</div>
       <button class="ghost" data-share="map" data-t="mapShare" style="margin-top:10px">📸 Share the RSI map</button>
       <canvas class="card" id="card-map" width="1080" height="1350"></canvas>
     </div>
@@ -397,12 +398,14 @@ const T={
   lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
   hBelow:"below 30",hAbove:"above 70",hLow:"lowest",hHigh:"highest",
-  mapH:"RSI map · top 20",moreBtn:"▾ More: RSI history and RSI map of the top 20",mapSub:"The whole market at a glance: daily and 4-hour RSI for the 20 biggest coins.",
-  mapNote:"🔔 The bot can message you for the top 10 coins (/rsi). RSI is an indicator, not a buy or sell signal.",mapShare:"📸 Share the RSI map",
+  mapH:"RSI map",moreBtn:"▾ More: RSI history and the RSI map (top 20 · AI · mine)",mapSub:"Daily and 4-hour RSI. Tap a coin to see it on the gauge.",
+  mapNote:"🔒 Closed candles only · no repainting. 🔔 = the bot already messages you about it. RSI is an indicator, not a buy or sell signal.",
+  mTop:"Top 20",mAi:"🤖 AI",mMine:"⭐ Mine",mMineEmpty:"No coins here yet. Add coins in ⭐ My coins, or turn on an RSI alert above.",
+  cMapAi:"RSI map · AI coins",cMapMine:"RSI map · my coins",rsiAlertOn:c=>`🔔 The bot already messages you about ${c} · see your RSI coins`,mapShare:"📸 Share the RSI map",
   mBelow:"below 30 (1d)",mMid:"between 30–70",mAbove:"above 70 (1d)",mCoin:"COIN",mapErr:"Couldn't load the map right now. Try again in a minute.",
   shareMap:"RSI map of the top 20 coins — free:",cMapT:"RSI map · top 20",
   rsiInd:"RSI shows how strong the recent move was — it doesn't predict the next one. A coin can stay below 30 or above 70 for days. One piece of information, not a buy or sell signal.",
-  rsiCta:"🔔 Ping me when RSI enters a zone",rsiAlert:(c,f)=>`🔔 Message me: ${c} · ${f} below 30 / above 70`,rsiAlertNo:"🔔 Bot alerts cover the top 10 coins: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Share as image",
+  rsiCta:"🔔 Ping me when RSI enters a zone",rsiAlert:(c,f)=>`🔔 Message me when ${c} goes below 30 / above 70`,rsiAlertNo:"🔔 Bot alerts cover the top 10 coins: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Share as image",
   zLow:"In the blue zone — below 30",zHigh:"In the orange zone — above 70",zMid:"Between 30 and 70 — nothing unusual",
   closed:(d)=>`Last closed ${d} candle · Coinbase`,loading:"Loading…",err:"Couldn't load prices right now. Try again in a minute.",
   goldH:"Gold & silver today",goldSub:"Price per gram and per ounce.",gold:"Gold",silver:"Silver",perG:"/ gram",
@@ -447,12 +450,14 @@ const T={
   lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
   hBelow:"под 30",hAbove:"над 70",hLow:"най-нисък",hHigh:"най-висок",
-  mapH:"RSI карта · топ 20",moreBtn:"▾ Още: RSI история и RSI карта на топ 20",mapSub:"Целият пазар с един поглед: дневен и 4-часов RSI за 20-те най-големи монети.",
-  mapNote:"🔔 Ботът може да ти пише за топ 10 монети (/rsi). RSI е индикатор, не сигнал за покупка или продажба.",mapShare:"📸 Сподели RSI картата",
+  mapH:"RSI карта",moreBtn:"▾ Още: RSI история и RSI карта (топ 20 · AI · моите)",mapSub:"Дневен и 4-часов RSI. Докосни монета, за да я видиш на циферблата.",
+  mapNote:"🔒 Само затворени свещи · без пренарисуване. 🔔 = ботът вече ти пише за нея. RSI е индикатор, не сигнал за покупка или продажба.",
+  mTop:"Топ 20",mAi:"🤖 AI",mMine:"⭐ Моите",mMineEmpty:"Още няма монети тук. Добави в ⭐ Моите монети или включи RSI известие отгоре.",
+  cMapAi:"RSI карта · AI монети",cMapMine:"RSI карта · моите монети",rsiAlertOn:c=>`🔔 Вече ти пишем за ${c} · виж RSI монетите си`,mapShare:"📸 Сподели RSI картата",
   mBelow:"под 30 (1д)",mMid:"между 30–70",mAbove:"над 70 (1д)",mCoin:"МОНЕТА",mapErr:"Картата не се зареди. Опитай пак след минута.",
   shareMap:"RSI карта на топ 20 монети — безплатно:",cMapT:"RSI карта · топ 20",
   rsiInd:"RSI показва колко силно се е движила цената досега — не предсказва следващото движение. Монета може да стои под 30 или над 70 дни наред. Една информация, не сигнал за покупка или продажба.",
-  rsiCta:"🔔 Пиши ми, когато RSI влезе в зона",rsiAlert:(c,f)=>`🔔 Пиши ми: ${c} · ${f} под 30 / над 70`,rsiAlertNo:"🔔 Ботът пише за топ 10 монети: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Сподели като картинка",
+  rsiCta:"🔔 Пиши ми, когато RSI влезе в зона",rsiAlert:(c,f)=>`🔔 Пиши ми, когато ${c} мине под 30 / над 70`,rsiAlertNo:"🔔 Ботът пише за топ 10 монети: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Сподели като картинка",
   zLow:"В синята зона — под 30",zHigh:"В оранжевата зона — над 70",zMid:"Между 30 и 70 — нищо необичайно",
   closed:(d)=>`Последна затворена свещ ${d} · Coinbase`,loading:"Зареждам…",err:"Не успях да заредя цените. Опитай пак след минута.",
   goldH:"Злато и сребро днес",goldSub:"Цена на грам и на унция.",gold:"Злато",silver:"Сребро",perG:"/ грам",
@@ -530,6 +535,15 @@ if(!SRC) SRC="web";      // v32: всеки посетител в браузър
 const AD=!!SRC&&!inTg;
 if(AD){ document.body.classList.add("ad"); st.tab="rsi"; }
 const h=(location.hash||"").slice(1); if(["mine","rsi","gold","whatif","cv"].includes(h)) st.tab=h;
+/* v37: от бота — ?tab=rsi&rsi=BTC.ETH.HYPE&sym=HYPE&map=ai&o=bot|menu */
+const AI_COINS=["TAO","NEAR","RENDER","FET","ICP","VIRTUAL","WLD","GRT","AR","IO","AIOZ","AKT"];
+let BOT_ON=[]; try{ BOT_ON=JSON.parse(localStorage.getItem("rs_on")||"[]")||[]; }catch(e){ BOT_ON=[]; }
+if(qs.has("rsi")){ BOT_ON=(qs.get("rsi")||"").split(".").filter(x=>/^[A-Z0-9]{2,10}$/.test(x)); try{ localStorage.setItem("rs_on",JSON.stringify(BOT_ON)); }catch(e){} }
+{ const qt=qs.get("tab"); if(["mine","rsi","gold","whatif","cv"].includes(qt)) st.tab=qt;
+  const qsym=(qs.get("sym")||"").toUpperCase(); if(/^[A-Z0-9]{2,10}$/.test(qsym)){ st.rsiSym=qsym; st.rsiTf="1d"; st.tab="rsi"; }
+  if(!["top","ai","mine"].includes(st.mapF)) st.mapF="top";
+  if(qs.get("map")==="ai"||qs.get("map")==="mine"){ st.mapF=qs.get("map"); st.tab="rsi"; document.body.classList.add("more"); }
+  const qo=(qs.get("o")||"").replace(/[^a-z]/g,""); if(qo) setTimeout(()=>gc("open/"+qo),600); }
 const $=id=>document.getElementById(id);
 const t=k=>T[st.lang][k];
 function save(){try{localStorage.setItem("rs_live",JSON.stringify(st))}catch(e){}}
@@ -637,38 +651,51 @@ function renderHist(r,tf){
 }
 
 /* ═══════════ v34: RSI карта на топ 20 (данни от Coinbase, в браузъра) ═══════════ */
-let mapRows=null, mapBusy=false;
+let mapRows=null, mapBusy=false; const mapCache={};
 async function pool(items,n,fn){ const out=new Array(items.length); let i=0;
   await Promise.all(Array.from({length:n},async()=>{ while(i<items.length){ const k=i++; try{ out[k]=await fn(items[k]); }catch(e){ out[k]=null; } } })); return out; }
+function mapMineList(){ return [...new Set(BOT_ON.concat(mine))].filter(x=>!["GOLD","SILVER","PAXG","KAG"].includes(x)); }
 async function loadMap(force){
-  if(mapBusy||(mapRows&&!force)){ renderMap(); return; } mapBusy=true;
+  const f=st.mapF||"top";
+  if(mapBusy){ renderMap(); return; }
+  if(mapCache[f]&&!force){ mapRows=mapCache[f]; renderMap(); return; }
+  mapBusy=true; mapRows=null; renderMapTabs(); $("mapBody").innerHTML=`<div class="empty">${t("loading")}</div>`;
   try{
-    const list=await cached("maplist",60*60e3,async()=>{ const m=await market(); return m.filter(c=>goodSugg(c)&&!["BTCB","LEO","HYPE","BGB","OKB","CRO","GT","KCS"].includes(c.s)).slice(0,32).map(c=>({s:c.s,n:c.n})); });
-    const got=[];
-    for(let k=0;k<list.length&&got.length<20;k+=8){
-      const part=await pool(list.slice(k,k+8),4,async c=>{ const d=await rsiOf(c.s,"1d"); let h=null; try{ h=await rsiOf(c.s,"4h"); }catch(e){} return {...c,d:d.v,h:h&&h.v}; });
-      for(const r of part) if(r&&got.length<20) got.push(r);
-      mapRows=got.slice(); renderMap();
+    let list;
+    if(f==="top") list=await cached("maplist",60*60e3,async()=>{ const m=await market(); return m.filter(c=>goodSugg(c)&&!["BTCB","LEO","HYPE","BGB","OKB","CRO","GT","KCS"].includes(c.s)).slice(0,32).map(c=>({s:c.s,n:c.n})); });
+    else list=(f==="ai"?AI_COINS:mapMineList()).map(x=>({s:x,n:""}));
+    if(f!=="top"){ try{ mk=mk||await market(); }catch(e){} list=list.map(c=>({s:c.s,n:(bySym(c.s)||{}).n||""})); }
+    const want=f==="top"?20:list.length, got=[];
+    for(let k=0;k<list.length&&got.length<want;k+=8){
+      const sl=list.slice(k,k+8);
+      const part=await pool(sl,4,async c=>{ const d=await rsiOf(c.s,"1d"); let h=null; try{ h=await rsiOf(c.s,"4h"); }catch(e){} return {...c,d:d.v,h:h&&h.v}; });
+      part.forEach((r,j)=>{ if(got.length>=want) return; if(r) got.push(r); else if(f==="mine") got.push({...sl[j],d:null,h:null}); });   // моите: и без свещи (ботът ги следи по CoinGecko)
+      if(st.mapF===f){ mapRows=got.slice(); renderMap(); }
     }
-    mapRows=got;
-  }catch(e){ if(!mapRows) $("mapBody").innerHTML=`<div class="empty">${t("mapErr")}</div>`; }
-  mapBusy=false; renderMap(); gc("rsi-map");
+    mapCache[f]=got; if(st.mapF===f) mapRows=got;
+  }catch(e){ if(st.mapF===f&&!(mapRows&&mapRows.length)) $("mapBody").innerHTML=`<div class="empty">${t("mapErr")}</div>`; }
+  mapBusy=false; gc("rsi-map/"+f);
+  if(st.mapF!==f) loadMap(); else renderMap();
 }
+function renderMapTabs(){ const el=$("mapTabs"); if(!el) return; const n=mapMineList().length;
+  el.innerHTML=[["top",t("mTop")],["ai",t("mAi")],["mine",t("mMine")+(n?` (${n})`:"")]].map(([k,l])=>`<button class="chip sm ${k===(st.mapF||"top")?"on":""}" data-mf="${k}">${l}</button>`).join(""); }
 function renderMap(){
-  if(!mapRows||!mapRows.length) return;
+  renderMapTabs();
+  if(!mapRows) return;
+  if(!mapRows.length){ if(!mapBusy) $("mapBody").innerHTML=`<div class="empty">${t(st.mapF==="mine"?"mMineEmpty":"mapErr")}</div>`; return; }
   const cls=v=>v==null?"":v<30?"lo":v>70?"hi":"", txt=v=>v==null?"—":rsiR(v), tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
-  const lo=mapRows.filter(r=>r.d<30).length, hi=mapRows.filter(r=>r.d>70).length;
-  $("mapBody").innerHTML=`<div class="msum"><div style="color:var(--blue)">${lo}<small>${t("mBelow")}</small></div><div>${mapRows.length-lo-hi}<small>${t("mMid")}</small></div><div style="color:var(--orange)">${hi}<small>${t("mAbove")}</small></div></div>
+  const ok=mapRows.filter(r=>r.d!=null), lo=ok.filter(r=>r.d<30).length, hi=ok.filter(r=>r.d>70).length;
+  $("mapBody").innerHTML=`<div class="msum"><div style="color:var(--blue)">${lo}<small>${t("mBelow")}</small></div><div>${ok.length-lo-hi}<small>${t("mMid")}</small></div><div style="color:var(--orange)">${hi}<small>${t("mAbove")}</small></div></div>
     <div class="hmap"><div class="h" style="text-align:left">${t("mCoin")}</div><div class="h">${tfl("4h")}</div><div class="h">${tfl("1d")}</div>`+
-    mapRows.map((r,i)=>`<div class="cn" data-msym="${r.s}" style="cursor:pointer">${i+1}. ${r.s} <small>${r.n}</small></div><div class="hc ${cls(r.h)}" style="color:${r.h==null?"var(--muted)":zcol(r.h)}">${txt(r.h)}</div><div class="hc ${cls(r.d)}" style="color:${zcol(r.d)}">${txt(r.d)}</div>`).join("")+`</div>`;
+    mapRows.map((r,i)=>`<div class="cn" data-msym="${r.s}" style="cursor:pointer">${i+1}. ${r.s}${BOT_ON.includes(r.s)?" 🔔":""} <small>${r.n}</small></div><div class="hc ${cls(r.h)}" style="color:${r.h==null?"var(--muted)":zcol(r.h)}">${txt(r.h)}</div><div class="hc ${cls(r.d)}" style="color:${r.d==null?"var(--muted)":zcol(r.d)}">${txt(r.d)}</div>`).join("")+`</div>`;
 }
 function drawMapCard(){
-  const c=$("card-map"), x=cardBase(c,t("cMapT"),"rsicard"), W=c.width; if(!mapRows) return;
-  const lo=mapRows.filter(r=>r.d<30).length, hi=mapRows.filter(r=>r.d>70).length;
+  const c=$("card-map"), x=cardBase(c,t(st.mapF==="ai"?"cMapAi":st.mapF==="mine"?"cMapMine":"cMapT"),"rsicard"), W=c.width; if(!mapRows) return;
+  const rows=mapRows.filter(r=>r.d!=null), lo=rows.filter(r=>r.d<30).length, hi=rows.filter(r=>r.d>70).length;
   x.font="700 30px Montserrat"; x.fillStyle="#a796ab";
   const sum=`${t("mBelow")}: ${lo}   ·   ${t("mAbove")}: ${hi}`; x.fillText(sum,70,360);
   const colW=(W-140-40)/2, rowH=52, top=388;
-  mapRows.slice(0,20).forEach((r,i)=>{ const col=i<10?0:1, row=i%10, X=70+col*(colW+40), Y=top+row*rowH;
+  rows.slice(0,20).forEach((r,i)=>{ const col=i<10?0:1, row=i%10, X=70+col*(colW+40), Y=top+row*rowH;
     x.fillStyle="#f6f2f6"; x.font="800 32px Montserrat"; x.fillText(`${i+1}. ${r.s}`,X,Y+30);
     const v=r.d, bx=X+colW-110; x.fillStyle=v<30?"rgba(90,155,255,.22)":v>70?"rgba(255,160,45,.22)":"rgba(255,255,255,.06)";
     x.beginPath(); x.roundRect(bx,Y,110,44,12); x.fill(); x.fillStyle=zhex(v); x.font="900 30px Montserrat"; x.textAlign="center"; x.fillText(rsiR(v),bx+55,Y+32); x.textAlign="left"; });
@@ -1153,9 +1180,9 @@ function render(){
   document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===st.cur));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===st.tab));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+st.tab));
-  { const ra=$("rsiAlert"), ok=BOT_RSI.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;
-    ra.textContent=ok?t("rsiAlert")(st.rsiSym,fl):t("rsiAlertNo"); ra.classList.toggle("off",!ok);
-    ra.dataset.link=ok?`app_rsion_${st.rsiSym}_${st.rsiTf}`:"app_rsi"; }
+  { const ra=$("rsiAlert"), on=BOT_ON.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;   // v37: всяка монета
+    ra.textContent=on?t("rsiAlertOn")(st.rsiSym):t("rsiAlert")(st.rsiSym,fl); ra.classList.remove("off");
+    ra.dataset.link=`app_rsion_${st.rsiSym}_${st.rsiTf}`; }
   $("goldCta").textContent=t(hasSpot()?"goldCta":"goldCta2");
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
   $("rsiCoins").innerHTML=(RSI_COINS.includes(st.rsiSym)?RSI_COINS:RSI_COINS.concat([st.rsiSym])).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
@@ -1188,6 +1215,7 @@ document.addEventListener("click",e=>{
   if(d.tab) show(d.tab);
   else if(d.l){ st.lang=d.l; save(); render(); }
   else if(d.c){ st.cur=d.c; last=null; $("res").style.display="none"; save(); render(); if(st.tab==="gold") renderMetals(); if(st.tab==="mine") loadMine(); }
+  else if(d.mf){ st.mapF=d.mf; save(); renderMapTabs(); loadMap(); haptic(); }
   else if(d.rs){ st.rsiSym=d.rs; save(); render(); loadRsi(); haptic(); }
   else if(d.rt){ st.rsiTf=d.rt; save(); render(); loadRsi(); haptic(); }
   else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); }
