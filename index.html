@@ -142,6 +142,8 @@
   .feats li small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
   .alsoH{font-size:18px;font-weight:800;margin:22px 0 4px}
   .costq{border-top:1px solid var(--line);padding:14px 0 4px;font-size:14px;line-height:1.45;color:var(--muted);font-weight:500}
+  .guidelink{display:block;margin:6px 0 4px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--white);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+  .guidelink:after{content:" ›";color:var(--rose2);font-weight:800}
   .costq b{display:block;color:var(--white);font-size:15px;font-weight:800;margin-bottom:3px}
   .msg{background:#17202b;border:1px solid #2a3646;border-radius:18px;padding:14px 15px 10px;font-size:14.5px;line-height:1.5;font-weight:500;color:#e8eef5}
   .msg .from{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#7cc4ff;margin-bottom:6px}
@@ -292,6 +294,7 @@
       <li><i>💬</i><span data-th="adF4"></span></li>
     </ul>
     <div class="costq"><b data-t="adCostQ">What does it cost?</b><span data-t="adCostA">Nothing. If paid extras ever come, everything on this page stays free.</span></div>
+    <a class="guidelink" id="guideLink" href="guide.html" onclick="gc('guide-from-landing')" data-t="adGuide">New to RSI? Read the guide</a>
     <div class="tryit" data-t="adTry">Live right now · try it</div>
   </div>
 
@@ -535,7 +538,7 @@ const T={
   adPill:"Free RSI alerts in Telegram",adLive:"Live 24/7",
   adH:"Know when your coins run hot or cold.",
   adLead:"A free Telegram bot that messages you when a coin's RSI drops below 30 or climbs above 70. Closed candles only. <strong>No trading signals.</strong>",
-  adCta:"Open the bot in Telegram",adT1:"100% free",adT2:"No sign-up",adT3:"No wallet connection",adAlso:"Also in the bot",adCostQ:"What does it cost?",adCostA:"Nothing. If paid extras ever come, everything on this page stays free.",
+  adCta:"Open the bot in Telegram",adT1:"100% free",adT2:"No sign-up",adT3:"No wallet connection",adAlso:"Also in the bot",adCostQ:"What does it cost?",adCostA:"Nothing. If paid extras ever come, everything on this page stays free.",adGuide:"New to RSI? Read the guide: what under 30 and over 70 really mean",
   adF1:"Price alarms<small>A message when BTC hits 60,000 or drops 10%.</small>",adF2:"Morning overview<small>Your coins in one message, at your local morning.</small>",
   adF3:"What if you had bought?<small>Any coin, any amount, any date. Or every month.</small>",adF4:"Prices in any chat<small>Type @RoseSignalsBG_bot BTC in a group or a DM.</small>",
   adMsg:"📉 <b>SOL · RSI on 1d: 28.4</b><br>Entered the zone below 30 (textbook “oversold”).<br>Price: 56.32 $<br><br>🔒 <em>On a closed 1d candle: this value won't change.</em><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
@@ -596,7 +599,7 @@ const T={
   adPill:"Безплатни RSI известия в Telegram",adLive:"На живо 24/7",
   adH:"Разбери кога монета е паднала или скочила твърде бързо.",
   adLead:"Безплатен Telegram бот, който ти пише, когато RSI на монета падне под 30 или се качи над 70. Само затворени свещи. <strong>Без сигнали за търговия.</strong>",
-  adCta:"Отвори бота в Telegram",adT1:"100% безплатно",adT2:"Без регистрация",adT3:"Без връзка с портфейл",adAlso:"Още в бота",adCostQ:"Колко струва?",adCostA:"Нищо. Ако някога има платени екстри, всичко на тази страница остава безплатно.",
+  adCta:"Отвори бота в Telegram",adT1:"100% безплатно",adT2:"Без регистрация",adT3:"Без връзка с портфейл",adAlso:"Още в бота",adCostQ:"Колко струва?",adCostA:"Нищо. Ако някога има платени екстри, всичко на тази страница остава безплатно.",adGuide:"Нов си в RSI? Прочети ръководството: какво наистина значат под 30 и над 70",
   adF1:"Ценови аларми<small>Съобщение, когато BTC стигне 60 000 или падне с 10%.</small>",adF2:"Сутрешен преглед<small>Твоите монети в едно съобщение, сутрин по твоето време.</small>",
   adF3:"Ами ако беше купил?<small>Всяка монета, сума и дата. Или всеки месец.</small>",adF4:"Цени във всеки чат<small>Напиши @RoseSignalsBG_bot BTC в група или в личен чат.</small>",
   adMsg:"📉 <b>SOL · RSI на 1д: 28.4</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br>Цена: 56.32 $<br><br>🔒 <em>На затворена дневна свещ: тази стойност няма да се промени.</em><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
@@ -1385,6 +1388,7 @@ function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&
 function render(){
   document.documentElement.lang=st.lang;
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v;});
+  { const g=document.getElementById("guideLink"); if(g) g.href="guide.html"+(st.lang==="bg"?"?lang=bg":""); }
   document.querySelectorAll("[data-th]").forEach(el=>{el.innerHTML=t(el.dataset.th);});
   document.querySelectorAll("[data-ad]").forEach(a=>a.href=botLink("live"));
   document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===st.lang));

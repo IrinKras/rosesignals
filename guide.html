@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RSI explained + the Rose Signals guide · free crypto bot</title>
+<meta name="description" content="What RSI is, what under 30 and over 70 really mean, why closed candles matter, and how to use every tool in the free Rose Signals Telegram bot. English and Bulgarian.">
+<meta property="og:title" content="The Rose Signals guide: RSI explained, honestly">
+<meta property="og:description" content="What RSI is, how to read it without fooling yourself, and how to use the free bot.">
+<meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png?v=37">
+<meta property="og:url" content="https://irinkras.github.io/rosesignals/guide.html">
+<meta name="theme-color" content="#0b0710">
+<link rel="icon" href="favicon.png?v=36">
+<link rel="alternate" hreflang="en" href="https://irinkras.github.io/rosesignals/guide.html">
+<link rel="alternate" hreflang="bg" href="https://irinkras.github.io/rosesignals/guide.html?lang=bg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ui:Geologica,system-ui,sans-serif;--ink:#0b0710;--card:#ffffff0a;--line:#33243a;--rose:#e0457b;--rose2:#f0a3c2;
+        --white:#f6f2f6;--text:#ddd2df;--muted:#a796ab;--blue:#5a9bff;--orange:#ffa02d;--mid:#7a4a72;--green:#3ddc97}
+  *{box-sizing:border-box}
+  *,*::before,*::after{font-feature-settings:"locl" 0 !important}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--ink);color:var(--text);font:400 16.5px/1.62 var(--ui)}
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 18px 60px}
+  .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 0;background:linear-gradient(var(--ink) 75%,#0b071000)}
+  .top img{width:34px;height:34px}
+  .top .b{font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--white);text-decoration:none;line-height:1.1}
+  .top .b small{display:block;font-weight:600;font-size:11.5px;letter-spacing:.03em;color:var(--muted)}
+  .tog{margin-left:auto;display:flex;gap:5px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--white);border-radius:999px;padding:6px 11px;font:700 12.5px var(--ui);cursor:pointer}
+  .chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+  .L{display:none} body[data-lang=en] .L[lang=en], body[data-lang=bg] .L[lang=bg]{display:block}
+  section{padding:26px 0 8px;border-top:1px solid var(--line)}
+  section.intro{border-top:0;padding-top:18px}
+  h1{color:var(--white);font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.5px;margin:6px 0 12px;max-width:16ch}
+  h2{color:var(--white);font-size:23px;line-height:1.2;font-weight:800;margin:0 0 12px;letter-spacing:-.2px}
+  h3{color:var(--white);font-size:16.5px;font-weight:700;margin:16px 0 6px}
+  p{margin:0 0 14px;max-width:62ch}
+  b{color:var(--white);font-weight:700}
+  a{color:var(--rose2)}
+  code{font:600 14.5px var(--ui);color:var(--white);background:#ffffff12;border:1px solid var(--line);border-radius:7px;padding:1px 6px;white-space:nowrap}
+  .lead{font-size:18px;color:var(--text);margin-bottom:18px}
+  .small{font-size:14.5px;color:var(--muted)}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 20px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:14px 20px;background:var(--rose);color:#fff;font:700 16px var(--ui);text-decoration:none}
+  .cta:before{content:"";width:19px;height:19px;background:currentColor;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>') center/contain no-repeat}
+  section .cta{margin:4px 0 14px}
+  .ghost{display:inline-flex;align-items:center;border-radius:14px;padding:14px 18px;border:1px solid var(--line);color:var(--white);font:600 15px var(--ui);text-decoration:none;background:var(--card)}
+  .ghost:before{content:"↓";margin-right:8px;color:var(--rose2);font-weight:800}
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;padding:14px 0 4px;border-top:1px solid var(--line)}
+  .toc a{color:var(--text);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px dashed #33243a}
+  .toc a:hover{color:var(--white)}
+  @media (max-width:520px){ .toc{grid-template-columns:1fr} h1{font-size:30px} }
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}
+  @media (max-width:560px){ .two,.grid{grid-template-columns:1fr} }
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .box h3{margin-top:0}
+  .box p{margin:0;font-size:15px}
+  .box ul{margin:0;padding-left:18px;font-size:15px}
+  .box li{margin:4px 0}
+  .box.yes h3:before{content:"✓ ";color:var(--green)}
+  .box.no h3:before{content:"✕ ";color:var(--muted)}
+  .box.good{border-color:#e0457b66}
+  .box dl{margin:0;font-size:14.5px}
+  .box dt{color:var(--white);font-weight:700;margin-top:8px}
+  .box dt:first-child{margin-top:0}
+  .box dd{margin:0;color:var(--muted)}
+  ul.dots{padding-left:20px;margin:0 0 14px}
+  ul.dots li{margin:0 0 9px;max-width:62ch}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px;max-width:62ch}
+  ol.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--rose);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:14px}
+  figure{margin:8px 0 18px}
+  .scale .bar{display:grid;grid-template-columns:30fr 40fr 30fr;border-radius:12px;overflow:hidden;font-weight:800;font-size:15px;color:#fff;text-align:center}
+  .scale .z{padding:10px 4px}
+  .scale .lo{background:var(--blue)} .scale .mid{background:var(--mid)} .scale .hi{background:var(--orange);color:#2a1606}
+  .scale .cap3{display:grid;grid-template-columns:30fr 40fr 30fr;gap:8px;font-size:13px;color:var(--muted);line-height:1.35;margin-top:7px}
+  .scale .cap3 span:nth-child(2){text-align:center} .scale .cap3 span:nth-child(3){text-align:right}
+  .fig{background:#140d18;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px}
+  .chart{display:block;width:100%;height:auto}
+  .chart .pl{fill:none;stroke:var(--white);stroke-width:2.2;stroke-linejoin:round}
+  .chart .rl{fill:none;stroke:var(--rose2);stroke-width:2.2;stroke-linejoin:round}
+  .chart .zl{fill:#5a9bff26} .chart .zh{fill:#ffa02d1f}
+  .chart .gl{stroke:#ffffff33;stroke-dasharray:4 4}
+  .chart .mk{stroke:#5a9bff88;stroke-dasharray:3 4}
+  .chart .dot{fill:var(--blue);stroke:var(--ink);stroke-width:2}
+  .chart .dot2{fill:none;stroke:var(--white);stroke-width:2}
+  .chart .ax{fill:var(--muted);font:700 17px var(--ui);letter-spacing:.05em}
+  .chart .lb{fill:var(--blue);font:700 21px var(--ui)} .chart .lb2{fill:var(--white);font:600 21px var(--ui)}
+  figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+  details.math{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:4px 0 14px;background:var(--card)}
+  details.math summary{cursor:pointer;color:var(--white);font-weight:600}
+  details.math p{margin:10px 0 2px;font-size:15px}
+  .msg{background:#17202b;border:1px solid #2a3646;border-radius:16px;padding:13px 15px 9px;font-size:15px;line-height:1.5;color:#e8eef5;margin:4px 0 16px;max-width:430px}
+  .msg .from{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:#7cc4ff;margin-bottom:6px}
+  .msg .from img{width:22px;height:22px;border-radius:50%}
+  .msg b{color:#fff} .msg i{color:#9aa7b6}
+  .msg .tm{text-align:right;font-size:11.5px;color:#7f8c9b}
+  dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0 0 10px}
+  dl.gloss dt{color:var(--white);font-weight:700}
+  dl.gloss dd{margin:0}
+  @media (max-width:520px){ dl.gloss{grid-template-columns:1fr;gap:0} dl.gloss dd{margin:0 0 10px} }
+  .promise{border-left:3px solid var(--rose);padding:4px 0 4px 14px}
+  .disc{font-size:14px;color:var(--muted)}
+  .end{padding-bottom:10px}
+  footer{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--muted);padding:10px 18px 30px}
+  footer a{color:var(--muted)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--rose2);outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+
+  /* PDF / печат: светло, без бутони за език, връзките се виждат като текст */
+  @media print{
+    @page{size:A4;margin:16mm 15mm}
+    :root{--ink:#fff;--card:#faf6f9;--line:#e5d9e3;--white:#1a1020;--text:#2c2230;--muted:#6d5f72;--rose2:#b72c5e}
+    body{font-size:11pt;line-height:1.5}
+    #sky,.tog,.top,footer,.ghost{display:none!important}
+    .wrap{max-width:none;padding:0}
+    section{break-inside:auto;padding-top:14px}
+    h2{break-after:avoid} .box,.fig,figure,.msg,ol.steps li,details{break-inside:avoid}
+    details.math>*{display:block}
+    .cta{background:none;color:var(--rose2);padding:0;border-radius:0;font-weight:700}
+    .cta:before{display:none} .cta:after{content:" — t.me/RoseSignalsBG_bot";font-weight:500;color:var(--muted)}
+    .toc a{border-bottom-color:#e5d9e3}
+    .fig{background:#faf6f9}
+    .msg{background:#eef4fa;border-color:#d4e0ec;color:#1c2733} .msg b{color:#000} .msg i{color:#56657a} .msg .from{color:#1d6fb8}
+    .chart .pl{stroke:#2c2230} .chart .lb2{fill:#2c2230} .chart .gl{stroke:#00000033} .chart .dot{stroke:#fff}
+    code{background:#f3ecf2}
+    .ponly{display:flex!important}
+    .chart .lb,.chart .lb2{font-size:16px} .chart .ax{font-size:13px}
+  }
+  .ponly{display:none;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:12pt;color:var(--white);margin-bottom:8mm}
+  .ponly img{width:30px;height:30px}
+  .ponly span{font-weight:500;letter-spacing:0;color:var(--muted);margin-left:auto;font-size:10pt}
+</style>
+</head>
+<body data-lang="en">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html" aria-label="Rose Signals Live"><img src="logo.png?v=36" alt=""></a>
+    <a class="b" href="index.html">ROSE SIGNALS<small data-l-en="Guide" data-l-bg="Ръководство">Guide</small></a>
+    <div class="tog"><button class="chip" data-l="en">EN</button><button class="chip" data-l="bg">BG</button></div>
+  </div>
+<div class="L" lang="en">
+  <section class="intro">
+    <div class="ponly"><img src="logo.png?v=36" alt="">ROSE SIGNALS<span>t.me/RoseSignalsBG_bot</span></div>
+    <h1>The Rose Signals guide</h1>
+    <p class="lead">What RSI is, how to read it without fooling yourself, and how to use every tool in the bot. About ten minutes of reading.</p>
+    <div class="acts">
+      <a class="cta" href="https://t.me/RoseSignalsBG_bot?start=guide" data-gc="guide-cta-top">Open the bot in Telegram</a>
+      <a class="ghost" href="guide-en.pdf" download data-gc="guide-pdf-en">Download PDF</a>
+    </div>
+    <nav class="toc" aria-label="Contents">
+      <a href="#what">What Rose Signals is</a>
+      <a href="#rsi">RSI from zero</a>
+      <a href="#candles">Candles and time frames</a>
+      <a href="#alerts">How RSI alerts work</a>
+      <a href="#start">Getting started</a>
+      <a href="#tools">Everything else in the bot</a>
+      <a href="#app">The mini app</a>
+      <a href="#privacy">Privacy and cost</a>
+      <a href="#words">Glossary</a>
+    </nav>
+  </section>
+
+  <section id="what">
+    <h2>What Rose Signals is, and what it isn't</h2>
+    <p>Rose Signals is a free Telegram bot that watches the crypto market for you and tells you when something you care about happens: a coin's RSI enters an extreme zone, a price reaches your alarm, or a coin on your list moves a lot in a day.</p>
+    <div class="two">
+      <div class="box yes"><h3>It is</h3><ul><li>Prices, alarms and summaries for the coins you choose</li><li>RSI alerts on closed candles for coins in the top 100</li><li>Calculators that show the maths, fees included</li><li>Short lessons, so the numbers make sense</li></ul></div>
+      <div class="box no"><h3>It isn't</h3><ul><li>Trading signals or “buy now / sell now” calls</li><li>Financial advice or a promise of profit</li><li>A wallet or exchange. It never touches your money or keys</li></ul></div>
+    </div>
+    <p>Every number the bot sends is information. What you do with it is your decision, and the guide below is here to help you make it with clear eyes.</p>
+  </section>
+
+  <section id="rsi">
+    <h2>RSI from zero</h2>
+    <p><b>RSI</b> (Relative Strength Index) was introduced by J. Welles Wilder in 1978. It compares how strong the recent rises were with how strong the recent falls were, over the last 14 candles, and puts the answer on a scale from 0 to 100.</p>
+    <figure class="scale">
+      <div class="bar"><span class="z lo">0–30</span><span class="z mid">30–70</span><span class="z hi">70–100</span></div>
+      <div class="cap3"><span>Fell fast compared with its recent past</span><span>Normal range</span><span>Rose fast compared with its recent past</span></div>
+    </figure>
+    <p>Textbooks call the zone under 30 “oversold” and the zone over 70 “overbought”. These words sound like instructions. They aren't. RSI only describes the <i>speed</i> of the recent move. In a strong trend RSI can sit under 30 or over 70 for days while the price keeps going the same way.</p>
+    <figure class="fig"><svg class="chart" viewBox="0 0 640 300" role="img" aria-labelledby="chT-en">
+<title id="chT-en">Price and RSI example</title>
+<rect x="20" y="250.0" width="600" height="30.0" class="zl"/>
+<rect x="20" y="180.0" width="600" height="30.0" class="zh"/>
+<line x1="20" x2="620" y1="250.0" y2="250.0" class="gl"/><line x1="20" x2="620" y1="210.0" y2="210.0" class="gl"/>
+<text x="620" y="206.0" class="ax" text-anchor="end">70</text><text x="620" y="246.0" class="ax" text-anchor="end">30</text>
+<path d="M20.0 67.1 L28.7 66.1 L37.4 62.6 L46.1 61.4 L54.8 60.6 L63.5 61.9 L72.2 60.7 L80.9 55.1 L89.6 51.9 L98.3 46.5 L107.0 43.8 L115.7 40.6 L124.3 38.1 L133.0 41.9 L141.7 37.1 L150.4 33.5 L159.1 30.0 L167.8 33.8 L176.5 37.8 L185.2 38.9 L193.9 38.6 L202.6 35.7 L211.3 34.0 L220.0 30.4 L228.7 30.7 L237.4 35.8 L246.1 40.6 L254.8 48.5 L263.5 49.3 L272.2 53.7 L280.9 56.1 L289.6 63.9 L298.3 72.1 L307.0 79.1 L315.7 85.4 L324.3 89.4 L333.0 94.7 L341.7 102.0 L350.4 110.8 L359.1 118.3 L367.8 118.5 L376.5 124.0 L385.2 126.7 L393.9 128.9 L402.6 136.2 L411.3 139.4 L420.0 139.4 L428.7 148.0 L437.4 146.7 L446.1 144.8 L454.8 145.0 L463.5 141.3 L472.2 139.2 L480.9 141.4 L489.6 136.6 L498.3 132.4 L507.0 127.3 L515.7 120.8 L524.3 117.5 L533.0 114.9 L541.7 116.5 L550.4 112.4 L559.1 112.0 L567.8 111.1 L576.5 112.7 L585.2 113.3 L593.9 112.7 L602.6 106.6 L611.3 110.4 L620.0 112.5" class="pl"/><path d="M141.7 192.5 L150.4 191.4 L159.1 190.4 L167.8 198.5 L176.5 206.0 L185.2 208.0 L193.9 207.8 L202.6 205.8 L211.3 204.6 L220.0 202.3 L228.7 202.9 L237.4 213.0 L246.1 220.9 L254.8 231.2 L263.5 232.1 L272.2 236.8 L280.9 239.1 L289.6 245.8 L298.3 251.0 L307.0 254.6 L315.7 257.3 L324.3 258.9 L333.0 260.8 L341.7 263.0 L350.4 265.3 L359.1 266.9 L367.8 266.9 L376.5 268.0 L385.2 268.5 L393.9 268.9 L402.6 270.2 L411.3 270.7 L420.0 270.6 L428.7 271.9 L437.4 269.9 L446.1 266.9 L454.8 266.9 L463.5 260.9 L472.2 257.7 L480.9 258.6 L489.6 251.4 L498.3 245.5 L507.0 239.3 L515.7 232.4 L524.3 229.2 L533.0 226.8 L541.7 228.5 L550.4 224.7 L559.1 224.3 L567.8 223.5 L576.5 225.5 L585.2 226.3 L593.9 225.5 L602.6 219.1 L611.3 224.4 L620.0 227.2" class="rl"/>
+<line x1="298.3" x2="298.3" y1="20" y2="280" class="mk"/>
+<circle cx="298.3" cy="251.0" r="6" class="dot"/><circle cx="298.3" cy="72.1" r="5" class="dot"/>
+<circle cx="428.7" cy="148.0" r="5" class="dot2"/>
+<text x="286.3" y="257.0" text-anchor="end" class="lb">RSI drops below 30</text>
+<text x="620" y="84.0" text-anchor="end" class="lb2">…the price kept falling</text>
+<text x="20" y="16" class="ax">PRICE</text><text x="20" y="172" class="ax">RSI (14)</text>
+</svg>
+      <figcaption>An illustration, not real market data. RSI entered the zone under 30, and the price still fell further before it turned.</figcaption>
+    </figure>
+    <h3>How to use it honestly</h3>
+    <ul class="dots">
+      <li><b>Treat it as a question, not an answer.</b> “RSI under 30” means: this fell unusually fast. Is there news? Is the whole market falling?</li>
+      <li><b>Check two time frames.</b> Under 30 on 4 hours but normal on 1 day is a short shake. Under 30 on both is a bigger move.</li>
+      <li><b>Never use it alone.</b> Combine it with your own plan, the amount you can afford to lose, and time.</li>
+    </ul>
+    <details class="math"><summary>The formula, if you're curious</summary>
+      <p>For each of the last 14 candles, take the gain (if the close went up) or the loss (if it went down). Average the gains and the losses with Wilder's smoothing. RS = average gain ÷ average loss. RSI = 100 − 100 ÷ (1 + RS). Many equal-sized gains push it up; many losses pull it down.</p>
+    </details>
+  </section>
+
+  <section id="candles">
+    <h2>Candles, time frames and closed candles</h2>
+    <p>A <b>candle</b> sums up the price over one period: where it opened, its high, its low and where it closed. The bot uses two periods: <b>4 hours</b> (quicker, more alerts) and <b>1 day</b> (slower, bigger picture).</p>
+    <div class="two">
+      <div class="box"><h3>Live candle</h3><p>Still open. Its close changes every second, so an RSI built on it can show 29 now and 34 a minute later. Many apps “repaint” this way.</p></div>
+      <div class="box good"><h3>Closed candle 🔒</h3><p>The period has ended. The close is final, so the RSI value is final too. Rose Signals uses <b>only closed candles</b>: the number in an alert never changes afterwards.</p></div>
+    </div>
+    <p class="small">The price of that choice: an alert can come up to one candle later than on a live chart. We think a number you can trust is worth it.</p>
+  </section>
+
+  <section id="alerts">
+    <h2>How RSI alerts work in the bot</h2>
+    <div class="msg"><div class="from"><img src="logo.png?v=36" alt="">Rose Signals • Crypto Tools</div>
+      <b>📉 SOL · RSI on 4h: 28.6</b><br>Entered the zone below 30 (textbook “oversold”).<br>Price: $142.10<br><br>🔒 <i>On a closed 4h candle: this value won't change.</i><br><i>An indicator, not a buy signal. The price can keep falling.</i><div class="tm">example</div></div>
+    <ul class="dots">
+      <li><b>One alert per entry.</b> You hear about it once, when RSI enters a zone. The next alert for the same coin comes only after it has returned above 35 (or below 65). No ping-pong around the line.</li>
+      <li><b>At most 3 RSI messages a day,</b> and none at night (23:00–08:00 Sofia time). Anything that happens at night is in the morning.</li>
+      <li><b>Any coin from the top 100.</b> Up to 10 coins for free. People who join before 1 March 2027 keep up to 20.</li>
+      <li><b>Data:</b> Coinbase candles. A coin that Coinbase doesn't list gets a daily RSI from CoinGecko.</li>
+    </ul>
+    <p>Start with <code>/rsi</code>, or type <code>/rsi HYPE</code> to add a coin straight away.</p>
+  </section>
+
+  <section id="start">
+    <h2>Getting started</h2>
+    <ol class="steps">
+      <li><b>Open the bot and press Start.</b> Language is detected automatically; you can change it any time.</li>
+      <li><b>Pick your coins.</b> They become your Watchlist (up to 20). If one of them moves more than 5% in 24 hours, the bot tells you, once a day.</li>
+      <li><b>Turn on RSI for the coins you follow.</b> In <code>/rsi</code> tap a coin, or add a whole set (for example the AI coins).</li>
+      <li><b>Set a price alarm.</b> <code>/alarm BTC 60000</code>, or a move in percent: <code>/alarm ETH -10%</code>. Up to 10 alarms.</li>
+    </ol>
+    <p>Every morning at 8:00 you get a short market summary (you can move it to 8:00 New York or 10:00 Singapore time, or stop it with <code>/unsubscribe</code>). On Sundays there's a weekly report.</p>
+    <a class="cta" href="https://t.me/RoseSignalsBG_bot?start=guide" data-gc="guide-cta-start">Open the bot in Telegram</a>
+  </section>
+
+  <section id="tools">
+    <h2>Everything else in the bot</h2>
+    <div class="grid">
+      <div class="box"><h3>Prices and market</h3><dl>
+        <dt>/price BTC</dt><dd>price of any coin</dd><dt>/info</dt><dd>record high, volume, market cap</dd><dt>/compare BTC ETH</dt><dd>side by side</dd><dt>/top · /movers</dt><dd>top 10 and the biggest 24h moves</dd><dt>/ai</dt><dd>AI coins: prices and RSI</dd><dt>/dominance · /halving</dt><dd>BTC and ETH share, countdown to the halving</dd></dl></div>
+      <div class="box"><h3>Gold and silver</h3><dl>
+        <dt>/metals</dt><dd>gold, silver, platinum, palladium per ounce and per gram</dd><dt>/alarm metals</dt><dd>an alarm for a metal</dd><dt>Mini app</dt><dd>karat calculator: what your gold jewellery weighs in pure gold</dd></dl></div>
+      <div class="box"><h3>“What if” and planning</h3><dl>
+        <dt>/whatif</dt><dd>what a past purchase would be worth today</dd><dt>/dca</dt><dd>what investing the same amount every month would have given</dd><dt>/reminders</dt><dd>a monthly DCA reminder</dd><dt>/convert</dt><dd>BTC ↔ € ↔ $</dd></dl></div>
+      <div class="box"><h3>Calculators and records</h3><dl>
+        <dt>/calc</dt><dd>profit or loss with fees, and the break-even price</dd><dt>/risk</dt><dd>position size from the amount you're willing to risk</dd><dt>/pos</dt><dd>follow a trade with a target and a stop</dd><dt>/portfolio · /journal</dt><dd>your own records and notes</dd></dl></div>
+      <div class="box"><h3>Learning</h3><dl>
+        <dt>/learn</dt><dd>short lessons for beginners</dd><dt>/quiz</dt><dd>check what you know</dd><dt>/guide</dt><dd>how to withdraw crypto from Binance (EU) safely</dd></dl></div>
+      <div class="box"><h3>In any chat</h3><dl>
+        <dt>@RoseSignalsBG_bot BTC</dt><dd>type it in any Telegram chat to drop in a live price</dd><dt>Groups</dt><dd>add the bot to your own group for /price and /rsi there</dd></dl></div>
+    </div>
+    <p class="small">The full list is always in <code>/help</code>.</p>
+  </section>
+
+  <section id="app">
+    <h2>The mini app</h2>
+    <p>Tap <b>📱 App</b> next to the message box. It opens inside Telegram and follows your light or dark theme.</p>
+    <ul class="dots">
+      <li><b>Rose:</b> each petal is a coin, its length is the RSI. Switch between your coins, the top 20 and AI coins, and between 4 hours and 1 day. Tap a coin to see its gauge and 30-day history.</li>
+      <li><b>Alarms:</b> a quick start: tap a coin and the bot opens an alarm for it.</li>
+      <li><b>Tools:</b> converter, “what if”, compare, DCA, gold and silver, the karat calculator.</li>
+    </ul>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy and cost</h2>
+    <p>The bot keeps your Telegram chat number (no name, phone or photo), your settings and what you enter yourself. It never asks for exchange keys, money or wallet addresses, and it can't trade. Data lives on a server in the EU. <code>/deletedata</code> deletes everything about you at once. <a href="privacy.html?lang=en">Full privacy policy</a>.</p>
+    <p class="promise"><b>What does it cost?</b> Nothing. If paid extras ever come, everything described in this guide stays free.</p>
+  </section>
+
+  <section id="words">
+    <h2>Glossary</h2>
+    <dl class="gloss">
+      <dt>Candle</dt><dd>Open, high, low and close of the price over one period.</dd>
+      <dt>Time frame</dt><dd>The length of one candle: 4 hours or 1 day in this bot.</dd>
+      <dt>Zone</dt><dd>RSI under 30 or over 70.</dd>
+      <dt>Repainting</dt><dd>An indicator that changes its past values as the live candle moves.</dd>
+      <dt>Volatility</dt><dd>How much and how fast a price swings.</dd>
+      <dt>DCA</dt><dd>Dollar-cost averaging: investing the same amount at regular intervals, whatever the price.</dd>
+      <dt>Market cap</dt><dd>Price × number of coins in circulation. The top 100 is ranked by it.</dd>
+      <dt>Dominance</dt><dd>Bitcoin's (or Ethereum's) share of the whole crypto market.</dd>
+      <dt>Halving</dt><dd>The moment, about every four years, when new bitcoin issuance is cut in half.</dd>
+    </dl>
+  </section>
+
+  <section class="end">
+    <p class="disc">Rose Signals provides information and tools, not trading signals or financial advice. Crypto prices can fall sharply; only use money you can afford to lose.</p>
+    <div class="acts">
+      <a class="cta" href="https://t.me/RoseSignalsBG_bot?start=guide" data-gc="guide-cta-end">Open the bot in Telegram</a>
+      <a class="ghost" href="guide-en.pdf" download data-gc="guide-pdf-en">Download PDF</a>
+    </div>
+  </section>
+</div>
+
+<div class="L" lang="bg">
+  <section class="intro">
+    <div class="ponly"><img src="logo.png?v=36" alt="">ROSE SIGNALS<span>t.me/RoseSignalsBG_bot</span></div>
+    <h1>Ръководство за Rose Signals</h1>
+    <p class="lead">Какво е RSI, как да го четеш, без да се самозаблуждаваш, и как да ползваш всеки инструмент в бота. Около десет минути четене.</p>
+    <div class="acts">
+      <a class="cta" href="https://t.me/RoseSignalsBG_bot?start=guide" data-gc="guide-cta-top">Отвори бота в Telegram</a>
+      <a class="ghost" href="guide-bg.pdf" download data-gc="guide-pdf-bg">Свали като PDF</a>
+    </div>
+    <nav class="toc" aria-label="Съдържание">
+      <a href="#what-bg">Какво е Rose Signals</a>
+      <a href="#rsi-bg">RSI от нулата</a>
+      <a href="#candles-bg">Свещи и периоди</a>
+      <a href="#alerts-bg">Как работят RSI известията</a>
+      <a href="#start-bg">Първи стъпки</a>
+      <a href="#tools-bg">Всичко друго в бота</a>
+      <a href="#app-bg">Мини приложението</a>
+      <a href="#privacy-bg">Поверителност и цена</a>
+      <a href="#words-bg">Речник</a>
+    </nav>
+  </section>
+
+  <section id="what-bg">
+    <h2>Какво е Rose Signals и какво не е</h2>
+    <p>Rose Signals е безплатен Telegram бот, който следи крипто пазара вместо теб и ти казва, когато се случи нещо важно за теб: RSI на монета влезе в крайна зона, цена стигне твоята аларма или монета от списъка ти се движи силно за деня.</p>
+    <div class="two">
+      <div class="box yes"><h3>Това е</h3><ul><li>Цени, аларми и прегледи за монетите, които избереш</li><li>RSI известия на затворени свещи за монети от топ 100</li><li>Калкулатори, които показват сметката, с таксите</li><li>Кратки уроци, за да имат смисъл числата</li></ul></div>
+      <div class="box no"><h3>Това не е</h3><ul><li>Сигнали за търговия или „купи сега / продай сега“</li><li>Финансов съвет или обещание за печалба</li><li>Портфейл или борса. Ботът никога не докосва парите или ключовете ти</li></ul></div>
+    </div>
+    <p>Всяко число, което ботът праща, е информация. Какво ще направиш с нея, решаваш ти, а това ръководство е тук, за да решаваш с ясна глава.</p>
+  </section>
+
+  <section id="rsi-bg">
+    <h2>RSI от нулата</h2>
+    <p><b>RSI</b> (Relative Strength Index, индекс на относителната сила) е създаден от Дж. Уелс Уайлдър през 1978 г. Той сравнява колко силни са били последните покачвания с колко силни са били последните спадове за последните 14 свещи и дава отговора по скала от 0 до 100.</p>
+    <figure class="scale">
+      <div class="bar"><span class="z lo">0–30</span><span class="z mid">30–70</span><span class="z hi">70–100</span></div>
+      <div class="cap3"><span>Падна бързо спрямо последните дни</span><span>Нормален диапазон</span><span>Качи се бързо спрямо последните дни</span></div>
+    </figure>
+    <p>В учебниците зоната под 30 се нарича „препродаден“, а над 70 — „прекупен“. Думите звучат като указание. Не са. RSI описва само <i>скоростта</i> на последното движение. При силен тренд RSI може да стои под 30 или над 70 с дни, докато цената продължава в същата посока.</p>
+    <figure class="fig"><svg class="chart" viewBox="0 0 640 300" role="img" aria-labelledby="chT-bg">
+<title id="chT-bg">Пример: цена и RSI</title>
+<rect x="20" y="250.0" width="600" height="30.0" class="zl"/>
+<rect x="20" y="180.0" width="600" height="30.0" class="zh"/>
+<line x1="20" x2="620" y1="250.0" y2="250.0" class="gl"/><line x1="20" x2="620" y1="210.0" y2="210.0" class="gl"/>
+<text x="620" y="206.0" class="ax" text-anchor="end">70</text><text x="620" y="246.0" class="ax" text-anchor="end">30</text>
+<path d="M20.0 67.1 L28.7 66.1 L37.4 62.6 L46.1 61.4 L54.8 60.6 L63.5 61.9 L72.2 60.7 L80.9 55.1 L89.6 51.9 L98.3 46.5 L107.0 43.8 L115.7 40.6 L124.3 38.1 L133.0 41.9 L141.7 37.1 L150.4 33.5 L159.1 30.0 L167.8 33.8 L176.5 37.8 L185.2 38.9 L193.9 38.6 L202.6 35.7 L211.3 34.0 L220.0 30.4 L228.7 30.7 L237.4 35.8 L246.1 40.6 L254.8 48.5 L263.5 49.3 L272.2 53.7 L280.9 56.1 L289.6 63.9 L298.3 72.1 L307.0 79.1 L315.7 85.4 L324.3 89.4 L333.0 94.7 L341.7 102.0 L350.4 110.8 L359.1 118.3 L367.8 118.5 L376.5 124.0 L385.2 126.7 L393.9 128.9 L402.6 136.2 L411.3 139.4 L420.0 139.4 L428.7 148.0 L437.4 146.7 L446.1 144.8 L454.8 145.0 L463.5 141.3 L472.2 139.2 L480.9 141.4 L489.6 136.6 L498.3 132.4 L507.0 127.3 L515.7 120.8 L524.3 117.5 L533.0 114.9 L541.7 116.5 L550.4 112.4 L559.1 112.0 L567.8 111.1 L576.5 112.7 L585.2 113.3 L593.9 112.7 L602.6 106.6 L611.3 110.4 L620.0 112.5" class="pl"/><path d="M141.7 192.5 L150.4 191.4 L159.1 190.4 L167.8 198.5 L176.5 206.0 L185.2 208.0 L193.9 207.8 L202.6 205.8 L211.3 204.6 L220.0 202.3 L228.7 202.9 L237.4 213.0 L246.1 220.9 L254.8 231.2 L263.5 232.1 L272.2 236.8 L280.9 239.1 L289.6 245.8 L298.3 251.0 L307.0 254.6 L315.7 257.3 L324.3 258.9 L333.0 260.8 L341.7 263.0 L350.4 265.3 L359.1 266.9 L367.8 266.9 L376.5 268.0 L385.2 268.5 L393.9 268.9 L402.6 270.2 L411.3 270.7 L420.0 270.6 L428.7 271.9 L437.4 269.9 L446.1 266.9 L454.8 266.9 L463.5 260.9 L472.2 257.7 L480.9 258.6 L489.6 251.4 L498.3 245.5 L507.0 239.3 L515.7 232.4 L524.3 229.2 L533.0 226.8 L541.7 228.5 L550.4 224.7 L559.1 224.3 L567.8 223.5 L576.5 225.5 L585.2 226.3 L593.9 225.5 L602.6 219.1 L611.3 224.4 L620.0 227.2" class="rl"/>
+<line x1="298.3" x2="298.3" y1="20" y2="280" class="mk"/>
+<circle cx="298.3" cy="251.0" r="6" class="dot"/><circle cx="298.3" cy="72.1" r="5" class="dot"/>
+<circle cx="428.7" cy="148.0" r="5" class="dot2"/>
+<text x="286.3" y="257.0" text-anchor="end" class="lb">RSI пада под 30</text>
+<text x="620" y="84.0" text-anchor="end" class="lb2">…цената падна още</text>
+<text x="20" y="16" class="ax">ЦЕНА</text><text x="20" y="172" class="ax">RSI (14)</text>
+</svg>
+      <figcaption>Илюстрация, не реални пазарни данни. RSI влезе под 30, а цената падна още, преди да обърне.</figcaption>
+    </figure>
+    <h3>Как да го ползваш честно</h3>
+    <ul class="dots">
+      <li><b>Приемай го като въпрос, не като отговор.</b> „RSI под 30“ значи: това падна необичайно бързо. Има ли новина? Пада ли целият пазар?</li>
+      <li><b>Гледай два периода.</b> Под 30 на 4 часа, но нормално на 1 ден, е кратко разклащане. Под 30 и на двата е по-голямо движение.</li>
+      <li><b>Никога не го ползвай сам.</b> Съчетай го със собствения си план, със сумата, която можеш да си позволиш да загубиш, и с време.</li>
+    </ul>
+    <details class="math"><summary>Формулата, ако ти е интересно</summary>
+      <p>За всяка от последните 14 свещи се взима покачването (ако затварянето е по-високо) или спадът (ако е по-ниско). Средните покачвания и спадове се изглаждат по метода на Уайлдър. RS = средно покачване ÷ среден спад. RSI = 100 − 100 ÷ (1 + RS). Много покачвания го бутат нагоре, много спадове го дърпат надолу.</p>
+    </details>
+  </section>
+
+  <section id="candles-bg">
+    <h2>Свещи, периоди и затворени свещи</h2>
+    <p><b>Свещта</b> обобщава цената за един период: откъде е започнала, най-високата, най-ниската и къде е затворила. Ботът ползва два периода: <b>4 часа</b> (по-бързо, повече известия) и <b>1 ден</b> (по-бавно, по-голямата картина).</p>
+    <div class="two">
+      <div class="box"><h3>Жива свещ</h3><p>Още е отворена. Затварянето ѝ се мени всяка секунда, затова RSI върху нея може да е 29 сега и 34 след минута. Много приложения „пренарисуват“ така.</p></div>
+      <div class="box good"><h3>Затворена свещ 🔒</h3><p>Периодът е свършил. Затварянето е окончателно, значи и RSI е окончателен. Rose Signals ползва <b>само затворени свещи</b>: числото в известието никога не се променя после.</p></div>
+    </div>
+    <p class="small">Цената на този избор: известието може да дойде до една свещ по-късно, отколкото на жива графика. Смятаме, че число, на което можеш да вярваш, си заслужава.</p>
+  </section>
+
+  <section id="alerts-bg">
+    <h2>Как работят RSI известията в бота</h2>
+    <div class="msg"><div class="from"><img src="logo.png?v=36" alt="">Rose Signals • Crypto Tools</div>
+      <b>📉 SOL · RSI на 4ч: 28.6</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br>Цена: 142.10 $<br><br>🔒 <i>На затворена 4ч свещ: тази стойност няма да се промени.</i><br><i>Индикатор, не сигнал за покупка. Цената може да продължи да пада.</i><div class="tm">пример</div></div>
+    <ul class="dots">
+      <li><b>Едно известие при влизане.</b> Чуваш за него веднъж, когато RSI влезе в зона. Следващото за същата монета идва чак след като се върне над 35 (или под 65). Без подскачане около линията.</li>
+      <li><b>Най-много 3 RSI съобщения на ден</b> и нищо нощем (23:00–08:00 българско време). Каквото стане през нощта, го виждаш сутринта.</li>
+      <li><b>Всяка монета от топ 100.</b> До 10 монети безплатно. Който влезе преди 1 март 2027 г., запазва до 20.</li>
+      <li><b>Данни:</b> свещи от Coinbase. Монета, която я няма в Coinbase, получава дневен RSI от CoinGecko.</li>
+    </ul>
+    <p>Започни с <code>/rsi</code> или напиши <code>/rsi HYPE</code>, за да добавиш монета веднага.</p>
+  </section>
+
+  <section id="start-bg">
+    <h2>Първи стъпки</h2>
+    <ol class="steps">
+      <li><b>Отвори бота и натисни Start.</b> Езикът се разпознава сам, а можеш да го смениш по всяко време.</li>
+      <li><b>Избери монетите си.</b> Те стават твоят Watchlist (до 20). Ако някоя се качи или падне с над 5% за 24 часа, ботът ти пише, веднъж на ден.</li>
+      <li><b>Включи RSI за монетите, които следиш.</b> В <code>/rsi</code> докосни монета или добави цяла група (например AI монетите).</li>
+      <li><b>Сложи ценова аларма.</b> <code>/alarm BTC 60000</code> или движение в проценти: <code>/alarm ETH -10%</code>. До 10 аларми.</li>
+    </ol>
+    <p>Всяка сутрин в 8:00 получаваш кратък преглед на пазара (можеш да го преместиш в 15:00 или 4:00 българско време или да го спреш с <code>/unsubscribe</code>). В неделя вечер идва седмичен отчет.</p>
+    <a class="cta" href="https://t.me/RoseSignalsBG_bot?start=guide" data-gc="guide-cta-start">Отвори бота в Telegram</a>
+  </section>
+
+  <section id="tools-bg">
+    <h2>Всичко друго в бота</h2>
+    <div class="grid">
+      <div class="box"><h3>Цени и пазар</h3><dl>
+        <dt>/price BTC</dt><dd>цена на всяка монета</dd><dt>/info</dt><dd>рекорд, обем, пазарна капитализация</dd><dt>/compare BTC ETH</dt><dd>една до друга</dd><dt>/top · /movers</dt><dd>топ 10 и най-големите движения за 24ч</dd><dt>/ai</dt><dd>AI монети: цени и RSI</dd><dt>/dominance · /halving</dt><dd>дял на BTC и ETH, обратно броене до халвинга</dd></dl></div>
+      <div class="box"><h3>Злато и сребро</h3><dl>
+        <dt>/metals</dt><dd>злато, сребро, платина, паладий за унция и за грам</dd><dt>/alarm metals</dt><dd>аларма за метал</dd><dt>Мини приложението</dt><dd>калкулатор за карати: колко чисто злато има в бижуто ти</dd></dl></div>
+      <div class="box"><h3>„Ами ако“ и планиране</h3><dl>
+        <dt>/whatif</dt><dd>колко щеше да струва днес минала покупка</dd><dt>/dca</dt><dd>какво щеше да даде една и съща сума всеки месец</dd><dt>/reminders</dt><dd>месечно DCA напомняне</dd><dt>/convert</dt><dd>BTC ↔ € ↔ $</dd></dl></div>
+      <div class="box"><h3>Калкулатори и записи</h3><dl>
+        <dt>/calc</dt><dd>печалба или загуба с таксите и цената без загуба</dd><dt>/risk</dt><dd>размер на позицията по сумата, която си готов да рискуваш</dd><dt>/pos</dt><dd>следене на сделка с цел и стоп</dd><dt>/portfolio · /journal</dt><dd>твоите записи и бележки</dd></dl></div>
+      <div class="box"><h3>Учене</h3><dl>
+        <dt>/learn</dt><dd>кратки уроци за начинаещи</dd><dt>/quiz</dt><dd>провери какво знаеш</dd><dt>/guide</dt><dd>как безопасно да изтеглиш крипто от Binance (ЕС)</dd></dl></div>
+      <div class="box"><h3>Във всеки чат</h3><dl>
+        <dt>@RoseSignalsBG_bot BTC</dt><dd>напиши го във всеки чат в Telegram и пусни жива цена</dd><dt>Групи</dt><dd>добави бота в своя група за /price и /rsi там</dd></dl></div>
+    </div>
+    <p class="small">Пълният списък винаги е в <code>/help</code>.</p>
+  </section>
+
+  <section id="app-bg">
+    <h2>Мини приложението</h2>
+    <p>Натисни <b>📱 Приложение</b> до полето за съобщение. Отваря се в Telegram и следва светлата или тъмната ти тема.</p>
+    <ul class="dots">
+      <li><b>Роза:</b> всяко листенце е монета, а дължината му е RSI. Превключвай между твоите монети, топ 20 и AI монетите, и между 4 часа и 1 ден. Докосни монета, за да видиш уреда и историята за 30 дни.</li>
+      <li><b>Аларми:</b> бърз старт: докосваш монета и ботът отваря аларма за нея.</li>
+      <li><b>Инструменти:</b> конвертор, „Ами ако?“, сравнение, DCA, злато и сребро, калкулатор за карати.</li>
+    </ul>
+  </section>
+
+  <section id="privacy-bg">
+    <h2>Поверителност и цена</h2>
+    <p>Ботът пази номера на чата ти в Telegram (без име, телефон или снимка), настройките ти и това, което въведеш сам. Никога не иска ключове от борси, пари или адреси на портфейли и не може да търгува. Данните са на сървър в ЕС. <code>/deletedata</code> изтрива всичко за теб наведнъж. <a href="privacy.html?lang=bg">Пълна политика за поверителност</a>.</p>
+    <p class="promise"><b>Колко струва?</b> Нищо. Ако някога има платени екстри, всичко описано в това ръководство остава безплатно.</p>
+  </section>
+
+  <section id="words-bg">
+    <h2>Речник</h2>
+    <dl class="gloss">
+      <dt>Свещ</dt><dd>Отваряне, най-висока, най-ниска цена и затваряне за един период.</dd>
+      <dt>Период</dt><dd>Дължината на една свещ: 4 часа или 1 ден в този бот.</dd>
+      <dt>Зона</dt><dd>RSI под 30 или над 70.</dd>
+      <dt>Пренарисуване</dt><dd>Индикатор, който променя миналите си стойности, докато живата свещ се движи.</dd>
+      <dt>Волатилност</dt><dd>Колко много и колко бързо се люшка цената.</dd>
+      <dt>DCA</dt><dd>Влагане на една и съща сума на равни интервали, независимо от цената.</dd>
+      <dt>Пазарна капитализация</dt><dd>Цена × брой монети в обращение. По нея се подрежда топ 100.</dd>
+      <dt>Доминация</dt><dd>Делът на Bitcoin (или Ethereum) от целия крипто пазар.</dd>
+      <dt>Халвинг</dt><dd>Моментът, приблизително на всеки четири години, когато новите биткойни наполовяват.</dd>
+    </dl>
+  </section>
+
+  <section class="end">
+    <p class="disc">Rose Signals дава информация и инструменти, не сигнали за търговия или финансов съвет. Цените на криптовалутите могат да паднат рязко. Влагай само пари, които можеш да си позволиш да загубиш.</p>
+    <div class="acts">
+      <a class="cta" href="https://t.me/RoseSignalsBG_bot?start=guide" data-gc="guide-cta-end">Отвори бота в Telegram</a>
+      <a class="ghost" href="guide-bg.pdf" download data-gc="guide-pdf-bg">Свали като PDF</a>
+    </div>
+  </section>
+</div>
+
+</div>
+<footer><a href="index.html">irinkras.github.io/rosesignals</a> · <a href="privacy.html" id="privLink">Privacy</a></footer>
+<script>
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+/* език: ?lang=bg или запомненият избор; иначе английски */
+const qs=new URLSearchParams(location.search);
+let lang="en"; try{ lang=qs.get("lang")||localStorage.getItem("rs_guide_lang")||"en"; }catch(e){}
+if(lang!=="bg") lang="en";
+function setLang(l,user){
+  lang=l; document.body.dataset.lang=l; document.documentElement.lang=l;
+  document.querySelectorAll(".chip[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  document.querySelectorAll("[data-l-en]").forEach(e=>e.textContent=e.dataset["l"+(l==="bg"?"Bg":"En")]);
+  const pl=document.getElementById("privLink"); pl.textContent=l==="bg"?"Поверителност":"Privacy"; pl.href="privacy.html?lang="+l;
+  document.title=l==="bg"?"Какво е RSI + ръководство за Rose Signals · безплатен крипто бот":"RSI explained + the Rose Signals guide · free crypto bot";
+  if(user){ try{ localStorage.setItem("rs_guide_lang",l); }catch(e){} const u=new URL(location); if(l==="bg") u.searchParams.set("lang","bg"); else u.searchParams.delete("lang"); history.replaceState(null,"",u); gc("guide-"+l); }
+}
+document.querySelectorAll(".chip[data-l]").forEach(b=>b.onclick=()=>{ setLang(b.dataset.l,true); window.scrollTo(0,0); });
+
+/* звезди — само неподвижни точки, без мрежа */
+(function(){ const c=document.getElementById("sky"), x=c.getContext("2d"); let st=[];
+  function draw(){ const d=Math.min(devicePixelRatio||1,2); c.width=innerWidth*d; c.height=innerHeight*d; x.setTransform(d,0,0,d,0,0);
+    if(!st.length) for(let i=0;i<90;i++) st.push([Math.random(),Math.random(),Math.random()*1.1+.3,Math.random()*.5+.15]);
+    x.clearRect(0,0,innerWidth,innerHeight);
+    for(const [a,b,r,o] of st){ x.globalAlpha=o; x.fillStyle="#fff"; x.beginPath(); x.arc(a*innerWidth,b*innerHeight,r,0,7); x.fill(); } }
+  draw(); addEventListener("resize",draw); })();
+
+/* анонимен брояч (GoatCounter): без бисквитки; собственикът е изключен както в приложението */
+let GC_OFF=false; try{ GC_OFF=localStorage.getItem("rs_nogc")==="1"; }catch(e){}
+const gcQ=[];
+function gc(p){ if(GC_OFF) return; const ev={path:p,title:p,event:true};
+  if(window.goatcounter&&window.goatcounter.count) try{ goatcounter.count(ev); }catch(e){} else gcQ.push(ev); }
+(function(){ const s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+  s.dataset.goatcounter="https://rosesignals.goatcounter.com/count"; s.dataset.goatcounterSettings=JSON.stringify({no_onload:true});
+  s.onload=()=>gcQ.splice(0).forEach(ev=>{ try{ goatcounter.count(ev); }catch(e){} }); document.head.appendChild(s); })();
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-gc]"); if(a) gc(a.dataset.gc); });
+
+setLang(lang,false); gc("guide-"+lang);
+</script>
+</body>
+</html>
