@@ -17,14 +17,15 @@
 <meta name="theme-color" content="#0b0710">
 <link rel="icon" href="favicon.png?v=36">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
-  :root{--ink:#0b0710;--line:#33243a;--rose:#e0457b;--rose2:#f0a3c2;--gold:#f0c45c;--silver:#d2d8e2;--white:#f6f2f6;
+  :root{--ui:Geologica,system-ui,sans-serif;--card:#ffffff0d;--glass:#ffffff0a;--glass2:#ffffff14;--well:#00000033;
+        --ink:#0b0710;--line:#33243a;--rose:#e0457b;--rose2:#f0a3c2;--gold:#f0c45c;--silver:#d2d8e2;--white:#f6f2f6;
         --muted:#a796ab;--blue:#5a9bff;--orange:#ffa02d;--mid:#7a4a72;--green:#3ddc97;--red:#ff605c}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--ink);color:var(--white);font-family:Montserrat,system-ui,sans-serif}
+  html,body{margin:0;background:var(--ink);color:var(--white);font-family:var(--ui)}
   /* v36i: Montserrat има „български“ ръкописни форми на кирилицата (Пазаръm nog oko) — изключваме ги навсякъде */
   *,*::before,*::after{font-feature-settings:"locl" 0 !important}   /* v37: !important — иначе „font:“ в бутоните го нулира */
   #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -39,20 +40,20 @@
   header .b span{color:var(--rose)}
   header .s{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px}
   .tog{margin-left:auto;display:flex;gap:5px}
-  .chip{border:1px solid var(--line);background:#ffffff0a;color:var(--white);border-radius:999px;padding:8px 12px;font:700 13.5px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+  .chip{border:1px solid var(--line);background:var(--glass);color:var(--white);border-radius:999px;padding:8px 12px;font:700 13.5px var(--ui);cursor:pointer;white-space:nowrap}
   .chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
   .chip.sm{padding:6px 10px;font-size:12.5px}
   nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 0 10px;margin:0 -2px;
-      background:linear-gradient(180deg,#0b0710f2 70%,#0b071000)}
-  nav button{border:1px solid var(--line);background:#160c1acc;color:var(--muted);border-radius:16px;padding:9px 1px 8px;font:700 10.5px Montserrat,sans-serif;cursor:pointer;line-height:1.25}
+      background:var(--ink)}
+  nav button{border:1px solid var(--line);background:var(--glass);color:var(--muted);border-radius:16px;padding:9px 1px 8px;font:700 10.5px var(--ui);cursor:pointer;line-height:1.25}
   nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
-  nav button.on{color:#fff;border-color:var(--rose);background:#e0457b24}
+  nav button.on{color:var(--white);border-color:var(--rose);background:#e0457b24}
   section{display:none}
   section.on{display:block;animation:up .45s cubic-bezier(.2,.8,.2,1)}
   @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   h1{font-size:26px;line-height:1.15;margin:6px 0 4px;font-weight:900}
   .sub{color:var(--muted);font-size:14px;margin:0 0 14px;font-weight:500;line-height:1.45}
-  .panel{background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid var(--line);border-radius:22px;padding:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:12px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
   .lbl{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose2);font-weight:800;margin:2px 0 9px}
   .row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
   .gauge{display:block;width:100%;max-width:360px;margin:0 auto}
@@ -63,16 +64,16 @@
   .rsiv .m{font-size:12px;color:var(--muted);margin-top:6px;font-weight:500}
   .grid6{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;font-weight:700}
   .grid6 .h{font-size:11.5px;color:var(--muted);letter-spacing:1px;text-align:center}
-  .grid6 .c{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:#00000030;cursor:pointer;font-size:17px}
+  .grid6 .c{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:var(--well);cursor:pointer;font-size:17px}
   .grid6 .c.on{border-color:var(--rose)}
   .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
   .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px;font-weight:600}
-  .ind{border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.45;margin-top:12px}
-  .cta{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:800 16px Montserrat,sans-serif;background:var(--rose);color:#fff;cursor:pointer;
+  .ind{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.45;margin-top:12px}
+  .cta{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:800 16px var(--ui);background:var(--rose);color:#fff;cursor:pointer;
        text-align:center;text-decoration:none;margin-top:12px}
-  .ghost{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:700 14.5px Montserrat,sans-serif;background:#ffffff08;color:var(--white);cursor:pointer;text-align:center;margin-top:8px}
+  .ghost{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:700 14.5px var(--ui);background:var(--glass);color:var(--white);cursor:pointer;text-align:center;margin-top:8px}
   .metal{display:flex;gap:14px;align-items:center}
-  .coin{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 22px Montserrat,sans-serif;color:#5a3d10}
+  .coin{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 22px var(--ui);color:#5a3d10}
   .coin.au{background:radial-gradient(circle at 35% 30%,#fff1b8,#f0c45c 45%,#a8761c)}
   .coin.ag{background:radial-gradient(circle at 35% 30%,#fff,#d2d8e2 45%,#7d8696);color:#3b414c}
   .coin.pt{background:radial-gradient(circle at 35% 30%,#f4fbff,#b0c8de 45%,#5d7590);color:#263a50}
@@ -80,9 +81,9 @@
   /* v34: RSI история + карта */
   .hist svg{width:100%;display:block;margin-top:6px}
   .hstat{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted);font-weight:700;margin-top:6px;flex-wrap:wrap}
-  .hstat b{color:#fff}
+  .hstat b{color:var(--white)}
   .msum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
-  .msum div{border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center;font:900 22px Montserrat,sans-serif}
+  .msum div{border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center;font:900 22px var(--ui)}
   .msum small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.25}
   .hmap{display:grid;grid-template-columns:1fr 64px 64px;gap:6px 8px;align-items:center;font-weight:700}
   .hmap .h{font-size:11px;color:var(--muted);letter-spacing:1px;text-align:center}
@@ -100,17 +101,17 @@
   .metal .ch{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
   .sep{height:1px;background:var(--line);margin:14px 0}
   .inp{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-  .inp input,.inp select{flex:1;min-width:0;background:#00000045;border:1px solid var(--line);color:var(--white);border-radius:14px;padding:12px 13px;font:800 20px Montserrat,sans-serif}
+  .inp input,.inp select{flex:1;min-width:0;background:var(--well);border:1px solid var(--line);color:var(--white);border-radius:14px;padding:12px 13px;font:800 20px var(--ui)}
   .inp select{font-size:16px;flex:0 0 auto}
   .result{font-size:34px;font-weight:900;line-height:1.1;margin:4px 0 2px;word-break:break-word}
   .small{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5}
-  .go{width:100%;border:0;border-radius:16px;padding:15px;font:800 16px Montserrat,sans-serif;background:#ffffff14;border:1px solid var(--rose);color:#fff;cursor:pointer}
+  .go{width:100%;border:0;border-radius:16px;padding:15px;font:800 16px var(--ui);background:var(--rose);border:0;color:#fff;cursor:pointer}
   .go:disabled{opacity:.6}
   .big{font-size:44px;font-weight:900;line-height:1;margin:8px 0 6px}
   .pct{font-size:28px;font-weight:900}
   .err{color:var(--red);font-size:13.5px;margin-top:10px;display:none}
   canvas.card{width:100%;height:auto;border-radius:18px;margin-top:12px;display:none;border:1px solid var(--line)}
-  .swap{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;color:var(--white);font-size:20px;cursor:pointer}
+  .swap{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--white);font-size:20px;cursor:pointer}
   .skel{opacity:.35}
   footer{color:#8a7a8e;font-size:11.5px;text-align:center;margin-top:20px;line-height:1.6}
   .privlink{text-align:center;margin:6px 0 4px}.privlink a{color:#8a7a8e;font-size:11.5px}
@@ -121,27 +122,27 @@
   body.ad .hero{display:block}
   body.ad .tgbar{display:none!important}
   .hero .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
-  .pill{border:1px solid var(--line);background:#ffffff08;color:#e9dfea;border-radius:999px;padding:7px 13px;font:700 12.5px Montserrat,sans-serif}
+  .pill{border:1px solid var(--line);background:var(--glass);color:#e9dfea;border-radius:999px;padding:7px 13px;font:700 12.5px var(--ui)}
   .live{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
   .live i{width:8px;height:8px;border-radius:50%;background:var(--green)}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #3ddc9799}70%{box-shadow:0 0 0 9px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
   .hero h2{font-size:30px;line-height:1.08;font-weight:900;margin:0 0 12px;letter-spacing:-.4px}
   .hero h2 b{color:inherit}
   .hero .lead{color:#cdbfd0;font-size:15.5px;line-height:1.5;font-weight:500;margin:0 0 18px}
-  .hero .lead strong{color:#fff}
+  .hero .lead strong{color:var(--white)}
   .bigcta{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;border-radius:18px;padding:18px 14px;text-decoration:none;
-          font:800 17px Montserrat,sans-serif;color:#fff;background:var(--rose)}
+          font:800 17px var(--ui);color:#fff;background:var(--rose)}
   .bigcta svg{width:22px;height:22px;flex:0 0 22px}
   .bigcta:active{transform:scale(.98)}
   .ticks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 2px 18px;font-size:13.5px;font-weight:600;color:var(--muted)}
   .ticks span:before{content:"✓ ";color:var(--green);font-weight:900}
   .feats{list-style:none;padding:0;margin:0 0 16px}
   .feats li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:700;line-height:1.3}
-  .feats li i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#ffffff0a;border:1px solid var(--line)}
+  .feats li i{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:var(--glass);border:1px solid var(--line)}
   .feats li small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
   .alsoH{font-size:18px;font-weight:800;margin:22px 0 4px}
   .costq{border-top:1px solid var(--line);padding:14px 0 4px;font-size:14px;line-height:1.45;color:var(--muted);font-weight:500}
-  .costq b{display:block;color:#fff;font-size:15px;font-weight:800;margin-bottom:3px}
+  .costq b{display:block;color:var(--white);font-size:15px;font-weight:800;margin-bottom:3px}
   .msg{background:#17202b;border:1px solid #2a3646;border-radius:18px;padding:14px 15px 10px;font-size:14.5px;line-height:1.5;font-weight:500;color:#e8eef5}
   .msg .from{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#7cc4ff;margin-bottom:6px}
   .msg .from img{width:22px;height:22px;border-radius:50%}
@@ -157,12 +158,12 @@
   .stick .bigcta{max-width:492px;margin:0 auto;padding:15px 14px;font-size:16.5px}
   body.ad .wrap{padding-bottom:110px}
   body.ad:not(.more) .hist, body.ad:not(.more) #mapPanel{display:none}
-  .morebtn{display:none;width:100%;margin:4px 0 14px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--white);font:700 14px Montserrat,sans-serif;cursor:pointer}
+  .morebtn{display:none;width:100%;margin:4px 0 14px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--white);font:700 14px var(--ui);cursor:pointer}
   body.ad:not(.more) .morebtn{display:block}
   /* ═══ v32: Моите монети ═══ */
   .mine{display:grid;gap:8px}
-  .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:#00000030}
-  .mrow img{width:34px;height:34px;border-radius:50%;background:#ffffff10}
+  .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--well)}
+  .mrow img{width:34px;height:34px;border-radius:50%;background:var(--glass)}
   .mrow .nm{font-weight:800;font-size:15.5px;line-height:1.15}
   .mrow .nm small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
   .mrow .pr{text-align:right;font-weight:800;font-size:15px;line-height:1.2}
@@ -175,16 +176,16 @@
   .rm{border:0;background:#ff4d6d22;color:#ff8fa3;border-radius:10px;width:30px;height:30px;font-size:15px;cursor:pointer;display:none}
   .editing .rm{display:block}
   .addbox{display:flex;gap:8px;margin-top:4px}
-  .addbox input{flex:1;min-width:0;border:1px solid var(--line);background:#00000040;color:#fff;border-radius:14px;padding:12px 14px;font:700 15px Montserrat,sans-serif;text-transform:uppercase}
-  .addbox button{border:0;border-radius:14px;padding:0 16px;font:800 15px Montserrat,sans-serif;background:var(--rose);color:#fff;cursor:pointer}
+  .addbox input{flex:1;min-width:0;border:1px solid var(--line);background:var(--well);color:var(--white);border-radius:14px;padding:12px 14px;font:700 15px var(--ui);text-transform:uppercase}
+  .addbox button{border:0;border-radius:14px;padding:0 16px;font:800 15px var(--ui);background:var(--rose);color:#fff;cursor:pointer}
   .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .empty{text-align:center;padding:18px 6px 6px;color:var(--muted);font-weight:600;font-size:14px;line-height:1.5}
   .minebar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
-  .ghost{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:7px 12px;font:700 12.5px Montserrat,sans-serif;cursor:pointer}
+  .ghost{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:7px 12px;font:700 12.5px var(--ui);cursor:pointer}
   .synced{font-size:11.5px;color:var(--muted);font-weight:600}
   .addbox input.nudge{animation:nudge .4s;border-color:var(--rose)}
   @keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-  .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px;border:1px solid var(--rose);background:#e0457b24;color:#fff;font-size:13.5px;padding:8px 14px}
+  .minebar .ghost{flex:0 0 auto;width:auto;margin:0 0 0 10px;border:1px solid var(--rose);background:#e0457b24;color:var(--white);font-size:13.5px;padding:8px 14px}
   .dcaleg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:10px}
   .dcaleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
   .dcarows div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
@@ -194,12 +195,71 @@
   .cmpn{font-weight:800;font-size:14px;color:var(--muted)} .cmpv{font-size:24px;font-weight:900;margin:6px 0 2px} .cmpp{font-weight:900;font-size:15px}
   .cmpbar{height:8px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden} .cmpbar i{display:block;height:100%;background:var(--rose);border-radius:6px}
   .dcarows b{font-weight:800;text-align:right}
-  .alertbtn{display:block;margin:14px 0 2px;padding:12px;border:0;border-radius:14px;background:var(--rose);color:#fff;font:800 14.5px Montserrat,sans-serif;text-align:center;text-decoration:none}
+  .alertbtn{display:block;margin:14px 0 2px;padding:12px;border:0;border-radius:14px;background:var(--rose);color:#fff;font:800 14.5px var(--ui);text-align:center;text-decoration:none}
   .alertbtn.off{border:1px dashed var(--line);background:transparent;color:var(--muted);box-shadow:none;font-weight:600;font-size:13px}
-  button.ghost[data-share]{display:block;width:100%;margin-top:12px;padding:13px 12px;border:1px solid var(--line);border-radius:14px;background:#ffffff0a;color:#fff;font:700 15px Montserrat,sans-serif}
-  button.ghost[data-share]:active{transform:scale(.98);background:#ffffff14}
+  button.ghost[data-share]{display:block;width:100%;margin-top:12px;padding:13px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--white);font:700 15px var(--ui)}
+  button.ghost[data-share]:active{transform:scale(.98);background:var(--glass2)}
   .minebar .ghost.on{background:var(--green);border-color:var(--green);color:#0b0710}
   body:not(.ad) .stick{display:none}
+  /* ═══ v38: Rose Signals — роза, 3 таба, бутоните на Telegram, темата на Telegram ═══ */
+  body.light{--line:#00000017;--glass:#0000000a;--glass2:#00000012;--well:#0000000d;--rose:#c8326a;--rose2:#b72c5e;
+             --blue:#2f86d6;--orange:#d07a04;--green:#1f9d5b;--red:#e5383f}
+  body.light #sky{display:none}
+  nav{grid-template-columns:repeat(3,1fr)}
+  nav button i{font-size:0;color:var(--muted)}
+  nav button i svg{width:22px;height:22px;display:block;margin:0 auto 3px}
+  nav button.on i{color:var(--rose)}
+  body.tg nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:8px 14px calc(10px + env(safe-area-inset-bottom));
+     background:var(--ink);border-top:1px solid var(--line);z-index:30}
+  body.tg nav button{border:0;background:transparent;border-radius:12px;font-size:11.5px;padding:6px 0}
+  body.tg nav button.on{background:transparent;color:var(--white)}
+  body.tg .wrap{padding-bottom:96px}
+  body.tg.sub nav{display:none}
+  body.tg.sub .wrap{padding-bottom:30px}
+  .back{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--muted);font:600 14px var(--ui);padding:4px 0;margin:0 0 4px;cursor:pointer}
+  .back svg{width:18px;height:18px}
+  body.tg .back{display:none}
+  body.tg header{display:none}
+  body.tg .wrap{padding-top:10px}
+  .seg{display:flex;background:var(--glass);border-radius:12px;padding:3px;gap:2px;margin:6px 0 4px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--muted);font:600 13.5px var(--ui);padding:8px 0;border-radius:10px;cursor:pointer}
+  .seg button.on{background:var(--glass2);color:var(--white)}
+  .tfmini{display:flex;background:var(--glass);border-radius:10px;padding:2px}
+  .tfmini button{border:0;background:transparent;color:var(--muted);font:600 12.5px var(--ui);padding:5px 10px;border-radius:8px;cursor:pointer}
+  .tfmini button.on{background:var(--glass2);color:var(--white)}
+  .roseTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .rosebox{display:flex;justify-content:center;margin:4px 0 0;min-height:40px}
+  .rosebox svg{width:100%;max-width:360px;height:auto;display:block}
+  .roseLeg{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 0 6px}
+  .roseLeg b{color:var(--white)}
+  .rlist{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+  .rrow{display:grid;grid-template-columns:1fr auto 66px;gap:10px;align-items:center;padding:11px 14px;cursor:pointer}
+  .rrow+.rrow{border-top:1px solid var(--line)}
+  .rrow .rn b{display:block;font-weight:700;font-size:15px}
+  .rrow .rn small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:140px}
+  .rrow .rp{text-align:right;font-weight:700;font-size:14px;line-height:1.25}
+  .rrow .rp small{display:block;font-size:12px;font-weight:600}
+  .tb{height:6px;border-radius:3px;position:relative;background:linear-gradient(90deg,var(--blue) 0 30%,var(--glass2) 30% 70%,var(--orange) 70%)}
+  .tb i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--ink);transform:translate(-50%,-50%)}
+  .rrow .rt span{display:block;text-align:center;font-weight:800;font-size:13px;margin-top:5px}
+  .rrow:active{background:var(--glass)}
+  .lrows{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+  .lrow{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--white);text-decoration:none;cursor:pointer;border:0;background:transparent;width:100%;text-align:left;font:inherit}
+  .lrow+.lrow{border-top:1px solid var(--line)}
+  .lrow .li{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--glass2);color:var(--rose)}
+  .lrow .li svg{width:19px;height:19px}
+  .lrow .lt{flex:1;min-width:0}
+  .lrow .lt b{display:block;font-weight:700;font-size:15px}
+  .lrow .lt small{color:var(--muted);font-size:12.5px}
+  .lrow .chev{color:var(--muted)}
+  .lrow .chev svg{width:16px;height:16px;display:block}
+  a.chip{text-decoration:none;display:inline-block}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tile{border:1px solid var(--line);background:var(--card);border-radius:16px;min-height:82px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;
+        color:var(--white);text-align:left;font:600 13.5px var(--ui);line-height:1.2;cursor:pointer;text-decoration:none}
+  .tile svg{width:22px;height:22px;color:var(--rose)}
+  .grp{font-size:13px;color:var(--muted);font-weight:600;margin:16px 2px 8px}
+  body.tg #rsiAlert.mb{display:none}
 </style>
 </head>
 <body>
@@ -236,15 +296,45 @@
   </div>
 
   <nav>
-    <button data-tab="mine"><i>⭐</i><span data-t="tMine">My coins</span></button>
-    <button data-tab="rsi"><i>📈</i><span data-t="tRsi">RSI</span></button>
-    <button data-tab="gold"><i>🥇</i><span data-t="tGold">Gold</span></button>
-    <button data-tab="whatif"><i>🔮</i><span data-t="tWhatif">What if</span></button>
-    <button data-tab="cv"><i>💱</i><span data-t="tCv">Convert</span></button>
+    <button data-tab="rose"><i><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6.5" rx="2.2" ry="4.3" transform="rotate(0 12 12)"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="6.2" rx="2.2" ry="4.6" transform="rotate(90 12 12)"/><ellipse cx="12" cy="7.1" rx="2.2" ry="3.7" transform="rotate(135 12 12)"/><ellipse cx="12" cy="6.7" rx="2.2" ry="4.1" transform="rotate(180 12 12)"/><ellipse cx="12" cy="7.6" rx="2.2" ry="3.2" transform="rotate(225 12 12)"/><ellipse cx="12" cy="6.3" rx="2.2" ry="4.5" transform="rotate(270 12 12)"/><ellipse cx="12" cy="7.3" rx="2.2" ry="3.5" transform="rotate(315 12 12)"/></svg></i><span data-t="tRose">Rose</span></button>
+    <button data-tab="alarms"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><span data-t="tAlarms">Alarms</span></button>
+    <button data-tab="tools"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></i><span data-t="tTools">Tools</span></button>
   </nav>
+
+  <!-- ─────────── v38: РОЗА (начало) ─────────── -->
+  <section id="s-rose">
+    <div class="roseTop"><h1 data-t="roseH">Your rose</h1><div class="tfmini" id="roseTf"></div></div>
+    <div class="seg" id="mapTabs"></div>
+    <div class="rosebox" id="roseSvg"></div>
+    <div class="roseLeg" id="roseLeg"></div>
+    <div class="small" style="text-align:center;margin:0 0 10px" data-t="roseHint">Long petal = the price rose fast. Tap a coin for details.</div>
+    <div class="rlist" id="mapBody"><div class="empty" data-t="loading">Loading…</div></div>
+    <div class="mnote" data-t="mapNote">🔒 Closed candles only · no repainting. RSI is an indicator, not a buy or sell signal.</div>
+    <button class="ghost" data-share="map" data-t="mapShare" style="margin-top:10px">📸 Share the RSI map</button>
+    <canvas class="card" id="card-map" width="1080" height="1350"></canvas>
+  </section>
+
+  <!-- ─────────── v38: АЛАРМИ (бърз старт към бота) ─────────── -->
+  <section id="s-alarms">
+    <h1 data-t="alH">Alarms</h1>
+    <p class="sub" data-t="alSub">Your alarms live in the bot. Pick a coin here and the bot opens the alarm with one tap.</p>
+    <div class="grp" data-t="alPrice">Price alarm</div>
+    <div class="row" id="alCoins"></div>
+    <div class="grp" data-t="alRsi">RSI alerts</div>
+    <div class="lrows" id="alRsiList"></div>
+    <div class="grp" data-t="alMore">From the bot</div>
+    <div class="lrows" id="alMoreList"></div>
+  </section>
+
+  <!-- ─────────── v38: ИНСТРУМЕНТИ ─────────── -->
+  <section id="s-tools">
+    <h1 data-t="toolsH">Tools</h1>
+    <div id="toolsBody"></div>
+  </section>
 
   <!-- ─────────── v32: Моите монети ─────────── -->
   <section id="s-mine">
+    <button class="back" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Back</span></button>
     <h1 data-t="mineH">My coins</h1>
     <p class="sub" data-t="mineSub">Your coins with live prices, 24h change, 7-day chart and daily RSI.</p>
     <div class="panel">
@@ -259,6 +349,7 @@
 
   <!-- ─────────── RSI ─────────── -->
   <section id="s-rsi">
+    <button class="back" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Back</span></button>
     <h1 data-t="rsiH">RSI right now</h1>
     <p class="sub" data-t="rsiSub">How hard the price moved over the last 14 candles, on a 0–100 scale.</p>
     <div class="panel">
@@ -268,7 +359,7 @@
       <div class="rsiv"><div class="n" id="rsiN">—</div><div class="z" id="rsiZ">&nbsp;</div><div class="m" id="rsiM">&nbsp;</div></div>
       <div class="legend"><span><i class="dot" style="background:var(--blue)"></i><span data-t="lgLow">below 30 · “oversold”</span></span>
         <span><i class="dot" style="background:var(--orange)"></i><span data-t="lgHigh">above 70 · “overbought”</span></span></div>
-      <a class="alertbtn" id="rsiAlert" data-link="app_rsi">🔔</a>
+      <a class="alertbtn mb" id="rsiAlert" data-link="app_rsi">🔔</a>
       <div class="hist"><div class="lbl" id="histL" style="margin-top:12px">&nbsp;</div><div id="histSvg"></div><div class="hstat" id="histS"></div></div>
       <div class="ind" data-t="rsiInd">RSI shows how strong the recent move was — it doesn&#39;t predict the next one.</div>
     </div>
@@ -279,20 +370,12 @@
       <canvas class="card" id="card-rsi" width="1080" height="1350"></canvas>
     </div>
     <button class="morebtn" id="moreBtn" data-t="moreBtn">▾ More: RSI history and RSI map of the top 20</button>
-    <div class="panel" id="mapPanel">
-      <div class="lbl" data-t="mapH">RSI map · top 20</div>
-      <div class="row" id="mapTabs" style="margin:0 0 8px"></div>
-      <p class="sub" style="margin:0 0 10px" data-t="mapSub">Daily and 4-hour RSI. Tap a coin to see it on the gauge.</p>
-      <div id="mapBody"><div class="empty" data-t="loading">Loading…</div></div>
-      <div class="mnote" data-t="mapNote">🔒 Closed candles only · no repainting. RSI is an indicator, not a buy or sell signal.</div>
-      <button class="ghost" data-share="map" data-t="mapShare" style="margin-top:10px">📸 Share the RSI map</button>
-      <canvas class="card" id="card-map" width="1080" height="1350"></canvas>
-    </div>
     <a class="cta" data-link="app_rsi" data-t="rsiCta">🔔 Ping me when RSI enters a zone</a>
   </section>
 
   <!-- ─────────── ЗЛАТО ─────────── -->
   <section id="s-gold">
+    <button class="back" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Back</span></button>
     <h1 data-t="goldH">Gold & silver today</h1>
     <p class="sub" data-t="goldSub">Price per gram and per ounce.</p>
     <div class="panel">
@@ -331,6 +414,7 @@
 
   <!-- ─────────── АМИ АКО ─────────── -->
   <section id="s-whatif">
+    <button class="back" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Back</span></button>
     <h1 data-t="h1">What if you had bought…?</h1>
     <p class="sub" data-t="sub">Pick a coin, an amount and a date. See what it would be worth today.</p>
     <div class="panel">
@@ -377,6 +461,7 @@
 
   <!-- ─────────── КОНВЕРТОР ─────────── -->
   <section id="s-cv">
+    <button class="back" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Back</span></button>
     <h1 data-t="cvH">Converter</h1>
     <p class="sub" data-t="cvSub">Crypto ↔ dollars, euros, gold. Live prices.</p>
     <div class="panel">
@@ -399,7 +484,16 @@
 <script>
 /* ═══════════ Тексто ═══════════ */
 const T={
- en:{tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
+ en:{tRose:"Rose",tAlarms:"Alarms",tTools:"Tools",back:"Back",roseH:"Your rose",roseHint:"Each petal is a coin. Long petal = the price rose fast. Tap a coin for details.",
+  rlLow:"below 30",rlMid:"30–70",rlHigh:"above 70",
+  alH:"Alarms",alSub:"Your alarms live in the bot. Pick a coin here and the bot opens its alarm with one tap.",alPrice:"Price alarm",alRsi:"RSI alerts",alMore:"From the bot",
+  alRsiOn:"The bot messages you at 30 / 70",alRsiAdd:"Add a coin",alRsiAddS:"Pick it on the rose",alRsiManage:"Manage RSI alerts in the bot",
+  alMetal:"Gold & silver alarm",alMetalS:"Gold, silver, platinum, palladium",alList:"My alarms",alListS:"See and delete them in the bot",alDigest:"Morning overview",alDigestS:"Time and on/off",
+  toolsH:"Tools",tgMarket:"Market",tgCalc:"Calculators",tgMetals:"Metals",tgBot:"In the bot",tgSet:"Language and currency",tlMine:"My coins",tlCv:"Converter",tlRsi:"RSI gauge",
+  tlWhatif:"What if?",tlCmp:"Compare coins",tlDca:"DCA plan",tlGold:"Gold & silver",tlKarat:"Karat calculator",tlGoldAl:"Gold alarm",
+  tlBot:"More tools in the bot",tlBotS:"Portfolio, journal, risk calculator, lessons…",
+  rsiAlertShort:c=>`🔔 Message me about ${c} at 30 / 70`,rsiAlertOnShort:c=>`🔔 Already on for ${c} · my RSI coins`,
+  tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
   rsiH:"RSI right now",rsiSub:"How hard the price moved over the last 14 candles, on a 0–100 scale.",
   lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
@@ -451,7 +545,16 @@ const T={
   minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
- bg:{tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
+ bg:{tRose:"Роза",tAlarms:"Аларми",tTools:"Инструменти",back:"Назад",roseH:"Твоята роза",roseHint:"Всяко листенце е монета. Дълго листенце = цената се качи бързо. Докосни монета за подробности.",
+  rlLow:"под 30",rlMid:"30–70",rlHigh:"над 70",
+  alH:"Аларми",alSub:"Алармите живеят в бота. Избери монета тук и ботът отваря алармата с едно докосване.",alPrice:"Ценова аларма",alRsi:"RSI известия",alMore:"От бота",
+  alRsiOn:"Ботът ти пише при 30 / 70",alRsiAdd:"Добави монета",alRsiAddS:"Избери я в розата",alRsiManage:"Управлявай RSI известията в бота",
+  alMetal:"Аларма за злато и сребро",alMetalS:"Злато, сребро, платина, паладий",alList:"Моите аларми",alListS:"Виж и изтрий ги в бота",alDigest:"Сутрешен преглед",alDigestS:"Час и вкл./изкл.",
+  toolsH:"Инструменти",tgMarket:"Пазар",tgCalc:"Калкулатори",tgMetals:"Метали",tgBot:"В бота",tgSet:"Език и валута",tlMine:"Моите монети",tlCv:"Конвертор",tlRsi:"RSI уред",
+  tlWhatif:"Ами ако?",tlCmp:"Сравни монети",tlDca:"DCA план",tlGold:"Злато и сребро",tlKarat:"Калкулатор за карати",tlGoldAl:"Аларма за злато",
+  tlBot:"Още инструменти в бота",tlBotS:"Портфейл, дневник, риск калкулатор, уроци…",
+  rsiAlertShort:c=>`🔔 Пиши ми за ${c} при 30 / 70`,rsiAlertOnShort:c=>`🔔 Вече ти пишем за ${c} · моите RSI монети`,
+  tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
   rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
   lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"BTC · ETH · SOL",
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
@@ -525,10 +628,24 @@ const KARATS=[["24K",99.9],["22K",91.6],["18K",75],["14K",58.5]];
 const PURITY={au:KARATS,ag:[],pt:[["Pt950",95],["Pt900",90]],pd:[["Pd950",95],["Pd500",50]]};
 const CV_ASSETS=[["USD","usd"],["EUR","eur"],["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"],["GOLD","pax-gold"],["SILVER","kinesis-silver"]];
 
-let st={lang:"en",cur:"usd",tab:"rsi",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",wiMode:"once",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
+let st={lang:"en",cur:"usd",tab:"rose",roseTf:"1d",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",wiMode:"once",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
 try{Object.assign(st,JSON.parse(localStorage.getItem("rs_live")||"{}"))}catch(e){}
 const tg=window.Telegram&&Telegram.WebApp; const inTg=!!(tg&&tg.initData);
-if(inTg){tg.ready();tg.expand();try{tg.setHeaderColor("#0b0710");tg.setBackgroundColor("#0b0710")}catch(e){}
+const SUBS={rsi:"rose",mine:"tools",gold:"tools",whatif:"tools",cv:"tools"}, TABS=["rose","alarms","tools"];
+if(!TABS.includes(st.tab)&&!SUBS[st.tab]) st.tab="rose";
+if(inTg){ st.tab="rose"; }               /* v38: в Telegram винаги започва от розата */
+/* v38: цветовете на Telegram — светла или тъмна тема */
+function applyTheme(){
+  if(!inTg) return; const p=tg.themeParams||{}, r=document.documentElement.style;
+  document.body.classList.add("tg"); document.body.classList.toggle("light",tg.colorScheme==="light");
+  if(p.bg_color) r.setProperty("--ink",p.bg_color);
+  if(p.secondary_bg_color) r.setProperty("--card",p.secondary_bg_color);
+  if(p.text_color) r.setProperty("--white",p.text_color);
+  if(p.hint_color) r.setProperty("--muted",p.hint_color);
+  try{ tg.setHeaderColor("bg_color"); tg.setBackgroundColor("bg_color"); if(tg.setBottomBarColor) tg.setBottomBarColor("bg_color"); }catch(e){}
+  if(typeof paintSky==="function") try{ paintSky(); }catch(e){}
+}
+if(inTg){tg.ready();tg.expand();applyTheme();try{tg.onEvent("themeChanged",applyTheme)}catch(e){}
   if(!localStorage.getItem("rs_live")&&(tg.initDataUnsafe.user||{}).language_code==="bg") st.lang="bg";}
 /* v37b: в браузъра — английски първо (92% от потребителите са на английски); BG е бутон */
 /* v31: откъде идва човекът — ?from=fb|ig|tt|x (или utm_source / fbclid) */
@@ -539,16 +656,16 @@ SRC=SRC_MAP[SRC]||(/^[a-z0-9]{1,12}$/.test(SRC)?SRC:"");
 if(!SRC&&qs.get("fbclid")) SRC="fb";
 if(!SRC) SRC="web";      // v32: всеки посетител в браузъра вижда горната част; в Telegram — не
 const AD=!!SRC&&!inTg;
-if(AD){ document.body.classList.add("ad"); st.tab="rsi"; }
-const h=(location.hash||"").slice(1); if(["mine","rsi","gold","whatif","cv"].includes(h)) st.tab=h;
+if(AD){ document.body.classList.add("ad"); st.tab="rose"; }
+const h=(location.hash||"").slice(1); if(TABS.includes(h)||SUBS[h]) st.tab=h;
 /* v37: от бота — ?tab=rsi&rsi=BTC.ETH.HYPE&sym=HYPE&map=ai&o=bot|menu */
 const AI_COINS=["TAO","NEAR","RENDER","FET","ICP","VIRTUAL","WLD","GRT","AR","IO","AIOZ","AKT"];
 let BOT_ON=[]; try{ BOT_ON=JSON.parse(localStorage.getItem("rs_on")||"[]")||[]; }catch(e){ BOT_ON=[]; }
 if(qs.has("rsi")){ BOT_ON=(qs.get("rsi")||"").split(".").filter(x=>/^[A-Z0-9]{2,10}$/.test(x)); try{ localStorage.setItem("rs_on",JSON.stringify(BOT_ON)); }catch(e){} }
-{ const qt=qs.get("tab"); if(["mine","rsi","gold","whatif","cv"].includes(qt)) st.tab=qt;
+{ const qt=qs.get("tab"); if(TABS.includes(qt)||SUBS[qt]) st.tab=(qt==="rsi"?"rose":qt);   /* „RSI картата“ от бота → розата */
   const qsym=(qs.get("sym")||"").toUpperCase(); if(/^[A-Z0-9]{2,10}$/.test(qsym)){ st.rsiSym=qsym; st.rsiTf="1d"; st.tab="rsi"; }
-  if(!["top","ai","mine"].includes(st.mapF)) st.mapF="top";
-  if(qs.get("map")==="ai"||qs.get("map")==="mine"){ st.mapF=qs.get("map"); st.tab="rsi"; document.body.classList.add("more"); }
+  if(!["top","ai","mine"].includes(st.mapF)) st.mapF=BOT_ON.length>=3?"mine":"top";
+  if(qs.get("map")==="ai"||qs.get("map")==="mine"){ st.mapF=qs.get("map"); st.tab="rose"; }
   const qo=(qs.get("o")||"").replace(/[^a-z]/g,""); if(qo) setTimeout(()=>gc("open/"+qo),600); }
 const $=id=>document.getElementById(id);
 const t=k=>T[st.lang][k];
@@ -684,16 +801,41 @@ async function loadMap(force){
   if(st.mapF!==f) loadMap(); else renderMap();
 }
 function renderMapTabs(){ const el=$("mapTabs"); if(!el) return; const n=mapMineList().length;
-  el.innerHTML=[["top",t("mTop")],["ai",t("mAi")],["mine",t("mMine")+(n?` (${n})`:"")]].map(([k,l])=>`<button class="chip sm ${k===(st.mapF||"top")?"on":""}" data-mf="${k}">${l}</button>`).join(""); }
+  el.innerHTML=[["mine",t("mMine")+(n?` (${n})`:"")],["top",t("mTop")],["ai",t("mAi")]].map(([k,l])=>`<button class="${k===(st.mapF||"top")?"on":""}" data-mf="${k}">${l}</button>`).join("");
+  const tf=$("roseTf"); if(tf) tf.innerHTML=["4h","1d"].map(f=>`<button class="${f===st.roseTf?"on":""}" data-rtf="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4ч"):(f==="1d"?"1 day":"4h")}</button>`).join(""); }
+/* v38: розата — всяко листенце е монета, дължината е RSI */
+const zvar=v=>v<30?"var(--blue)":v>70?"var(--orange)":"var(--rose)";
+function roseSVG(rows,size){
+  const n=rows.length; if(n<3) return "";
+  const W=size, c=W/2, R=W/2-36, r0=R*.13, step=360/n, gap=n>10?5:7, rad=v=>r0+(R-r0)*Math.max(0,Math.min(100,v))/100;
+  const pt=(r,a)=>{ const q=(a-90)*Math.PI/180; return [c+r*Math.cos(q),c+r*Math.sin(q)]; }, f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
+  let o=`<svg viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg">`;
+  o+=`<circle cx="${c}" cy="${c}" r="${rad(100)}" fill="none" style="stroke:var(--line)"/>`;
+  o+=`<circle cx="${c}" cy="${c}" r="${rad(30)}" fill="none" style="stroke:var(--blue)" stroke-opacity=".55" stroke-dasharray="3 4"/>`;
+  o+=`<circle cx="${c}" cy="${c}" r="${rad(70)}" fill="none" style="stroke:var(--orange)" stroke-opacity=".55" stroke-dasharray="3 4"/>`;
+  rows.forEach((r,i)=>{ const a0=i*step-step/2+gap/2, a1=(i+1)*step-step/2-gap/2, am=(a0+a1)/2, w=a1-a0, rr=rad(r.v), sh=r0+(rr-r0)*.7;
+    const d=`M${f(pt(r0,a0))} L${f(pt(sh,a0))} C${f(pt(rr*.99,a0))} ${f(pt(rr*1.01,am-w*.26))} ${f(pt(rr,am))} C${f(pt(rr*1.01,am+w*.26))} ${f(pt(rr*.99,a1))} ${f(pt(sh,a1))} L${f(pt(r0,a1))} A${r0},${r0} 0 0 0 ${f(pt(r0,a0))} Z`;
+    o+=`<path d="${d}" style="fill:${zvar(r.v)}" data-msym="${r.s}" cursor="pointer"/>`;
+    const [lx,ly]=pt(R+19,i*step);
+    o+=`<text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-size="${n>12?10:11.5}" font-weight="700" style="fill:var(--white)" data-msym="${r.s}">${r.s}</text>`;
+    o+=`<text x="${lx.toFixed(1)}" y="${(ly+11).toFixed(1)}" text-anchor="middle" font-size="${n>12?10:11.5}" font-weight="800" style="fill:${zvar(r.v)}">${rsiR(r.v)}</text>`; });
+  const avg=Math.round(rows.reduce((a,r)=>a+r.v,0)/n);
+  o+=`<circle cx="${c}" cy="${c}" r="${r0-1}" style="fill:var(--ink)"/><text x="${c}" y="${c+5}" text-anchor="middle" font-size="${(r0*.62).toFixed(1)}" font-weight="800" style="fill:var(--white)">${avg}</text></svg>`;
+  return o;
+}
 function renderMap(){
   renderMapTabs();
   if(!mapRows) return;
-  if(!mapRows.length){ if(!mapBusy) $("mapBody").innerHTML=`<div class="empty">${t(st.mapF==="mine"?"mMineEmpty":"mapErr")}</div>`; return; }
-  const cls=v=>v==null?"":v<30?"lo":v>70?"hi":"", txt=v=>v==null?"—":rsiR(v), tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
-  const ok=mapRows.filter(r=>r.d!=null), lo=ok.filter(r=>r.d<30).length, hi=ok.filter(r=>r.d>70).length;
-  $("mapBody").innerHTML=`<div class="msum"><div style="color:var(--blue)">${lo}<small>${t("mBelow")}</small></div><div>${ok.length-lo-hi}<small>${t("mMid")}</small></div><div style="color:var(--orange)">${hi}<small>${t("mAbove")}</small></div></div>
-    <div class="hmap"><div class="h" style="text-align:left">${t("mCoin")}</div><div class="h">${tfl("4h")}</div><div class="h">${tfl("1d")}</div>`+
-    mapRows.map((r,i)=>`<div class="cn" data-msym="${r.s}" style="cursor:pointer">${i+1}. ${r.s}${BOT_ON.includes(r.s)?" 🔔":""} <small>${r.n}</small></div><div class="hc ${cls(r.h)}" style="color:${r.h==null?"var(--muted)":zcol(r.h)}">${txt(r.h)}</div><div class="hc ${cls(r.d)}" style="color:${r.d==null?"var(--muted)":zcol(r.d)}">${txt(r.d)}</div>`).join("")+`</div>`;
+  if(!mapRows.length){ if(!mapBusy){ $("mapBody").innerHTML=`<div class="empty">${t(st.mapF==="mine"?"mMineEmpty":"mapErr")}</div>`; $("roseSvg").innerHTML=""; $("roseLeg").innerHTML=""; } return; }
+  if(!mk&&!renderMap.mkAsked){ renderMap.mkAsked=true; market().then(v=>{ mk=v; renderMap(); }).catch(()=>{}); }
+  const key=st.roseTf==="4h"?"h":"d", val=r=>r[key];
+  const ok=mapRows.filter(r=>val(r)!=null), lo=ok.filter(r=>val(r)<30).length, hi=ok.filter(r=>val(r)>70).length;
+  $("roseSvg").innerHTML=roseSVG(ok.slice(0,12).map(r=>({s:r.s,v:val(r)})),340);
+  $("roseLeg").innerHTML=`<span><i class="dot" style="background:var(--blue)"></i><b>${lo}</b> ${t("rlLow")}</span><span><i class="dot" style="background:var(--rose)"></i><b>${ok.length-lo-hi}</b> ${t("rlMid")}</span><span><i class="dot" style="background:var(--orange)"></i><b>${hi}</b> ${t("rlHigh")}</span>`;
+  $("mapBody").innerHTML=mapRows.map(r=>{ const v=val(r), c=bySym(r.s), on=BOT_ON.includes(r.s);
+    const pr=c&&c.p?`<b>${money(c.p)}</b><small style="color:${(c.ch||0)>=0?"var(--green)":"var(--red)"}">${(c.ch||0)>=0?"▲ +":"▼ "}${Math.abs(c.ch||0).toFixed(2)}%</small>`:"";
+    const th=v==null?`<span style="color:var(--muted)">—</span>`:`<div class="tb"><i style="left:${Math.max(3,Math.min(97,v))}%"></i></div><span style="color:${v<30?"var(--blue)":v>70?"var(--orange)":"var(--white)"}">${rsiR(v)}</span>`;
+    return `<div class="rrow" data-msym="${r.s}"><div class="rn"><b>${r.s}${on?" 🔔":""}</b><small>${r.n||""}</small></div><div class="rp">${pr}</div><div class="rt">${th}</div></div>`; }).join("");
 }
 function drawMapCard(){
   const c=$("card-map"), x=cardBase(c,t(st.mapF==="ai"?"cMapAi":st.mapF==="mine"?"cMapMine":"cMapT"),"rsicard"), W=c.width; if(!mapRows) return;
@@ -1158,7 +1300,8 @@ function hiddenLogo(x,cx,cy,r,scale){
 function paintSky(){
   const c=$("sky"), d=Math.min(window.devicePixelRatio||1,2), W=innerWidth, H=innerHeight; c.width=W*d; c.height=H*d;
   const x=c.getContext("2d"); x.scale(d,d);
-  x.fillStyle="#0b0710"; x.fillRect(0,0,W,H);
+  x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#0b0710"; x.fillRect(0,0,W,H);
+  if(inTg) x.globalAlpha=.6;
   for(const [cx,cy,r,col] of [[W*.85,H*.08,W*.9,"rgba(120,20,80,.28)"],[W*.05,H*.55,W*.8,"rgba(90,14,60,.22)"],[W*.7,H*.95,W*.9,"rgba(100,16,70,.2)"]]){
     const g=x.createRadialGradient(cx,cy,5,cx,cy,r); g.addColorStop(0,col); g.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=g; x.fillRect(0,0,W,H); }
   const R=rng(3); for(let i=0;i<W*H/2500;i++){ x.fillStyle=`rgba(255,${210+R()*40|0},245,${.18+R()*.45})`; x.beginPath(); x.arc(R()*W,R()*H,R()*1.2+.3,0,7); x.fill(); }
@@ -1173,6 +1316,35 @@ function botLink(tag){
   if(AD&&/^app_(rsi|gold|cv|whatif)$/.test(tag||"")) return `${BOT}?start=${tag}_${SRC}`;   // бутон за конкретен екран → и от браузъра води там
   return `${BOT}?start=${AD?"live_"+SRC:tag}`; }
 const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard(),cmp:()=>drawCmpCard()};
+/* v38: Аларми — бърз старт към бота; Инструменти — всичко от приложението */
+const IC={
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ gauge:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>', list:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>',
+ sun:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+ gold:'<path d="M3 18l3-6h6l3 6Z"/><path d="M9 12l3-6h6l3 6"/>', karat:'<path d="M7 5h10l3 5-8 9-8-9Z"/><path d="M4 10h16"/>',
+ star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6Z"/>', swap:'<path d="M5 9h13l-3-3M19 15H6l3 3"/>',
+ whatif:'<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>', cmp:'<path d="M7 4v16M17 4v16M4 8h6M14 15h6"/>',
+ tools:'<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M4 12h16"/>', chev:'<path d="M9 5l7 7-7 7"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'};
+const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const lrow=(icon,title,sub,attr)=>`<a class="lrow" ${attr}><span class="li">${svgI(icon)}</span><span class="lt"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span><span class="chev">${svgI("chev")}</span></a>`;
+function renderAlarms(){
+  const coins=[...new Set(mine.concat(BOT_ON,["BTC","ETH","SOL"]))].filter(x=>!["GOLD","SILVER"].includes(x)).slice(0,12);
+  $("alCoins").innerHTML=coins.map(x=>`<a class="chip" data-link="app_alarm_${x}">${x}</a>`).join("");
+  const on=BOT_ON.length?BOT_ON.map(x=>lrow("gauge",`${x} 🔔`,t("alRsiOn"),`data-msym="${x}"`)).join(""):"";
+  $("alRsiList").innerHTML=on+lrow("plus",t("alRsiAdd"),t("alRsiAddS"),`data-go="rose"`)+lrow("list",t("alRsiManage"),"",`data-link="app_rsi"`);
+  $("alMoreList").innerHTML=lrow("gold",t("alMetal"),t("alMetalS"),`data-link="app_alarm_METALS"`)+lrow("bell",t("alList"),t("alListS"),`data-link="app_alarms"`)
+    +lrow("sun",t("alDigest"),t("alDigestS"),`data-link="app_digest"`);
+}
+function renderTools(){
+  const tile=(icon,label,attr)=>`<a class="tile" ${attr}>${svgI(icon)}<span>${label}</span></a>`;
+  $("toolsBody").innerHTML=`<div class="grp">${t("tgMarket")}</div><div class="tiles">${tile("star",t("tlMine"),'data-go="mine"')}${tile("swap",t("tlCv"),'data-go="cv"')}${tile("gauge",t("tlRsi"),'data-go="rsi"')}</div>
+   <div class="grp">${t("tgCalc")}</div><div class="tiles">${tile("whatif",t("tlWhatif"),'data-go="whatif"')}${tile("cmp",t("tlCmp"),'data-go="whatif"')}${tile("list",t("tlDca"),'data-go="whatif" data-wm="m"')}</div>
+   <div class="grp">${t("tgMetals")}</div><div class="tiles">${tile("gold",t("tlGold"),'data-go="gold"')}${tile("karat",t("tlKarat"),'data-go="gold" data-karat="1"')}${tile("bell",t("tlGoldAl"),'data-link="app_alarm_METALS"')}</div>
+   <div class="grp">${t("tgBot")}</div><div class="lrows">${lrow("tools",t("tlBot"),t("tlBotS"),'data-link="app_tools"')}</div>`
+   +(inTg?`<div class="grp">${t("tgSet")}</div><div class="row">${[["en","English"],["bg","Български"]].map(([k,l])=>`<button class="chip ${st.lang===k?"on":""}" data-l="${k}">${l}</button>`).join("")}${[["usd","$ USD"],["eur","€ EUR"]].map(([k,l])=>`<button class="chip ${st.cur===k?"on":""}" data-c="${k}">${l}</button>`).join("")}</div>`:"");
+}
 function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&c.style.display==="block") try{ CARD_DRAW[k](); }catch(e){} } }
 function render(){
   document.documentElement.lang=st.lang;
@@ -1181,7 +1353,9 @@ function render(){
   document.querySelectorAll("[data-ad]").forEach(a=>a.href=botLink("live"));
   document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===st.lang));
   document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===st.cur));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===st.tab));
+  const par=SUBS[st.tab]||st.tab; document.body.classList.toggle("sub",!!SUBS[st.tab]);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===par));
+  renderAlarms(); renderTools();
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+st.tab));
   { const ra=$("rsiAlert"), on=BOT_ON.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;   // v37: всяка монета
     ra.textContent=on?t("rsiAlertOn")(st.rsiSym):t("rsiAlert")(st.rsiSym,fl); ra.classList.remove("off");
@@ -1204,23 +1378,38 @@ function render(){
   $("tgbar").style.display=inTg?"none":"block";
   refreshCards();
 }
-function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab);
+function tgButtons(){
+  if(!inTg) return;
+  try{ if(SUBS[st.tab]) tg.BackButton.show(); else tg.BackButton.hide(); }catch(e){}
+  try{ const mb=tg.MainButton; if(st.tab==="rsi"){ const on=BOT_ON.includes(st.rsiSym), fl=st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf;
+      mb.setParams({text:on?t("rsiAlertOnShort")(st.rsiSym):t("rsiAlertShort")(st.rsiSym),color:getComputedStyle(document.body).getPropertyValue("--rose").trim()||"#e0457b",text_color:"#ffffff",is_visible:true}); }
+    else mb.hide(); }catch(e){}
+}
+if(inTg){ try{ tg.BackButton.onClick(()=>show(SUBS[st.tab]||"rose")); }catch(e){}
+  try{ if(tg.SettingsButton){ tg.SettingsButton.show(); tg.SettingsButton.onClick(()=>show("tools")); } }catch(e){}
+  try{ tg.MainButton.onClick(()=>{ gc("cta/rsi-alert-main"); tg.openTelegramLink(botLink(`app_rsion_${st.rsiSym}_${st.rsiTf}`)); setTimeout(()=>tg.close(),400); }); }catch(e){} }
+function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab); tgButtons();
   if(tab==="mine") loadMine();
-  if(tab==="rsi"){ loadRsi(); if(!AD||document.body.classList.contains("more")) loadMap(); } if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
+  if(tab==="rsi") loadRsi();
+  if(tab==="rose") loadMap(); if(tab==="gold"){ loadMetals(); loadSpot(); } if(tab==="cv") loadPx();
   if(AD&&document.body.dataset.ready){ const n=document.querySelector("nav"); window.scrollTo({top:Math.max(0,n.offsetTop-4)}); } else window.scrollTo({top:0}); }
 document.addEventListener("click",e=>{
   const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L.startsWith("app_alarm_")?"alarm-"+L.slice(10):L.startsWith("app_dcar_")?"dca-remind":L)); }
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
-  const ms=e.target.closest("[data-msym]");     // v34: монета от RSI картата → на циферблата
-  if(ms){ st.rsiSym=ms.dataset.msym; st.rsiTf="1d"; save(); render(); loadRsi(); haptic(); gc("rsi-map-pick");
-    const g=$("gauge"); if(g) window.scrollTo({top:Math.max(0,g.getBoundingClientRect().top+scrollY-170),behavior:"smooth"}); return; }
+  const ms=e.target.closest("[data-msym]");     // v38: монета от розата → екранът на монетата
+  if(ms){ st.rsiSym=ms.getAttribute("data-msym"); st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
+  const go=e.target.closest("[data-go]");
+  if(go){ const d=go.dataset; if(d.wm){ st.wiMode=d.wm; const am=$("amount"); if(am&&(!(parseFloat(am.value)>0)||parseFloat(am.value)>=1000)) am.value=100; } show(d.go);
+    if(d.karat){ const g=$("grams"); if(g) setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"center"}),80); } return; }
+  if(e.target.closest("[data-back]")){ show(SUBS[st.tab]||"rose"); return; }
+  const rtf=e.target.closest("[data-rtf]"); if(rtf){ st.roseTf=rtf.dataset.rtf; save(); renderMap(); haptic(); return; }
   const b=e.target.closest("button,[data-pick]"); if(!b) return; const d=b.dataset;
   if(d.tab) show(d.tab);
   else if(d.l){ st.lang=d.l; save(); render(); }
   else if(d.c){ st.cur=d.c; last=null; $("res").style.display="none"; save(); render(); if(st.tab==="gold") renderMetals(); if(st.tab==="mine") loadMine(); }
   else if(d.mf){ st.mapF=d.mf; save(); renderMapTabs(); loadMap(); haptic(); }
-  else if(d.rs){ st.rsiSym=d.rs; save(); render(); loadRsi(); haptic(); }
-  else if(d.rt){ st.rsiTf=d.rt; save(); render(); loadRsi(); haptic(); }
+  else if(d.rs){ st.rsiSym=d.rs; save(); render(); loadRsi(); haptic(); tgButtons(); }
+  else if(d.rt){ st.rsiTf=d.rt; save(); render(); loadRsi(); haptic(); tgButtons(); }
   else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); }
   else if(d.mt){ st.metal=d.mt; save(); render(); }
   else if(d.k){ st.karat=d.k; save(); render(); }
