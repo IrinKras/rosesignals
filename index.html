@@ -614,7 +614,7 @@ const COINS=[["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","rippl
 /* v36d: златото и среброто в „Ами ако“ идват от PAXG / KAG (1 токен = 1 тройунция) */
 const WI_CB={GOLD:"PAXG",SILVER:"KAG"}, WI_BOT={GOLD:"PAXG",SILVER:"KAG"};
 const WI_EXTRA={};   // v36e: всяка монета от топ 250 — символ → CoinGecko id
-function idOf(sym){ const c=COINS.find(x=>x[0]===sym); if(c) return c[1]; if(WI_EXTRA[sym]) return WI_EXTRA[sym]; const m=bySym(sym); return m?m.id:null; }
+function idOf(sym){ const c=COINS.find(x=>x[0]===sym); if(c) return c[1]; if(WI_EXTRA[sym]) return WI_EXTRA[sym]; const m=bySym(sym); return m?m.id:(EXTRA_IDS[sym]||null); }
 async function idOfAsync(sym){ let id=idOf(sym); if(id) return id; try{ mk=mk||await market(); }catch(e){} id=idOf(sym); if(id) WI_EXTRA[sym]=id; return id; }
 function wiSuggest(inpId,boxId,attr,skip){ const q=($(inpId).value||"").trim().toUpperCase(); const box=$(boxId);
   if(!q){ box.innerHTML=""; return; }
@@ -828,6 +828,7 @@ function renderMap(){
   if(!mapRows) return;
   if(!mapRows.length){ if(!mapBusy){ $("mapBody").innerHTML=`<div class="empty">${t(st.mapF==="mine"?"mMineEmpty":"mapErr")}</div>`; $("roseSvg").innerHTML=""; $("roseLeg").innerHTML=""; } return; }
   if(!mk&&!renderMap.mkAsked){ renderMap.mkAsked=true; market().then(v=>{ mk=v; renderMap(); }).catch(()=>{}); }
+  if(mk&&mapRows.some(r=>!bySym(r.s)&&EXTRA_IDS[r.s]&&!(mkX.cur===st.cur&&mkX.tried.has(r.s)))) addMissing(mapRows.map(r=>r.s)).then(ok=>{ if(ok){ mapRows.forEach(r=>{ if(!r.n){ const c=bySym(r.s); if(c) r.n=c.n; } }); renderMap(); } });
   const key=st.roseTf==="4h"?"h":"d", val=r=>r[key];
   const ok=mapRows.filter(r=>val(r)!=null), lo=ok.filter(r=>val(r)<30).length, hi=ok.filter(r=>val(r)>70).length;
   $("roseSvg").innerHTML=roseSVG(ok.slice(0,12).map(r=>({s:r.s,v:val(r)})),340);
@@ -839,9 +840,11 @@ function renderMap(){
 }
 function drawMapCard(){
   const c=$("card-map"), x=cardBase(c,t(st.mapF==="ai"?"cMapAi":st.mapF==="mine"?"cMapMine":"cMapT"),"rsicard"), W=c.width; if(!mapRows) return;
-  const rows=mapRows.filter(r=>r.d!=null), lo=rows.filter(r=>r.d<30).length, hi=rows.filter(r=>r.d>70).length;
+  /* v38c: картинката следва избора 4ч / 1 ден в розата */
+  const k=st.roseTf==="4h"?"h":"d", tfl=st.roseTf==="4h"?(st.lang==="bg"?"4ч":"4h"):(st.lang==="bg"?"1д":"1d"), fix=s=>s.replace(/\((1d|1д)\)/,"("+tfl+")");
+  const rows=mapRows.filter(r=>r[k]!=null).map(r=>({s:r.s,d:r[k]})), lo=rows.filter(r=>r.d<30).length, hi=rows.filter(r=>r.d>70).length;
   x.font="700 30px Montserrat"; x.fillStyle="#a796ab";
-  const sum=`${t("mBelow")}: ${lo}   ·   ${t("mAbove")}: ${hi}`; x.fillText(sum,70,360);
+  const sum=`${fix(t("mBelow"))}: ${lo}   ·   ${fix(t("mAbove"))}: ${hi}`; x.fillText(sum,70,360);
   const colW=(W-140-40)/2, rowH=52, top=388;
   rows.slice(0,20).forEach((r,i)=>{ const col=i<10?0:1, row=i%10, X=70+col*(colW+40), Y=top+row*rowH;
     x.fillStyle="#f6f2f6"; x.font="800 32px Montserrat"; x.fillText(`${i+1}. ${r.s}`,X,Y+30);
@@ -1101,7 +1104,24 @@ async function sparks(ids){   // 7-дневна графика само за м�
 }
 let sp={};
 let mk=null, mineRsi={};
-function bySym(s){ return mk&&mk.find(c=>c.s===s); }
+/* v38b: монети извън топ 250 (IO, AIOZ…) — цена по CoinGecko id */
+const EXTRA_IDS={TAO:"bittensor",NEAR:"near",RENDER:"render-token",FET:"fetch-ai",ICP:"internet-computer",VIRTUAL:"virtual-protocol",WLD:"worldcoin-wld",GRT:"the-graph",AR:"arweave",IO:"io-net",AIOZ:"aioz-network",AKT:"akash-network"};
+let mkX={cur:"",rows:[],tried:new Set()}, mkXBusy=false;
+function bySym(s){ return (mk&&mk.find(c=>c.s===s))||(mkX.cur===st.cur?mkX.rows.find(c=>c.s===s):null)||null; }
+async function addMissing(syms){
+  if(!mk||mkXBusy) return false;
+  if(mkX.cur!==st.cur) mkX={cur:st.cur,rows:[],tried:new Set()};
+  const miss=[...new Set(syms)].filter(x=>!bySym(x)&&EXTRA_IDS[x]&&!mkX.tried.has(x)); if(!miss.length) return false;
+  miss.forEach(x=>mkX.tried.add(x));   // всяка монета се пита само веднъж на валута — без безкраен цикъл
+  mkXBusy=true;
+  try{
+    const ids=miss.map(x=>EXTRA_IDS[x]), cur=st.cur;
+    const rows=await cached("mkx_"+cur+"_"+ids.slice().sort().join(","),5*60e3,()=>fetchJSON(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur}&ids=${ids.join(",")}&sparkline=false`));
+    if(cur!==st.cur) return false;
+    for(const c of rows){ const sym=miss.find(x=>EXTRA_IDS[x]===c.id); if(sym&&!mkX.rows.find(r=>r.s===sym)) mkX.rows.push({id:c.id,s:sym,n:c.name,img:c.image,p:c.current_price,ch:c.price_change_percentage_24h}); }
+    return true;
+  }catch(e){ return false; } finally{ mkXBusy=false; }
+}
 const NO_SUGG=new Set(["USDT","USDC","DAI","USDE","FDUSD","USDS","PYUSD","TUSD","USD1","USDD","USDG","RLUSD","BUIDL","USDTB","USD0","FRAX","GHO","LUSD","CRVUSD","EURC","EURS","WBTC","WETH","STETH","WSTETH","WEETH","CBBTC","RETH","METH","JITOSOL","MSOL","BSOL","LBTC","SOLVBTC","CLBTC","BTCB","WBNB","WTRX","WEETH","EZETH","RSETH","SUSDE","SUSDS","XAUT","PAXG"]);
 const goodSugg=c=>/^[A-Z0-9]{2,7}$/.test(c.s)&&!NO_SUGG.has(c.s)&&!/wrapped|staked|bridged|usd|dollar|stable/i.test(c.n);
 function spark(pts){ if(!pts||pts.length<2) return "";
@@ -1402,7 +1422,7 @@ document.addEventListener("click",e=>{
   if(go){ const d=go.dataset; if(d.wm){ st.wiMode=d.wm; const am=$("amount"); if(am&&(!(parseFloat(am.value)>0)||parseFloat(am.value)>=1000)) am.value=100; } show(d.go);
     if(d.karat){ const g=$("grams"); if(g) setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"center"}),80); } return; }
   if(e.target.closest("[data-back]")){ show(SUBS[st.tab]||"rose"); return; }
-  const rtf=e.target.closest("[data-rtf]"); if(rtf){ st.roseTf=rtf.dataset.rtf; save(); renderMap(); haptic(); return; }
+  const rtf=e.target.closest("[data-rtf]"); if(rtf){ st.roseTf=rtf.dataset.rtf; save(); renderMap(); refreshCards(); haptic(); return; }
   const b=e.target.closest("button,[data-pick]"); if(!b) return; const d=b.dataset;
   if(d.tab) show(d.tab);
   else if(d.l){ st.lang=d.l; save(); render(); }
