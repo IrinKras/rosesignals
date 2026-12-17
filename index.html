@@ -142,8 +142,13 @@
   .feats li small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
   .alsoH{font-size:18px;font-weight:800;margin:22px 0 4px}
   .costq{border-top:1px solid var(--line);padding:14px 0 4px;font-size:14px;line-height:1.45;color:var(--muted);font-weight:500}
-  .guidelink{display:block;margin:6px 0 4px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--white);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
-  .guidelink:after{content:" ›";color:var(--rose2);font-weight:800}
+  .guidebtn{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 14px;border:1.5px solid var(--gold);border-radius:16px;background:#f0c45c14;color:var(--white);text-decoration:none}
+  .guidebtn svg{flex:0 0 26px;width:26px;height:26px;color:var(--gold)}
+  .guidebtn span{flex:1;line-height:1.3}
+  .guidebtn b{display:block;font-size:15.5px;font-weight:800;color:var(--gold)}
+  .guidebtn small{display:block;font-size:13px;font-weight:500;color:#e6dbe8;margin-top:2px}
+  .guidebtn i{font-style:normal;font-size:24px;font-weight:700;color:var(--gold)}
+  .guidebtn:active{transform:scale(.98)}
   .costq b{display:block;color:var(--white);font-size:15px;font-weight:800;margin-bottom:3px}
   .msg{background:#17202b;border:1px solid #2a3646;border-radius:18px;padding:14px 15px 10px;font-size:14.5px;line-height:1.5;font-weight:500;color:#e8eef5}
   .msg .from{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#7cc4ff;margin-bottom:6px}
@@ -282,6 +287,7 @@
     <div class="top"><span class="pill" data-t="adPill">FREE CRYPTO TOOLS</span><span class="live"><i></i><span data-t="adLive">Live 24/7</span></span></div>
     <h2 data-th="adH"></h2>
     <p class="lead" data-th="adLead"></p>
+    <a class="guidebtn" id="guideLink" href="guide.html" onclick="gc('guide-from-landing')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/></svg><span><b data-t="adGuideH">New to RSI? Start here</b><small data-t="adGuideS">Short guide: what under 30 and over 70 really mean</small></span><i aria-hidden="true">›</i></a>
     <a class="bigcta" id="heroCta" data-ad="1" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg><span data-t="adCta">Open the free bot</span></a>
     <div class="ticks"><span data-t="adT1">100% free</span><span data-t="adT2">Opens in Telegram</span><span data-t="adT3">Leave anytime</span></div>
     <div class="msg"><div class="from"><img src="logo.png?v=36" alt="">Rose Signals • Crypto Tools</div><div data-th="adMsg"></div><div class="tm">08:00</div></div>
@@ -294,7 +300,6 @@
       <li><i>💬</i><span data-th="adF4"></span></li>
     </ul>
     <div class="costq"><b data-t="adCostQ">What does it cost?</b><span data-t="adCostA">Nothing. If paid extras ever come, everything on this page stays free.</span></div>
-    <a class="guidelink" id="guideLink" href="guide.html" onclick="gc('guide-from-landing')" data-t="adGuide">New to RSI? Read the guide</a>
     <div class="tryit" data-t="adTry">Live right now · try it</div>
   </div>
 
@@ -494,7 +499,7 @@ const T={
   alMetal:"Gold & silver alarm",alMetalS:"Gold, silver, platinum, palladium",alList:"My alarms",alListS:"See and delete them in the bot",alDigest:"Morning overview",alDigestS:"Time and on/off",
   toolsH:"Tools",tgMarket:"Market",tgCalc:"Calculators",tgMetals:"Metals",tgBot:"In the bot",tgSet:"Language and currency",tlMine:"My coins",tlCv:"Converter",tlRsi:"RSI gauge",
   tlWhatif:"What if?",tlCmp:"Compare coins",tlDca:"DCA plan",tlGold:"Gold & silver",tlKarat:"Karat calculator",tlGoldAl:"Gold alarm",
-  tlBot:"More tools in the bot",tlBotS:"Portfolio, journal, risk calculator, lessons…",
+  tlBot:"More tools in the bot",tlBotS:"Portfolio, journal, risk calculator, lessons…",tlGuide:"Guide: RSI and everything in the bot",tlGuideS:"What under 30 and over 70 really mean",
   rsiAlertShort:c=>`🔔 Message me about ${c} at 30 / 70`,rsiAlertOnShort:c=>`🔔 Already on for ${c} · my RSI coins`,
   tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
   rsiH:"RSI right now",rsiSub:"How hard the price moved over the last 14 candles, on a 0–100 scale.",
@@ -538,7 +543,7 @@ const T={
   adPill:"Free RSI alerts in Telegram",adLive:"Live 24/7",
   adH:"Know when your coins run hot or cold.",
   adLead:"A free Telegram bot that messages you when a coin's RSI drops below 30 or climbs above 70. Closed candles only. <strong>No trading signals.</strong>",
-  adCta:"Open the bot in Telegram",adT1:"100% free",adT2:"No sign-up",adT3:"No wallet connection",adAlso:"Also in the bot",adCostQ:"What does it cost?",adCostA:"Nothing. If paid extras ever come, everything on this page stays free.",adGuide:"New to RSI? Read the guide: what under 30 and over 70 really mean",
+  adCta:"Open the bot in Telegram",adT1:"100% free",adT2:"No sign-up",adT3:"No wallet connection",adAlso:"Also in the bot",adCostQ:"What does it cost?",adCostA:"Nothing. If paid extras ever come, everything on this page stays free.",adGuideH:"New to RSI? Start here",adGuideS:"Short guide: what under 30 and over 70 really mean",
   adF1:"Price alarms<small>A message when BTC hits 60,000 or drops 10%.</small>",adF2:"Morning overview<small>Your coins in one message, at your local morning.</small>",
   adF3:"What if you had bought?<small>Any coin, any amount, any date. Or every month.</small>",adF4:"Prices in any chat<small>Type @RoseSignalsBG_bot BTC in a group or a DM.</small>",
   adMsg:"📉 <b>SOL · RSI on 1d: 28.4</b><br>Entered the zone below 30 (textbook “oversold”).<br>Price: 56.32 $<br><br>🔒 <em>On a closed 1d candle: this value won't change.</em><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
@@ -555,7 +560,7 @@ const T={
   alMetal:"Аларма за злато и сребро",alMetalS:"Злато, сребро, платина, паладий",alList:"Моите аларми",alListS:"Виж и изтрий ги в бота",alDigest:"Сутрешен преглед",alDigestS:"Час и вкл./изкл.",
   toolsH:"Инструменти",tgMarket:"Пазар",tgCalc:"Калкулатори",tgMetals:"Метали",tgBot:"В бота",tgSet:"Език и валута",tlMine:"Моите монети",tlCv:"Конвертор",tlRsi:"RSI уред",
   tlWhatif:"Ами ако?",tlCmp:"Сравни монети",tlDca:"DCA план",tlGold:"Злато и сребро",tlKarat:"Калкулатор за карати",tlGoldAl:"Аларма за злато",
-  tlBot:"Още инструменти в бота",tlBotS:"Портфейл, дневник, риск калкулатор, уроци…",
+  tlBot:"Още инструменти в бота",tlBotS:"Портфейл, дневник, риск калкулатор, уроци…",tlGuide:"Ръководство: RSI и всичко в бота",tlGuideS:"Какво наистина значат под 30 и над 70",
   rsiAlertShort:c=>`🔔 Пиши ми за ${c} при 30 / 70`,rsiAlertOnShort:c=>`🔔 Вече ти пишем за ${c} · моите RSI монети`,
   tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
   rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
@@ -599,7 +604,7 @@ const T={
   adPill:"Безплатни RSI известия в Telegram",adLive:"На живо 24/7",
   adH:"Разбери кога монета е паднала или скочила твърде бързо.",
   adLead:"Безплатен Telegram бот, който ти пише, когато RSI на монета падне под 30 или се качи над 70. Само затворени свещи. <strong>Без сигнали за търговия.</strong>",
-  adCta:"Отвори бота в Telegram",adT1:"100% безплатно",adT2:"Без регистрация",adT3:"Без връзка с портфейл",adAlso:"Още в бота",adCostQ:"Колко струва?",adCostA:"Нищо. Ако някога има платени екстри, всичко на тази страница остава безплатно.",adGuide:"Нов си в RSI? Прочети ръководството: какво наистина значат под 30 и над 70",
+  adCta:"Отвори бота в Telegram",adT1:"100% безплатно",adT2:"Без регистрация",adT3:"Без връзка с портфейл",adAlso:"Още в бота",adCostQ:"Колко струва?",adCostA:"Нищо. Ако някога има платени екстри, всичко на тази страница остава безплатно.",adGuideH:"Нов си в RSI? Започни оттук",adGuideS:"Кратко ръководство: какво наистина значат под 30 и над 70",
   adF1:"Ценови аларми<small>Съобщение, когато BTC стигне 60 000 или падне с 10%.</small>",adF2:"Сутрешен преглед<small>Твоите монети в едно съобщение, сутрин по твоето време.</small>",
   adF3:"Ами ако беше купил?<small>Всяка монета, сума и дата. Или всеки месец.</small>",adF4:"Цени във всеки чат<small>Напиши @RoseSignalsBG_bot BTC в група или в личен чат.</small>",
   adMsg:"📉 <b>SOL · RSI на 1д: 28.4</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br>Цена: 56.32 $<br><br>🔒 <em>На затворена дневна свещ: тази стойност няма да се промени.</em><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
@@ -1357,6 +1362,7 @@ function botLink(tag){
 const CARD_DRAW={rsi:()=>drawRsiCard(),gold:()=>drawGoldCard(),whatif:()=>drawWhatifCard(),map:()=>drawMapCard(),cmp:()=>drawCmpCard()};
 /* v38: Аларми — бърз старт към бота; Инструменти — всичко от приложението */
 const IC={
+  book:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  gauge:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>', list:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>',
@@ -1381,7 +1387,7 @@ function renderTools(){
   $("toolsBody").innerHTML=`<div class="grp">${t("tgMarket")}</div><div class="tiles">${tile("star",t("tlMine"),'data-go="mine"')}${tile("swap",t("tlCv"),'data-go="cv"')}${tile("gauge",t("tlRsi"),'data-go="rsi"')}</div>
    <div class="grp">${t("tgCalc")}</div><div class="tiles">${tile("whatif",t("tlWhatif"),'data-go="whatif"')}${tile("cmp",t("tlCmp"),'data-go="whatif"')}${tile("list",t("tlDca"),'data-go="whatif" data-wm="m"')}</div>
    <div class="grp">${t("tgMetals")}</div><div class="tiles">${tile("gold",t("tlGold"),'data-go="gold"')}${tile("karat",t("tlKarat"),'data-go="gold" data-karat="1"')}${tile("bell",t("tlGoldAl"),'data-link="app_alarm_METALS"')}</div>
-   <div class="grp">${t("tgBot")}</div><div class="lrows">${lrow("tools",t("tlBot"),t("tlBotS"),'data-link="app_tools"')}</div>`
+   <div class="grp">${t("tgBot")}</div><div class="lrows">${lrow("tools",t("tlBot"),t("tlBotS"),'data-link="app_tools"')}${lrow("book",t("tlGuide"),t("tlGuideS"),'data-guide="1" href="guide.html"')}</div>`
    +(inTg?`<div class="grp">${t("tgSet")}</div><div class="row">${[["en","English"],["bg","Български"]].map(([k,l])=>`<button class="chip ${st.lang===k?"on":""}" data-l="${k}">${l}</button>`).join("")}${[["usd","$ USD"],["eur","€ EUR"]].map(([k,l])=>`<button class="chip ${st.cur===k?"on":""}" data-c="${k}">${l}</button>`).join("")}</div>`:"");
 }
 function refreshCards(){ for(const k in CARD_DRAW){ const c=$("card-"+k); if(c&&c.style.display==="block") try{ CARD_DRAW[k](); }catch(e){} } }
@@ -1436,6 +1442,9 @@ function show(tab){ st.tab=tab; save(); render(); haptic(); gc("tab/"+tab); tgBu
 document.addEventListener("click",e=>{
   const a0=e.target.closest("a[data-link],a[data-ad]"); if(a0) { const L=a0.dataset.link||"ad"; gc("cta/"+(L.startsWith("app_mine")?"app_mine":L.startsWith("app_rsion")?"rsi-alert-"+L.slice(10):L.startsWith("app_alarm_")?"alarm-"+L.slice(10):L.startsWith("app_dcar_")?"dca-remind":L)); }
   const a=e.target.closest("a[data-link]"); if(a&&inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); return; }
+  const gd=e.target.closest("[data-guide]");    // v38.3: ръководството — в Telegram се отваря в браузъра
+  if(gd){ e.preventDefault(); gc("guide-from-app"); const u=new URL("guide.html",location.href); if(st.lang==="bg") u.searchParams.set("lang","bg"); u.searchParams.set("s",inTg?"app":"live");
+    if(inTg){ try{ tg.openLink(u.href); }catch(_){ location.href=u.href; } } else location.href=u.href; return; }
   const ms=e.target.closest("[data-msym]");     // v38: монета от розата → екранът на монетата
   if(ms){ st.rsiSym=ms.getAttribute("data-msym"); st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
   const go=e.target.closest("[data-go]");

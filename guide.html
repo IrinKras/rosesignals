@@ -503,6 +503,8 @@ function gc(p){ if(GC_OFF) return; const ev={path:p,title:p,event:true};
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-gc]"); if(a) gc(a.dataset.gc); });
 
 setLang(lang,false); gc("guide-"+lang);
+{ const src=(qs.get("s")||"").replace(/[^a-z]/g,"").slice(0,12); if(src) gc("guide-from-"+src); }
+if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(),60); }
 </script>
 </body>
 </html>
