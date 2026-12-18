@@ -142,6 +142,7 @@
   .feats li small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
   .alsoH{font-size:18px;font-weight:800;margin:22px 0 4px}
   .costq{border-top:1px solid var(--line);padding:14px 0 4px;font-size:14px;line-height:1.45;color:var(--muted);font-weight:500}
+  .wiMetalNote{line-height:1.5;margin-top:2px} .wiMetalNote a{color:var(--rose2);font-weight:600}
   .guidebtn{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 14px;border:1.5px solid var(--gold);border-radius:16px;background:#f0c45c14;color:var(--white);text-decoration:none}
   .guidebtn svg{flex:0 0 26px;width:26px;height:26px;color:var(--gold)}
   .guidebtn span{flex:1;line-height:1.3}
@@ -550,7 +551,7 @@ const T={
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
   tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"✏️ Edit",done:"✅ Done",
   mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",sinceL:(d,p,f)=>`📌 Since you added it ${d} at ${f}: ${p}`,sinceD:n=>n<1?"today":`${n} ${n===1?"day":"days"} ago`,
-  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,
+  minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,wiMetalNo:(m)=>`${m}: there is no free price history for “What if” yet.`,wiMetalToday:"Price today",wiMetalAlarm:"Alarm in the bot",
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
  bg:{tRose:"Роза",tAlarms:"Аларми",tTools:"Инструменти",back:"Назад",roseH:"Твоята роза",roseHint:"Всяко листенце е монета. Дълго листенце = цената се качи бързо. Докосни монета за подробности.",
@@ -611,7 +612,7 @@ const T={
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
   tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"✏️ Редактирай",done:"✅ Готово",
   mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",sinceL:(d,p,f)=>`📌 Добавена ${d} при ${f}: ${p}`,sinceD:n=>n<1?"днес":`преди ${n} ${n===1?"ден":"дни"}`,
-  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineOld:(m)=>`⏳ Цени отпреди ${m} мин — скоро ще се обновят`,mineWait:"⏳ Източникът на цени е зает. Пробвам пак след минута…",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,
+  minePh:"Добави монета: BTC, PEPE…",mineMax:"До 12 монети.",mineOld:(m)=>`⏳ Цени отпреди ${m} мин — скоро ще се обновят`,mineWait:"⏳ Източникът на цени е зает. Пробвам пак след минута…",mineType:"✍️ Първо напиши монета (напр. PEPE) или натисни предложение отдолу.",mineNo:(x)=>`${x} не е в топ 250 монети.`,wiMetalNo:(m)=>`${m}: все още няма безплатна история на цената за „Ами ако“.`,wiMetalToday:"Цена днес",wiMetalAlarm:"Аларма в бота",
   syncTg:"☁️ Пази се в Telegram — на всяко устройство",syncLocal:"Пази се на това устройство",
   mineCta:"🔔 Аларми за тези монети в бота",homeBtn:"📲 Добави на началния екран",homeAdded:"✅ На началния ти екран",rsiNA:"RSI —"}
 };
@@ -624,8 +625,16 @@ const WI_CB={GOLD:"PAXG",SILVER:"KAG"}, WI_BOT={GOLD:"PAXG",SILVER:"KAG"};
 const WI_EXTRA={};   // v36e: всяка монета от топ 250 — символ → CoinGecko id
 function idOf(sym){ const c=COINS.find(x=>x[0]===sym); if(c) return c[1]; if(WI_EXTRA[sym]) return WI_EXTRA[sym]; const m=bySym(sym); return m?m.id:(EXTRA_IDS[sym]||null); }
 async function idOfAsync(sym){ let id=idOf(sym); if(id) return id; try{ mk=mk||await market(); }catch(e){} id=idOf(sym); if(id) WI_EXTRA[sym]=id; return id; }
+/* v38.4: метали по име (EN/BG) — злато и сребро се избират, за платина и паладий има подсказка */
+const METAL_Q=[["GOLD",["GOLD","ЗЛАТО","PAXG","XAU"]],["SILVER",["SILVER","СРЕБРО","KAG","XAG"]],["pt",["PLATINUM","ПЛАТИНА","XPT"]],["pd",["PALLADIUM","ПАЛАДИЙ","XPD"]]];
+function metalSugg(q,attr,skip){ if(q.length<2) return "";
+  let h=""; for(const [k,keys] of METAL_Q){ if(!keys.some(x=>x.startsWith(q))) continue;
+    if(k==="GOLD"||k==="SILVER"){ if(k!==skip) h+=`<button class="chip sm" data-${attr}="${k}" data-wid="${k==="GOLD"?"pax-gold":"kinesis-silver"}">${wiChip(k)}</button>`; }
+    else h+=`<div class="small wiMetalNote">${t("wiMetalNo")(t(k==="pt"?"platinum":"palladium"))} <a href="#" data-go="gold">${t("wiMetalToday")}</a> · <a href="${botLink("app_alarm_METALS")}" data-link="app_alarm_METALS">${t("wiMetalAlarm")}</a></div>`; }
+  return h; }
 function wiSuggest(inpId,boxId,attr,skip){ const q=($(inpId).value||"").trim().toUpperCase(); const box=$(boxId);
   if(!q){ box.innerHTML=""; return; }
+  const ms=metalSugg(q,attr,skip); if(ms){ box.innerHTML=ms; return; }
   const go=()=>{ const pool=(mk||[]).filter(c=>c.s!==skip&&goodSugg(c)&&(c.s.startsWith(q)||c.n.toUpperCase().startsWith(q))).slice(0,8);
     box.innerHTML=pool.length?pool.map(c=>`<button class="chip sm" data-${attr}="${c.s}" data-wid="${c.id}">${c.s}</button>`).join(""):`<div class="small">${t("mineNo")(q)}</div>`; };
   if(mk) go(); else { box.innerHTML=`<div class="small">${t("loading")}</div>`; market().then(v=>{mk=v;go();}).catch(()=>{box.innerHTML=`<div class="small">${t("mineWait")}</div>`;}); } }
@@ -929,7 +938,7 @@ async function cbHist(sym,days){ sym=WI_CB[sym]||sym;
 async function getHist(sym,days){
   const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`wi_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
-    try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
+    try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${Math.min(365,days+2)}&interval=daily`);
       const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
       for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(th[0]-target)) th=x; } return {then:th[1],now:p[p.length-1][1],day:th[0]};
     }catch(e){ const r=await cbHist(sym,days); return {then:r.then,now:r.now,day:+r.day}; }
@@ -944,7 +953,7 @@ async function cbSeriesProd(prod,days){
 async function getSeries(sym,days){   // дневни цени за DCA: CoinGecko → Coinbase (в евро или $ × курс)
   const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`ser_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
-    try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${days+2}&interval=daily`);
+    try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${Math.min(365,days+2)}&interval=daily`);
       if(!j.prices||j.prices.length<3) throw new Error("empty"); return j.prices; }
     catch(e){ const C=st.cur.toUpperCase(); sym=WI_CB[sym]||sym;
       try{ return await cbSeriesProd(`${sym}-${C}`,days); }catch(e2){ if(C==="USD") throw e2; }
@@ -1448,7 +1457,7 @@ document.addEventListener("click",e=>{
   const ms=e.target.closest("[data-msym]");     // v38: монета от розата → екранът на монетата
   if(ms){ st.rsiSym=ms.getAttribute("data-msym"); st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
   const go=e.target.closest("[data-go]");
-  if(go){ const d=go.dataset; if(d.wm){ st.wiMode=d.wm; const am=$("amount"); if(am&&(!(parseFloat(am.value)>0)||parseFloat(am.value)>=1000)) am.value=100; } show(d.go);
+  if(go){ e.preventDefault(); const d=go.dataset; if(d.wm){ st.wiMode=d.wm; const am=$("amount"); if(am&&(!(parseFloat(am.value)>0)||parseFloat(am.value)>=1000)) am.value=100; } show(d.go);
     if(d.karat){ const g=$("grams"); if(g) setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"center"}),80); } return; }
   if(e.target.closest("[data-back]")){ show(SUBS[st.tab]||"rose"); return; }
   const rtf=e.target.closest("[data-rtf]"); if(rtf){ st.roseTf=rtf.dataset.rtf; save(); renderMap(); refreshCards(); haptic(); return; }
