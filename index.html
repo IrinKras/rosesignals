@@ -373,7 +373,7 @@
       <div class="ind" data-t="rsiInd">RSI shows how strong the recent move was — it doesn&#39;t predict the next one.</div>
     </div>
     <div class="panel">
-      <div class="lbl" data-t="allRsi">BTC · ETH · SOL</div>
+      <div class="lbl" data-t="allRsi">4h and 1 day side by side</div>
       <div class="grid6" id="grid6"></div>
       <button class="ghost" data-share="rsi" data-t="shareImg" style="margin-top:12px">📸 Share as image</button>
       <canvas class="card" id="card-rsi" width="1080" height="1350"></canvas>
@@ -504,7 +504,7 @@ const T={
   rsiAlertShort:c=>`🔔 Message me about ${c} at 30 / 70`,rsiAlertOnShort:c=>`🔔 Already on for ${c} · my RSI coins`,
   tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
   rsiH:"RSI right now",rsiSub:"How hard the price moved over the last 14 candles, on a 0–100 scale.",
-  lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"BTC · ETH · SOL",
+  lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"4h and 1 day side by side",
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
   hBelow:"below 30",hAbove:"above 70",hLow:"lowest",hHigh:"highest",
   mapH:"RSI map",moreBtn:"▾ More: RSI history and the RSI map (top 20 · AI · mine)",mapSub:"Daily and 4-hour RSI. Tap a coin to see it on the gauge.",
@@ -565,7 +565,7 @@ const T={
   rsiAlertShort:c=>`🔔 Пиши ми за ${c} при 30 / 70`,rsiAlertOnShort:c=>`🔔 Вече ти пишем за ${c} · моите RSI монети`,
   tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
   rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
-  lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"BTC · ETH · SOL",
+  lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"4ч и 1 ден едно до друго",
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
   hBelow:"под 30",hAbove:"над 70",hLow:"най-нисък",hHigh:"най-висок",
   mapH:"RSI карта",moreBtn:"▾ Още: RSI история и RSI карта (топ 20 · AI · моите)",mapSub:"Дневен и 4-часов RSI. Докосни монета, за да я видиш на циферблата.",
@@ -768,7 +768,7 @@ async function loadRsi(){
   }catch(e){ $("rsiN").textContent="—"; $("rsiZ").textContent=t("err"); $("rsiZ").style.color="var(--red)";
     if(!loadRsi.retried){ loadRsi.retried=true; setTimeout(()=>{ if(sym===st.rsiSym&&tf===st.rsiTf) loadRsi(); },4000); } }
   $("rsiN").classList.remove("skel"); renderGrid(); refreshCards();
-  for(const s of RSI_COINS) for(const f of RSI_TFS) if(!rsiVals[s+f]) rsiOf(s,f).then(r=>{rsiVals[s+f]=r;renderGrid()}).catch(()=>{});
+  for(const s of [...new Set([sym].concat(RSI_COINS))]) for(const f of RSI_TFS) if(!rsiVals[s+f]) rsiOf(s,f).then(r=>{rsiVals[s+f]=r;renderGrid();if(s===st.rsiSym)refreshCards()}).catch(()=>{});
 }
 function rsiText(r,sym,tf){
   $("rsiZ").textContent=r.v<30?t("zLow"):r.v>70?t("zHigh"):t("zMid"); $("rsiZ").style.color=zcol(r.v);
@@ -872,7 +872,9 @@ function drawMapCard(){
 function renderGrid(){
   const tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
   let s=`<div></div>`+RSI_TFS.map(f=>`<div class="h">${tfl(f)}</div>`).join("");
-  for(const c of RSI_COINS){ s+=`<div>${c}</div>`; for(const f of RSI_TFS){ const r=rsiVals[c+f];
+  const ex=st.rsiExtra&&!RSI_COINS.includes(st.rsiExtra)?st.rsiExtra:null;
+  const rows=(ex?[ex]:[]).concat(RSI_COINS);   // v38.5: избраната монета винаги е в таблицата
+  for(const c of rows){ s+=`<div>${c}</div>`; for(const f of RSI_TFS){ const r=rsiVals[c+f];
     s+=`<div class="c ${c===st.rsiSym&&f===st.rsiTf?"on":""}" data-pick="${c}|${f}" style="color:${r?zcol(r.v):"var(--muted)"}">${r?rsiR(r.v):"…"}</div>`; } }
   $("grid6").innerHTML=s;
 }
@@ -1274,8 +1276,9 @@ function drawRsiCard(){
     x.fillStyle=zhex(r.v); x.font="900 120px Montserrat"; x.textAlign="center"; x.fillText(r.v.toFixed(1),cx,cy+150);
     x.fillStyle="#f6f2f6"; x.font="800 40px Montserrat"; x.fillText(`${st.rsiSym} · ${st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf}`,cx,cy+210); x.textAlign="left"; }
   let y=380; x.font="700 30px Montserrat";
-  const others=RSI_COINS.map(s=>`${s} ${rsiVals[s+"1d"]?rsiR(rsiVals[s+"1d"].v):"—"}`).join("   ·   ");
-  x.fillStyle="#a796ab"; x.fillText((st.lang==="bg"?"Дневно: ":"Daily: ")+others,70,y);
+  const tfl=f=>st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours");   // v38.5: само избраната монета
+  const both=RSI_TFS.map(f=>`${tfl(f)}: ${rsiVals[st.rsiSym+f]?rsiR(rsiVals[st.rsiSym+f].v):"—"}`).join("   ·   ");
+  x.fillStyle="#a796ab"; x.fillText(`${st.rsiSym}   ·   ${both}`,70,y);
   x.fillStyle="#ff8fd0"; fitFont(x,t("cInd"),32,W-140,700); x.fillText(t("cInd"),70,935);
 }
 function drawGoldCard(){
@@ -1417,7 +1420,8 @@ function render(){
     ra.dataset.link=`app_rsion_${st.rsiSym}_${st.rsiTf}`; }
   $("goldCta").textContent=t(hasSpot()?"goldCta":"goldCta2");
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
-  $("rsiCoins").innerHTML=(RSI_COINS.includes(st.rsiSym)?RSI_COINS:RSI_COINS.concat([st.rsiSym])).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
+  if(!RSI_COINS.includes(st.rsiSym)) st.rsiExtra=st.rsiSym;   // v38.5: избраната от розата монета остава като бутон
+  $("rsiCoins").innerHTML=(st.rsiExtra&&!RSI_COINS.includes(st.rsiExtra)?RSI_COINS.concat([st.rsiExtra]):RSI_COINS).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
   renderPick();
   $("coins").innerHTML=COINS.map(([s])=>s).concat(COINS.some(c=>c[0]===st.coin)?[]:[st.coin]).map(s=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${wiChip(s)}</button>`).join("");
@@ -1455,7 +1459,7 @@ document.addEventListener("click",e=>{
   if(gd){ e.preventDefault(); gc("guide-from-app"); const u=new URL("guide.html",location.href); if(st.lang==="bg") u.searchParams.set("lang","bg"); u.searchParams.set("s",inTg?"app":"live");
     if(inTg){ try{ tg.openLink(u.href); }catch(_){ location.href=u.href; } } else location.href=u.href; return; }
   const ms=e.target.closest("[data-msym]");     // v38: монета от розата → екранът на монетата
-  if(ms){ st.rsiSym=ms.getAttribute("data-msym"); st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
+  if(ms){ st.rsiSym=ms.getAttribute("data-msym"); if(!RSI_COINS.includes(st.rsiSym)) st.rsiExtra=st.rsiSym; st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
   const go=e.target.closest("[data-go]");
   if(go){ e.preventDefault(); const d=go.dataset; if(d.wm){ st.wiMode=d.wm; const am=$("amount"); if(am&&(!(parseFloat(am.value)>0)||parseFloat(am.value)>=1000)) am.value=100; } show(d.go);
     if(d.karat){ const g=$("grams"); if(g) setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"center"}),80); } return; }
