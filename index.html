@@ -732,12 +732,25 @@ async function cbCandles(sym,gran,end){
   if(end){const s=new Date((end-299*gran)*1000).toISOString(),e=new Date(end*1000).toISOString(); u+=`&start=${s}&end=${e}`;}
   return (await fetchJSON(u)).map(r=>[r[0],r[4]]).sort((a,b)=>a[0]-b[0]);
 }
+/* v39: резерва от CoinGecko — [[начало на свещта (сек), затваряне]], само затворени (последната се отрязва в rsiOf) */
+async function cgCandles(sym,tf){
+  const id=await idOfAsync(sym); if(!id) throw new Error("no id");
+  if(tf==="1d"){   // дневни точки в 00:00 UTC = затварянето на предишния ден
+    const j=await cached("cgd_"+id,30*60e3,()=>fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=120&interval=daily`));
+    return (j.prices||[]).map(([ms,p])=>[Math.floor(ms/1000),p]).filter(([ts])=>ts%86400<900).map(([ts,p])=>[ts-ts%86400-86400,p]);
+  }
+  const j=await cached("cg4_"+id,15*60e3,()=>fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/ohlc?vs_currency=usd&days=30`));
+  return (j||[]).map(r=>[Math.floor(r[0]/1000)-14400,r[4]]);   // времето при CoinGecko е краят на 4ч свещта
+}
 async function rsiOf(sym,tf){
   return cached(`rsi_${sym}_${tf}`,5*60e3,async()=>{
     const now=Math.floor(Date.now()/1000), size=tf==="1d"?86400:14400; let rows;
-    if(tf==="1d") rows=await cbCandles(sym,86400);
-    else{ const a=await cbCandles(sym,3600,now-299*3600), b=await cbCandles(sym,3600,now); const m=new Map();
-      for(const [ts,c] of [...a,...b].sort((x,y)=>x[0]-y[0])) m.set(ts-ts%size,c); rows=[...m.entries()].sort((x,y)=>x[0]-y[0]); }
+    try{
+      if(tf==="1d") rows=await cbCandles(sym,86400);
+      else{ const a=await cbCandles(sym,3600,now-299*3600), b=await cbCandles(sym,3600,now); const m=new Map();
+        for(const [ts,c] of [...a,...b].sort((x,y)=>x[0]-y[0])) m.set(ts-ts%size,c); rows=[...m.entries()].sort((x,y)=>x[0]-y[0]); }
+      if(!rows||rows.length<16) throw new Error("cb");
+    }catch(e){ rows=await cgCandles(sym,tf); }      // v39: монета, която я няма в Coinbase (XMR…) → CoinGecko, като в бота
     rows=rows.filter(([ts])=>ts+size<=now);
     const cl=rows.map(r=>r[1]), v=wilder(cl); if(v==null) throw new Error("few");
     return {v, ts:rows[rows.length-1][0], close:rows[rows.length-1][1], hist:wilderSeries(cl).slice(-30)};
@@ -850,7 +863,7 @@ function renderMap(){
   if(!mapRows) return;
   if(!mapRows.length){ if(!mapBusy){ $("mapBody").innerHTML=`<div class="empty">${t(st.mapF==="mine"?"mMineEmpty":"mapErr")}</div>`; $("roseSvg").innerHTML=""; $("roseLeg").innerHTML=""; } return; }
   if(!mk&&!renderMap.mkAsked){ renderMap.mkAsked=true; market().then(v=>{ mk=v; renderMap(); }).catch(()=>{}); }
-  if(mk&&mapRows.some(r=>!bySym(r.s)&&EXTRA_IDS[r.s]&&!(mkX.cur===st.cur&&mkX.tried.has(r.s)))) addMissing(mapRows.map(r=>r.s)).then(ok=>{ if(ok){ mapRows.forEach(r=>{ if(!r.n){ const c=bySym(r.s); if(c) r.n=c.n; } }); renderMap(); } });
+  if(mk&&mapRows.some(r=>!bySym(r.s)&&(EXTRA_IDS[r.s]?!(mkX.cur===st.cur&&mkX.tried.has(r.s)):!(mkX.searched&&mkX.searched.has(r.s))))) addMissing(mapRows.map(r=>r.s)).then(ok=>{ if(ok){ mapRows.forEach(r=>{ if(!r.n){ const c=bySym(r.s); if(c) r.n=c.n; } }); renderMap(); } });
   const key=st.roseTf==="4h"?"h":"d", val=r=>r[key];
   const ok=mapRows.filter(r=>val(r)!=null), lo=ok.filter(r=>val(r)<30).length, hi=ok.filter(r=>val(r)>70).length;
   $("roseSvg").innerHTML=roseSVG(ok.slice(0,12).map(r=>({s:r.s,v:val(r)})),340);
@@ -1129,13 +1142,21 @@ async function sparks(ids){   // 7-дневна графика само за м�
 let sp={};
 let mk=null, mineRsi={};
 /* v38b: монети извън топ 250 (IO, AIOZ…) — цена по CoinGecko id */
-const EXTRA_IDS={TAO:"bittensor",NEAR:"near",RENDER:"render-token",FET:"fetch-ai",ICP:"internet-computer",VIRTUAL:"virtual-protocol",WLD:"worldcoin-wld",GRT:"the-graph",AR:"arweave",IO:"io-net",AIOZ:"aioz-network",AKT:"akash-network"};
+const EXTRA_IDS={TAO:"bittensor",NEAR:"near",RENDER:"render-token",FET:"fetch-ai",ICP:"internet-computer",VIRTUAL:"virtual-protocol",WLD:"worldcoin-wld",GRT:"the-graph",AR:"arweave",IO:"io-net",AIOZ:"aioz-network",AKT:"akash-network",WMTX:"world-mobile-token"};
 let mkX={cur:"",rows:[],tried:new Set()}, mkXBusy=false;
 function bySym(s){ return (mk&&mk.find(c=>c.s===s))||(mkX.cur===st.cur?mkX.rows.find(c=>c.s===s):null)||null; }
 async function addMissing(syms){
   if(!mk) return false;
   if(mkX.cur!==st.cur) mkX={cur:st.cur,rows:[],tried:new Set()};
   if(mkXBusy){ mkX.again=true; return false; }   // ще питаме пак, щом свърши текущата заявка
+  /* v39: непозната монета извън топ 250 (от Watchlist-а) → намираме id-то ѝ в CoinGecko (веднъж на ден) */
+  mkX.searched=mkX.searched||new Set();
+  const unk=[...new Set(syms)].filter(x=>/^[A-Z0-9]{2,10}$/.test(x)&&!bySym(x)&&!EXTRA_IDS[x]&&!NO_SUGG.has(x)&&!mkX.searched.has(x)).slice(0,6);
+  for(const x of unk){ mkX.searched.add(x); try{
+    const r=await cached("cgsearch_"+x,24*60*60e3,()=>fetchJSON(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(x)}`));
+    const hit=((r&&r.coins)||[]).filter(c=>(c.symbol||"").toUpperCase()===x).sort((a,b)=>(a.market_cap_rank||1e9)-(b.market_cap_rank||1e9))[0];
+    if(hit&&hit.id) EXTRA_IDS[x]=hit.id;
+  }catch(e){} }
   const miss=[...new Set(syms)].filter(x=>!bySym(x)&&EXTRA_IDS[x]&&!mkX.tried.has(x)); if(!miss.length) return false;
   miss.forEach(x=>mkX.tried.add(x));   // всяка монета се пита само веднъж на валута — без безкраен цикъл
   mkXBusy=true; const cur=st.cur; let got=false;
