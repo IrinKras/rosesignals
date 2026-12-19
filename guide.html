@@ -115,6 +115,7 @@
 
   /* PDF / печат: светло, без бутони за език, връзките се виждат като текст */
   @media print{
+    h2,h3{break-after:avoid;page-break-after:avoid}
     @page{size:A4;margin:16mm 15mm}
     :root{--ink:#fff;--card:#faf6f9;--line:#e5d9e3;--white:#1a1020;--text:#2c2230;--muted:#6d5f72;--rose2:#b72c5e}
     body{font-size:11pt;line-height:1.5}
@@ -162,6 +163,7 @@
       <a href="#alerts">How RSI alerts work</a>
       <a href="#start">Getting started</a>
       <a href="#tools">Everything else in the bot</a>
+      <a href="#research">Check a coin before you decide</a>
       <a href="#app">The mini app</a>
       <a href="#privacy">Privacy and cost</a>
       <a href="#words">Glossary</a>
@@ -172,7 +174,7 @@
     <h2>What Rose Signals is, and what it isn't</h2>
     <p>Rose Signals is a free Telegram bot that watches the crypto market for you and tells you when something you care about happens: a coin's RSI enters an extreme zone, a price reaches your alarm, or a coin on your list moves a lot in a day.</p>
     <div class="two">
-      <div class="box yes"><h3>It is</h3><ul><li>Prices, alarms and summaries for the coins you choose</li><li>RSI alerts on closed candles for coins in the top 100</li><li>Calculators that show the maths, fees included</li><li>Short lessons, so the numbers make sense</li></ul></div>
+      <div class="box yes"><h3>It is</h3><ul><li>Prices, alarms and summaries for the coins you choose</li><li>RSI alerts on closed candles for coins in the top 100</li><li>Calculators that show the maths, fees included</li><li>Short lessons, so the numbers make sense</li><li>Public facts to check a coin: real use, code, exchanges, new listings</li></ul></div>
       <div class="box no"><h3>It isn't</h3><ul><li>Trading signals or “buy now / sell now” calls</li><li>Financial advice or a promise of profit</li><li>A wallet or exchange. It never touches your money or keys</li></ul></div>
     </div>
     <p>Every number the bot sends is information. What you do with it is your decision, and the guide below is here to help you make it with clear eyes.</p>
@@ -230,6 +232,7 @@
     <ul class="dots">
       <li><b>One alert per entry.</b> You hear about it once, when RSI enters a zone. The next alert for the same coin comes only after it has returned above 35 (or below 65). No ping-pong around the line.</li>
       <li><b>At most 3 RSI messages a day,</b> and none at night (23:00–08:00 Sofia time). Anything that happens at night is in the morning.</li>
+      <li><b>With a look back.</b> Daily alerts add one line: what happened after similar moments over the past 2 years. Past, not a promise.</li>
       <li><b>Any coin from the top 100.</b> Up to 10 coins for free. People who join before 1 March 2027 keep up to 20.</li>
       <li><b>Data:</b> Coinbase candles. A coin that Coinbase doesn't list gets a daily RSI from CoinGecko.</li>
     </ul>
@@ -267,6 +270,26 @@
     <p class="small">The full list is always in <code>/help</code>.</p>
   </section>
 
+  <section id="research">
+    <h2>Check a coin before you decide</h2>
+    <p>Four tools that put public facts in one place. None of them says “buy” or “sell”: they show what is true today and what happened before, so you decide with a clear head.</p>
+    <h3>🔍 Reality check: <code>/check SOL</code></h3>
+    <div class="msg"><div class="from"><img src="logo.png?v=36" alt="">Rose Signals • Crypto Tools</div>
+      <b>🔍 Reality check: AAVE</b><br>Aave · #30 by market cap<br><br>💸 <b>Is it used:</b> ✅ people paid $82M in fees over 30 days<br>👩‍💻 <b>Is it being built:</b> ✅ last code change 2 days ago<br>🏦 <b>Exchanges:</b> 9 of 10 big ones<br>🪙 <b>In circulation:</b> ✅ 94% of the max<br>🌡 Daily RSI: 41<br><br><i>Facts from public sources. Not a rating, not a recommendation.</i><div class="tm">example</div></div>
+    <ul class="dots">
+      <li><b>Is it used?</b> The fees people paid over 30 days (DefiLlama). People paying fees means a product people actually use. Meme coins and payment-only coins usually have no fee data: the bot says “no data”, not “bad”.</li>
+      <li><b>Is it being built?</b> The last change in the project's public code on GitHub.</li>
+      <li><b>Exchanges:</b> how many of the 10 big exchanges list it.</li>
+      <li><b>In circulation:</b> how much of the maximum supply already exists. A low share means many new coins are still to come, and they can weigh on the price.</li>
+    </ul>
+    <h3>📡 Listing radar: <code>/listings</code></h3>
+    <p>Every 10 minutes the bot reads the official lists of Binance, Coinbase, Upbit, OKX, Bybit, Kraken, KuCoin, Bitget, Gate and MEXC. If a coin you follow (Watchlist, RSI or an alarm) gets listed, or disappears from an exchange, you hear about it right away. A delisting warning gives you time to move coins you keep there. Prices often swing hard right after a listing: the message is a fact from the exchange, not a buy call. One button turns these alerts off.</p>
+    <h3>📜 “And before?”: <code>/past BTC</code></h3>
+    <p>What happened after daily RSI went under 30 or above 70 over the last 2 years: how many times the price was higher or lower 7 and 30 days later, and the median change. Daily RSI alerts carry one line of this. With fewer than 3 cases the bot says there are too few to tell. The past is not a promise: “9 out of 14” can turn into “0 out of 1” the next time.</p>
+    <h3>🌹 Rose Wrapped: <code>/wrapped</code></h3>
+    <p>Your year in crypto as six cards: a rose with one petal per coin you follow, your wildest day, the hot and cold RSI days, “what if” from 1 January, and your Rose type. No amounts and no wallet, only the coins you follow. The last card is made for sharing.</p>
+  </section>
+
   <section id="app">
     <h2>The mini app</h2>
     <p>Tap <b>📱 App</b> next to the message box. It opens inside Telegram and follows your light or dark theme.</p>
@@ -295,6 +318,10 @@
       <dt>Market cap</dt><dd>Price × number of coins in circulation. The top 100 is ranked by it.</dd>
       <dt>Dominance</dt><dd>Bitcoin's (or Ethereum's) share of the whole crypto market.</dd>
       <dt>Halving</dt><dd>The moment, about every four years, when new bitcoin issuance is cut in half.</dd>
+      <dt>Listing / delisting</dt><dd>An exchange starting or stopping trading of a coin.</dd>
+      <dt>Fees</dt><dd>What users pay to use a network or app. A sign of real use.</dd>
+      <dt>TVL</dt><dd>Total value locked: the money deposited in a project.</dd>
+      <dt>Circulating supply</dt><dd>Coins that already exist and can be traded, compared with the maximum there will ever be.</dd>
     </dl>
   </section>
 
@@ -323,6 +350,7 @@
       <a href="#alerts-bg">Как работят RSI известията</a>
       <a href="#start-bg">Първи стъпки</a>
       <a href="#tools-bg">Всичко друго в бота</a>
+      <a href="#research-bg">Провери монета, преди да решиш</a>
       <a href="#app-bg">Мини приложението</a>
       <a href="#privacy-bg">Поверителност и цена</a>
       <a href="#words-bg">Речник</a>
@@ -333,7 +361,7 @@
     <h2>Какво е Rose Signals и какво не е</h2>
     <p>Rose Signals е безплатен Telegram бот, който следи крипто пазара вместо теб и ти казва, когато се случи нещо важно за теб: RSI на монета влезе в крайна зона, цена стигне твоята аларма или монета от списъка ти се движи силно за деня.</p>
     <div class="two">
-      <div class="box yes"><h3>Това е</h3><ul><li>Цени, аларми и прегледи за монетите, които избереш</li><li>RSI известия на затворени свещи за монети от топ 100</li><li>Калкулатори, които показват сметката, с таксите</li><li>Кратки уроци, за да имат смисъл числата</li></ul></div>
+      <div class="box yes"><h3>Това е</h3><ul><li>Цени, аларми и прегледи за монетите, които избереш</li><li>RSI известия на затворени свещи за монети от топ 100</li><li>Калкулатори, които показват сметката, с таксите</li><li>Кратки уроци, за да имат смисъл числата</li><li>Публични факти за проверка на монета: реална употреба, код, борси, нови листвания</li></ul></div>
       <div class="box no"><h3>Това не е</h3><ul><li>Сигнали за търговия или „купи сега / продай сега“</li><li>Финансов съвет или обещание за печалба</li><li>Портфейл или борса. Ботът никога не докосва парите или ключовете ти</li></ul></div>
     </div>
     <p>Всяко число, което ботът праща, е информация. Какво ще направиш с нея, решаваш ти, а това ръководство е тук, за да решаваш с ясна глава.</p>
@@ -391,6 +419,7 @@
     <ul class="dots">
       <li><b>Едно известие при влизане.</b> Чуваш за него веднъж, когато RSI влезе в зона. Следващото за същата монета идва чак след като се върне над 35 (или под 65). Без подскачане около линията.</li>
       <li><b>Най-много 3 RSI съобщения на ден</b> и нищо нощем (23:00–08:00 българско време). Каквото стане през нощта, го виждаш сутринта.</li>
+      <li><b>С поглед назад.</b> Дневните известия добавят един ред: какво е ставало след подобни моменти през последните 2 години. Минало, не обещание.</li>
       <li><b>Всяка монета от топ 100.</b> До 10 монети безплатно. Който влезе преди 1 март 2027 г., запазва до 20.</li>
       <li><b>Данни:</b> свещи от Coinbase. Монета, която я няма в Coinbase, получава дневен RSI от CoinGecko.</li>
     </ul>
@@ -428,6 +457,26 @@
     <p class="small">Пълният списък винаги е в <code>/help</code>.</p>
   </section>
 
+  <section id="research-bg">
+    <h2>Провери монета, преди да решиш</h2>
+    <p>Четири инструмента, които събират публични факти на едно място. Нито един не казва „купи“ или „продай“: показват какво е вярно днес и какво се е случвало преди, за да решаваш с ясна глава.</p>
+    <h3>🔍 Проверка за реалност: <code>/check SOL</code></h3>
+    <div class="msg"><div class="from"><img src="logo.png?v=36" alt="">Rose Signals • Crypto Tools</div>
+      <b>🔍 Проверка за реалност: AAVE</b><br>Aave · #30 по капитализация<br><br>💸 <b>Ползва ли се:</b> ✅ хората са платили 82 млн. $ такси за 30 дни<br>👩‍💻 <b>Работи ли се:</b> ✅ последна промяна в кода преди 2 дни<br>🏦 <b>Борси:</b> 9 от 10 големи<br>🪙 <b>В обращение:</b> ✅ 94% от максимума<br>🌡 Дневен RSI: 41<br><br><i>Факти от публични източници. Не е оценка и не е препоръка.</i><div class="tm">пример</div></div>
+    <ul class="dots">
+      <li><b>Ползва ли се?</b> Таксите, които хората са платили за 30 дни (DefiLlama). Щом хората плащат такси, значи продуктът реално се ползва. Мем монетите и монетите само за плащане обикновено нямат данни за такси: ботът пише „няма данни“, а не „лошо“.</li>
+      <li><b>Работи ли се по нея?</b> Последната промяна в публичния код на проекта в GitHub.</li>
+      <li><b>Борси:</b> в колко от 10-те големи борси се търгува.</li>
+      <li><b>В обращение:</b> колко от максималния брой монети вече съществуват. Нисък дял значи, че предстоят още много нови монети, а те могат да натискат цената.</li>
+    </ul>
+    <h3>📡 Радар за листвания: <code>/listings</code></h3>
+    <p>На всеки 10 минути ботът чете официалните списъци на Binance, Coinbase, Upbit, OKX, Bybit, Kraken, KuCoin, Bitget, Gate и MEXC. Ако монета, която следиш (Watchlist, RSI или аларма), влезе в борса или изчезне от някоя, научаваш веднага. Предупреждението за делистване ти дава време да преместиш монетите, които държиш там. Цената често се люшка силно веднага след листване: съобщението е факт от борсата, не сигнал за покупка. С един бутон спираш тези известия.</p>
+    <h3>📜 „А преди?“: <code>/past BTC</code></h3>
+    <p>Какво е ставало, след като дневният RSI е падал под 30 или е минавал над 70 през последните 2 години: колко пъти цената е била по-висока или по-ниска след 7 и след 30 дни и каква е средната промяна. Дневните RSI известия носят един ред от това. Ако случаите са под 3, ботът казва, че са твърде малко за извод. Миналото не е обещание: „9 от 14“ следващия път може да стане „0 от 1“.</p>
+    <h3>🌹 Rose Wrapped: <code>/wrapped</code></h3>
+    <p>Твоята година в крипто в шест карти: роза с по едно листенце за всяка монета, която следиш, най-силният ти ден, студените и горещите RSI дни, „ами ако“ от 1 януари и твоят „тип“. Без суми и без портфейл, само монетите, които следиш. Последната карта е направена за споделяне.</p>
+  </section>
+
   <section id="app-bg">
     <h2>Мини приложението</h2>
     <p>Натисни <b>📱 Приложение</b> до полето за съобщение. Отваря се в Telegram и следва светлата или тъмната ти тема.</p>
@@ -456,6 +505,10 @@
       <dt>Пазарна капитализация</dt><dd>Цена × брой монети в обращение. По нея се подрежда топ 100.</dd>
       <dt>Доминация</dt><dd>Делът на Bitcoin (или Ethereum) от целия крипто пазар.</dd>
       <dt>Халвинг</dt><dd>Моментът, приблизително на всеки четири години, когато новите биткойни наполовяват.</dd>
+      <dt>Листване / делистване</dt><dd>Борса започва или спира търговията с монета.</dd>
+      <dt>Такси</dt><dd>Това, което потребителите плащат, за да ползват мрежа или приложение. Знак за реална употреба.</dd>
+      <dt>TVL</dt><dd>Общо заключени средства: парите, вложени в даден проект.</dd>
+      <dt>Монети в обращение</dt><dd>Монетите, които вече съществуват и се търгуват, сравнени с максималния брой, който някога ще има.</dd>
     </dl>
   </section>
 
