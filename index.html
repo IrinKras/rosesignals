@@ -744,16 +744,23 @@ async function cgCandles(sym,tf){
 }
 async function rsiOf(sym,tf){
   return cached(`rsi_${sym}_${tf}`,5*60e3,async()=>{
-    const now=Math.floor(Date.now()/1000), size=tf==="1d"?86400:14400; let rows;
+    const now=Math.floor(Date.now()/1000), size=tf==="1d"?86400:14400;
+    /* затворени свещи → RSI; null, ако са малко или са стари (монетата не се търгува там) */
+    const calc=rows=>{ rows=(rows||[]).filter(([ts])=>ts+size<=now).sort((x,y)=>x[0]-y[0]); if(rows.length<16) return null;
+      const last=rows[rows.length-1]; if(now-(last[0]+size)>2*size) return null;
+      const cl=rows.map(r=>r[1]), v=wilder(cl); if(v==null) return null;
+      return {v, ts:last[0], close:last[1], hist:wilderSeries(cl).slice(-30)}; };
+    let out=null;
     try{
+      let rows;
       if(tf==="1d") rows=await cbCandles(sym,86400);
       else{ const a=await cbCandles(sym,3600,now-299*3600), b=await cbCandles(sym,3600,now); const m=new Map();
-        for(const [ts,c] of [...a,...b].sort((x,y)=>x[0]-y[0])) m.set(ts-ts%size,c); rows=[...m.entries()].sort((x,y)=>x[0]-y[0]); }
-      if(!rows||rows.length<16) throw new Error("cb");
-    }catch(e){ rows=await cgCandles(sym,tf); }      // v39: монета, която я няма в Coinbase (XMR…) → CoinGecko, като в бота
-    rows=rows.filter(([ts])=>ts+size<=now);
-    const cl=rows.map(r=>r[1]), v=wilder(cl); if(v==null) throw new Error("few");
-    return {v, ts:rows[rows.length-1][0], close:rows[rows.length-1][1], hist:wilderSeries(cl).slice(-30)};
+        for(const [ts,c] of [...a,...b].sort((x,y)=>x[0]-y[0])) m.set(ts-ts%size,c); rows=[...m.entries()]; }
+      out=calc(rows);
+    }catch(e){}
+    if(!out) out=calc(await cgCandles(sym,tf));      // v39: няма я в Coinbase или там са малко свещи (XMR, TRX…) → CoinGecko, като в бота
+    if(!out) throw new Error("few");
+    return out;
   });
 }
 const rsiR=v=>{ const r=Math.round(v); return (r===30||r===70)?v.toFixed(1):String(r); };   // близо до границата → 29.6 / 30.2
