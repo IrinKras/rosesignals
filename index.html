@@ -681,9 +681,12 @@ const h=(location.hash||"").slice(1); if(TABS.includes(h)||SUBS[h]) st.tab=h;
 const AI_COINS=["TAO","NEAR","RENDER","FET","ICP","VIRTUAL","WLD","GRT","AR","IO","AIOZ","AKT"];
 let BOT_ON=[]; try{ BOT_ON=JSON.parse(localStorage.getItem("rs_on")||"[]")||[]; }catch(e){ BOT_ON=[]; }
 if(qs.has("rsi")){ BOT_ON=(qs.get("rsi")||"").split(".").filter(x=>/^[A-Z0-9]{2,10}$/.test(x)); try{ localStorage.setItem("rs_on",JSON.stringify(BOT_ON)); }catch(e){} }
+/* v39: и Watchlist-ът от бота (?w=TAO.SOL…) — „Моите“ = Watchlist + RSI монети + добавените тук */
+let BOT_W=[]; try{ BOT_W=JSON.parse(localStorage.getItem("rs_w")||"[]")||[]; }catch(e){ BOT_W=[]; }
+if(qs.has("w")){ BOT_W=(qs.get("w")||"").split(".").filter(x=>/^[A-Z0-9]{2,10}$/.test(x)); try{ localStorage.setItem("rs_w",JSON.stringify(BOT_W)); }catch(e){} }
 { const qt=qs.get("tab"); if(TABS.includes(qt)||SUBS[qt]) st.tab=(qt==="rsi"?"rose":qt);   /* „RSI картата“ от бота → розата */
   const qsym=(qs.get("sym")||"").toUpperCase(); if(/^[A-Z0-9]{2,10}$/.test(qsym)){ st.rsiSym=qsym; st.rsiTf="1d"; st.tab="rsi"; }
-  if(!["top","ai","mine"].includes(st.mapF)) st.mapF=BOT_ON.length>=3?"mine":"top";
+  if(!["top","ai","mine"].includes(st.mapF)) st.mapF=(BOT_ON.length+BOT_W.length)>=3?"mine":"top";
   if(qs.get("map")==="ai"||qs.get("map")==="mine"){ st.mapF=qs.get("map"); st.tab="rose"; }
   const qo=(qs.get("o")||"").replace(/[^a-z]/g,""); if(qo) setTimeout(()=>gc("open/"+qo),600); }
 const $=id=>document.getElementById(id);
@@ -796,7 +799,7 @@ function renderHist(r,tf){
 let mapRows=null, mapBusy=false; const mapCache={};
 async function pool(items,n,fn){ const out=new Array(items.length); let i=0;
   await Promise.all(Array.from({length:n},async()=>{ while(i<items.length){ const k=i++; try{ out[k]=await fn(items[k]); }catch(e){ out[k]=null; } } })); return out; }
-function mapMineList(){ return [...new Set(BOT_ON.concat(mine))].filter(x=>!["GOLD","SILVER","PAXG","KAG"].includes(x)); }
+function mapMineList(){ return [...new Set(BOT_W.concat(BOT_ON,mine))].filter(x=>!["GOLD","SILVER","PAXG","KAG"].includes(x)); }
 async function loadMap(force){
   const f=st.mapF||"top";
   if(mapBusy){ renderMap(); return; }
