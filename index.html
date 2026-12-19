@@ -535,7 +535,7 @@ const T={
   dLine2:(n,i)=>`${n} buys · invested ${i}`,dAvg:"Average buy price",dNow:"Price now",dWorst:"Worst moment on the way",dLump:"If you had put it all in at the start",
   dcaLegV:"Value",dcaLegI:"Invested",dRem:(s,a,f)=>`⏰ Remind me in the bot: ${a} in ${s} ${f}`,cWorthD:"worth today",
   note:"The past doesn't guarantee the future. Not investment advice.",wiCta:"🔮 More coins & dates in the bot",
-  p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year"},
+  p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year","2y":"2 years","3y":"3 years"},wiLong:(c)=>`${c}: for more than 1 year I need Coinbase prices, and it isn't on Coinbase. Pick 1 year, or try it in the bot.`,
   line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`,line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
   cvH:"Converter",cvSub:"Crypto ↔ dollars, euros, gold. Live prices.",cvCta:"💱 200+ coins in the bot",
   privLink:"🔒 Privacy",
@@ -596,7 +596,7 @@ const T={
   dLine2:(n,i)=>`${n} покупки · вложено ${i}`,dAvg:"Средна цена на покупка",dNow:"Цена сега",dWorst:"Най-лош момент по пътя",dLump:"Ако беше вложил всичко в началото",
   dcaLegV:"Стойност",dcaLegI:"Вложено",dRem:(s,a,f)=>`⏰ Напомняй ми в бота: ${a} в ${s} ${f}`,cWorthD:"днес струват",
   note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",wiCta:"🔮 Още монети и дати в бота",
-  p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година"},
+  p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година","2y":"2 години","3y":"3 години"},wiLong:(c)=>`${c}: за повече от 1 година ми трябват цени от Coinbase, а там я няма. Избери 1 година или пробвай в бота.`,
   line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`,line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
   cvH:"Конвертор",cvSub:"Крипто ↔ долари, евро, злато. Цени на живо.",cvCta:"💱 200+ монети в бота",
   privLink:"🔒 Поверителност",
@@ -642,7 +642,7 @@ function wiSuggest(inpId,boxId,attr,skip){ const q=($(inpId).value||"").trim().t
   if(mk) go(); else { box.innerHTML=`<div class="small">${t("loading")}</div>`; market().then(v=>{mk=v;go();}).catch(()=>{box.innerHTML=`<div class="small">${t("mineWait")}</div>`;}); } }
 const wiName=s=>s==="GOLD"?(st.lang==="bg"?"злато":"gold"):s==="SILVER"?(st.lang==="bg"?"сребро":"silver"):s;
 const wiChip=s=>s==="GOLD"?"🥇 "+wiName(s):s==="SILVER"?"🥈 "+wiName(s):s;
-const PERIODS={"1m":30,"3m":91,"6m":182,"1y":365};
+const PERIODS={"1m":30,"3m":91,"6m":182,"1y":365,"2y":730,"3y":1095};   // v39: 2 и 3 години — от Coinbase
 const KARATS=[["24K",99.9],["22K",91.6],["18K",75],["14K",58.5]];
 const PURITY={au:KARATS,ag:[],pt:[["Pt950",95],["Pt900",90]],pd:[["Pd950",95],["Pd500",50]]};
 const CV_ASSETS=[["USD","usd"],["EUR","eur"],["BTC","bitcoin"],["ETH","ethereum"],["SOL","solana"],["XRP","ripple"],["BNB","binancecoin"],["DOGE","dogecoin"],["ADA","cardano"],["PEPE","pepe"],["GOLD","pax-gold"],["SILVER","kinesis-silver"]];
@@ -965,6 +965,7 @@ async function cbHist(sym,days){ sym=WI_CB[sym]||sym;
 async function getHist(sym,days){
   const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`wi_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
+    if(days>365){ try{ const r=await cbHist(sym,days); return {then:r.then,now:r.now,day:+r.day}; }catch(e){ throw new Error("long"); } }   // v39: CoinGecko дава до 365 дни
     try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${Math.min(365,days+2)}&interval=daily`);
       const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
       for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(th[0]-target)) th=x; } return {then:th[1],now:p[p.length-1][1],day:th[0]};
@@ -980,6 +981,10 @@ async function cbSeriesProd(prod,days){
 async function getSeries(sym,days){   // дневни цени за DCA: CoinGecko → Coinbase (в евро или $ × курс)
   const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`ser_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
+    if(days>365){ const C=st.cur.toUpperCase(), cs=WI_CB[sym]||sym;   // v39: над 1 година — само Coinbase (CoinGecko дава до 365 дни)
+      try{ try{ return await cbSeriesProd(`${cs}-${C}`,days); }catch(e2){ if(C==="USD") throw e2; }
+        const [u,fx]=await Promise.all([cbSeriesProd(`${cs}-USD`,days),cbNow(`USDT-${C}`)]); return u.map(([t0,p])=>[t0,p*fx]); }
+      catch(e){ throw new Error("long"); } }
     try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${Math.min(365,days+2)}&interval=daily`);
       if(!j.prices||j.prices.length<3) throw new Error("empty"); return j.prices; }
     catch(e){ const C=st.cur.toUpperCase(); sym=WI_CB[sym]||sym;
@@ -1015,7 +1020,7 @@ async function runWhatif(){
     last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur,per:st.period}; }
     if(cmp&&cmp.sym!==st.coin){ try{ cmp=await calcFor(cmp.sym); }catch(e){ cmp=null; } } else cmp=null;
     showWhatif(); $("res").style.display="block"; setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
-  }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=t("err"); $("err").style.display="block"; }
+  }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=e&&e.message==="long"?t("wiLong")(wiName(st.coin)):t("err"); $("err").style.display="block"; }
   $("go").disabled=false; $("go").textContent=t("show");
 }
 function showWhatif(){ if(!last) return; const r=last;
@@ -1043,7 +1048,7 @@ async function calcFor(sym){ const r=last, days=PERIODS[st.period];
   if(r.dca){ const ser=await getSeries(sym,days), d=dcaCalc(ser,r.amount,r.mode,days); return {sym,value:d.value,pct:d.pct,inv:d.inv}; }
   const p=await getHist(sym,days); return {sym,value:r.amount*p.now/p.then,pct:(p.now/p.then-1)*100,inv:r.amount}; }
 async function runCmp(sym){ if(!last) return; $("cmpRes").innerHTML=`<div class="small">${t("loading")}</div>`;
-  try{ cmp=await calcFor(sym); gc("whatif-cmp/"+sym); haptic(); }catch(e){ cmp=null; $("cmpRes").innerHTML=`<div class="small" style="color:var(--red)">${t("err")}</div>`; return; }
+  try{ cmp=await calcFor(sym); gc("whatif-cmp/"+sym); haptic(); }catch(e){ cmp=null; $("cmpRes").innerHTML=`<div class="small" style="color:var(--red)">${e&&e.message==="long"?t("wiLong")(wiName(sym)):t("err")}</div>`; return; }
   renderCmp(); }
 function renderCmp(){ const box=$("cmpBox"); if(!box) return; if(!last){ box.style.display="none"; return; }
   box.style.display="block";
