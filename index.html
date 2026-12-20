@@ -311,6 +311,14 @@
   /* ръководството: розово злато вместо жълто — топло и различно от розовия бутон */
   .guidebtn{border-color:#f2b49c;background:linear-gradient(135deg,#f2b49c1f,#e0457b14);box-shadow:0 0 0 1px #f2b49c22,0 10px 30px #f2b49c14}
   .guidebtn svg,.guidebtn b,.guidebtn i{color:#ffc9b3}
+
+  /* v40: мини приложението при тъмна тема — спокоен кадифен фон, без движение (светлата тема — без промяна) */
+  body.tg:not(.light){--ink:#14070f;--card:#24102a;--line:#3c2242;background:#14070f!important}
+  body.tg:not(.light):before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(110% 55% at 75% 0%,#4a1244 0%,#2a0c30 40%,#160810 75%,#120610 100%)}
+  body.tg:not(.light) #sky{display:none}
+  body.tg:not(.light) .panel{background:#1d0a1fd9;border-color:#ff5c9726}
+  body.tg:not(.light) nav{background:#14070f;border-top-color:#ff5c9726}
 </style>
 </head>
 <body>
@@ -704,7 +712,8 @@ function applyTheme(){
   if(p.secondary_bg_color) r.setProperty("--card",p.secondary_bg_color);
   if(p.text_color) r.setProperty("--white",p.text_color);
   if(p.hint_color) r.setProperty("--muted",p.hint_color);
-  try{ tg.setHeaderColor("bg_color"); tg.setBackgroundColor("bg_color"); if(tg.setBottomBarColor) tg.setBottomBarColor("bg_color"); }catch(e){}
+  try{ if(tg.colorScheme==="light"){ tg.setHeaderColor("bg_color"); tg.setBackgroundColor("bg_color"); if(tg.setBottomBarColor) tg.setBottomBarColor("bg_color"); }
+       else{ tg.setHeaderColor("#2a0c30"); tg.setBackgroundColor("#14070f"); if(tg.setBottomBarColor) tg.setBottomBarColor("#14070f"); } }catch(e){}   /* v40: кадифените цветове при тъмна тема */
   if(typeof paintSky==="function") try{ paintSky(); }catch(e){}
 }
 if(inTg){tg.ready();tg.expand();applyTheme();try{tg.onEvent("themeChanged",applyTheme)}catch(e){}
