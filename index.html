@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og.png?v=37">
-<meta name="theme-color" content="#0b0710">
+<meta name="theme-color" content="#14070f">
 <link rel="icon" href="favicon.png?v=36">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -270,10 +270,53 @@
   .tile svg{width:22px;height:22px;color:var(--rose)}
   .grp{font-size:13px;color:var(--muted);font-weight:600;margin:16px 2px 8px}
   body.tg #rsiAlert.mb{display:none}
+
+  /* ═══ v40: „кадифена роза“ — само сайтът; мини приложението в Telegram остава както е ═══ */
+  #velvet{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    background:radial-gradient(90% 60% at 72% 8%,#4a1244 0%,#2a0c30 38%,#14070f 72%,#0b0508 100%)}
+  body.tg #velvet{display:none}
+  body:not(.tg) #sky{display:none}
+  body:not(.tg){background:#0b0508}
+  #velvet:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,#c8aaff12 50%,transparent 58%)}
+  #velvet .lr,#velvet .lr2{position:absolute;left:50%;top:-6vh;width:min(170vw,1150px);aspect-ratio:1;margin-left:calc(min(170vw,1150px)/-2);
+    opacity:.3;filter:drop-shadow(0 0 6px #ff3d8b99);will-change:transform;animation:vrot 180s linear infinite}
+  #velvet .lr2{width:min(110vw,720px);margin-left:calc(min(110vw,720px)/-2);top:calc(-6vh + (min(170vw,1150px) - min(110vw,720px))/2);opacity:.22;animation-duration:120s;animation-direction:reverse}
+  #velvet .ar{display:none}
+  #velvet .pt i{position:absolute;top:-6vh;width:var(--s);height:calc(var(--s)*.46);border-radius:50%;background:var(--c);opacity:.75;
+    animation:vfall var(--d) linear var(--dl) infinite}
+  #velvet .pt i.f{filter:blur(2px);opacity:.4}
+  @keyframes vrot{to{transform:rotate(360deg)}}
+  @keyframes vfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),112vh) rotate(540deg)}}
+  @media (min-width:1100px){
+    #velvet .lr,#velvet .lr2{left:auto;right:0;margin:0;transform-origin:center}
+    #velvet .lr{right:calc(50% - 760px);top:calc(50vh - 470px);width:940px}
+    #velvet .lr2{right:calc(50% - 650px);top:calc(50vh - 300px);width:600px}
+    #velvet .ar{display:block;position:fixed;right:calc(50% - 520px);top:calc(50vh - 230px);width:460px;
+      filter:drop-shadow(0 0 26px #ff3d8b88) drop-shadow(0 0 80px #e0457b44);animation:vbreath 9s ease-in-out infinite}
+    body:not(.tg) .wrap{margin-left:max(24px,calc(50% - 620px))}
+    #velvet .lr{opacity:.45} #velvet .lr2{opacity:.32}
+  }
+  @keyframes vbreath{50%{transform:scale(1.03) rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){#velvet *{animation:none!important}}
+  body:not(.tg) nav{background:#1a0a1cd9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  body:not(.tg) .stick{background:linear-gradient(180deg,#14070f00,#14070ff0 35%)}
+  body:not(.tg) .panel,body:not(.tg) .msg{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  body:not(.tg) .panel{background:#1d0a1fb3;border-color:#ff5c9726}
+  body:not(.tg) .hero .pill{background:#2a0f2acc;border-color:#ff5c9744}
+  .hero h2 .hot{color:#ff5c97} .hero h2 .cold{color:var(--blue)}
+  body:not(.tg) .bigcta{box-shadow:0 14px 40px #e0457b55}
+  body:not(.tg) .msg{background:#1c0b1dd9;border-color:#ff5c9733;color:#eadbe5}
+  body:not(.tg) .msg .from{color:#ff8fbd}
+  body:not(.tg) .msg em{color:#b9a2b2}
+  /* ръководството: розово злато вместо жълто — топло и различно от розовия бутон */
+  .guidebtn{border-color:#f2b49c;background:linear-gradient(135deg,#f2b49c1f,#e0457b14);box-shadow:0 0 0 1px #f2b49c22,0 10px 30px #f2b49c14}
+  .guidebtn svg,.guidebtn b,.guidebtn i{color:#ffc9b3}
 </style>
 </head>
 <body>
+<script>/* v40: в Telegram без кадифения фон още от първия кадър */try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)document.body.classList.add("tg")}catch(e){}</script>
 <canvas id="sky"></canvas>
+<div id="velvet" aria-hidden="true"><svg class="lr" viewBox="-520 -520 1040 1040" aria-hidden="true"><g fill="none" stroke="#e0457b" stroke-width="2.2"><path d="M-14.1 -37.4Q-116.6 -347.1 0.0 -385.4Q116.6 -347.1 14.1 -37.4Z"/><path d="M6.5 -39.5Q80.6 -398.2 213.8 -370.4Q304.6 -268.9 30.9 -25.4Z"/><path d="M25.4 -30.9Q295.5 -334.7 407.0 -235.0Q437.6 -88.5 39.5 -6.5Z"/><path d="M37.4 -14.1Q366.1 -123.0 406.6 0.0Q366.1 123.0 37.4 14.1Z"/><path d="M39.5 6.5Q417.9 84.5 388.7 224.4Q282.2 319.7 25.4 30.9Z"/><path d="M30.9 25.4Q274.5 242.3 192.7 333.8Q72.6 358.9 6.5 39.5Z"/><path d="M14.1 37.4Q129.4 385.2 0.0 427.7Q-129.4 385.2 -14.1 37.4Z"/><path d="M-6.5 39.5Q-88.5 437.6 -235.0 407.0Q-334.7 295.5 -30.9 25.4Z"/><path d="M-25.4 30.9Q-255.6 289.5 -352.1 203.3Q-378.6 76.6 -39.5 6.5Z"/><path d="M-37.4 14.1Q-404.2 135.8 -448.8 0.0Q-404.2 -135.8 -37.4 -14.1Z"/><path d="M-39.5 -6.5Q-358.9 -72.6 -333.8 -192.7Q-242.3 -274.5 -25.4 -30.9Z"/><path d="M-30.9 -25.4Q-304.6 -268.9 -213.9 -370.4Q-80.6 -398.2 -6.5 -39.5Z"/><circle r="508" stroke-width="1.2" opacity=".6"/><circle r="258" stroke-width="1.6" stroke-dasharray="2 12" opacity=".8"/></g></svg><svg class="lr2" viewBox="-320 -320 640 640" aria-hidden="true"><g fill="none" stroke="#ff7ab0" stroke-width="1.4" opacity=".7"><path d="M-10.6 -28.1Q-74.4 -221.5 0.0 -246.0Q74.4 -221.5 10.6 -28.1Z"/><path d="M12.4 -27.3Q115.5 -232.2 193.0 -193.0Q232.2 -115.5 27.3 -12.4Z"/><path d="M28.1 -10.6Q270.2 -90.7 300.0 0.0Q270.2 90.7 28.1 10.6Z"/><path d="M27.3 12.4Q220.7 109.8 183.5 183.5Q109.8 220.7 12.4 27.3Z"/><path d="M10.6 28.1Q86.6 258.0 0.0 286.5Q-86.6 258.0 -10.6 28.1Z"/><path d="M-12.4 27.3Q-104.0 209.3 -173.9 173.9Q-209.3 104.0 -27.3 12.4Z"/><path d="M-28.1 10.6Q-245.9 82.6 -273.0 0.0Q-245.9 -82.6 -28.1 -10.6Z"/><path d="M-27.3 -12.4Q-255.2 -126.9 -212.1 -212.1Q-126.9 -255.2 -12.4 -27.3Z"/></g></svg><svg class="ar" viewBox="-260 -260 520 520" aria-hidden="true"><g fill="#e0457b" stroke="#14070f" stroke-width="3"><path d="M-22.1 -53.6C-69.3 -224.1 -69.3 -224.1 0.0 -230.0C69.3 -224.1 69.3 -224.1 22.1 -53.6Z"/><path d="M7.7 -57.5C43.0 -189.0 43.0 -189.0 95.0 -164.5C142.2 -131.7 142.2 -131.7 45.9 -35.4Z"/><path d="M35.4 -45.9C142.1 -153.4 142.1 -153.4 177.5 -102.5C203.9 -46.4 203.9 -46.4 57.5 -7.7Z"/><path d="M53.6 -22.1C170.5 -52.8 170.5 -52.8 175.0 0.0C170.5 52.8 170.5 52.8 53.6 22.1Z"/><path d="M57.5 7.7C213.8 48.6 213.8 48.6 186.2 107.5C149.0 160.9 149.0 160.9 35.4 45.9Z"/><path d="M45.9 35.4C138.4 128.2 138.4 128.2 92.5 160.2C41.8 184.0 41.8 184.0 7.7 57.5Z"/><path d="M22.1 53.6C72.3 233.9 72.3 233.9 0.0 240.0C-72.3 233.9 -72.3 233.9 -22.1 53.6Z"/><path d="M-7.7 57.5C-40.7 179.0 -40.7 179.0 -90.0 155.9C-134.7 124.8 -134.7 124.8 -45.9 35.4Z"/><path d="M-35.4 45.9C-138.6 149.7 -138.6 149.7 -173.2 100.0C-198.9 45.2 -198.9 45.2 -57.5 7.7Z"/><path d="M-53.6 22.1C-165.7 51.2 -165.7 51.2 -170.0 0.0C-165.7 -51.2 -165.7 -51.2 -53.6 -22.1Z"/><path d="M-57.5 -7.7C-218.8 -49.8 -218.8 -49.8 -190.5 -110.0C-152.5 -164.6 -152.5 -164.6 -35.4 -45.9Z"/><path d="M-45.9 -35.4C-145.9 -135.2 -145.9 -135.2 -97.5 -168.9C-44.1 -193.9 -44.1 -193.9 -7.7 -57.5Z"/></g><circle r="52" fill="#0b0508"/><circle r="7" fill="#f6f2f6"/></svg><div class="pt"><i class="f" style="left:16.2%;--s:9.7px;--d:19.2s;--dl:-18.2s;--x:-16px;--c:#e0457b"></i><i class="n" style="left:22.2%;--s:9.8px;--d:24.7s;--dl:-8.2s;--x:6px;--c:#e0457b"></i><i class="n" style="left:13.6%;--s:11.0px;--d:28.0s;--dl:-32.2s;--x:9px;--c:#be3c6e"></i><i class="f" style="left:22.8%;--s:9.1px;--d:20.1s;--dl:-14.3s;--x:5px;--c:#ff82b4"></i><i class="n" style="left:66.1%;--s:9.9px;--d:27.1s;--dl:-6.4s;--x:-48px;--c:#e0457b"></i><i class="n" style="left:60.2%;--s:13.5px;--d:26.5s;--dl:-26.4s;--x:-4px;--c:#be3c6e"></i><i class="f" style="left:25.4%;--s:6.9px;--d:30.5s;--dl:-2.8s;--x:-24px;--c:#be3c6e"></i><i class="n" style="left:70.6%;--s:11.6px;--d:33.7s;--dl:-4.0s;--x:-10px;--c:#ff82b4"></i><i class="f" style="left:48.0%;--s:6.1px;--d:28.7s;--dl:-26.0s;--x:9px;--c:#ff82b4"></i><i class="f" style="left:34.9%;--s:8.8px;--d:30.8s;--dl:-2.3s;--x:-49px;--c:#ff82b4"></i><i class="f" style="left:64.4%;--s:6.2px;--d:29.2s;--dl:-22.0s;--x:59px;--c:#be3c6e"></i><i class="f" style="left:38.3%;--s:9.8px;--d:18.4s;--dl:-15.7s;--x:-40px;--c:#e0457b"></i><i class="f" style="left:22.5%;--s:7.5px;--d:29.8s;--dl:-13.5s;--x:50px;--c:#be3c6e"></i><i class="f" style="left:44.2%;--s:9.1px;--d:32.1s;--dl:-27.9s;--x:44px;--c:#ff82b4"></i><i class="n" style="left:94.7%;--s:15.1px;--d:24.1s;--dl:-7.8s;--x:-50px;--c:#ff5c97"></i><i class="f" style="left:23.9%;--s:8.7px;--d:27.4s;--dl:-8.9s;--x:-60px;--c:#be3c6e"></i></div></div>
 <div class="wrap">
   <header>
     <img src="logo.png?v=36" alt="">
@@ -544,7 +587,7 @@ const T={
   cInd:"An indicator, not a buy or sell signal.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
   shareRsi:"Live RSI for BTC, ETH and SOL — free:",shareGold:"Gold & silver price per gram — free:",shareWi:"What if you had bought…? Try it free:",
   adPill:"Free RSI alerts in Telegram",adLive:"Live 24/7",
-  adH:"Know when your coins run hot or cold.",
+  adH:"Know when your coins run <span class=\"hot\">hot</span> or <span class=\"cold\">cold</span>.",
   adLead:"A free Telegram bot that messages you when a coin's RSI drops below 30 or climbs above 70. Closed candles only. <strong>No trading signals.</strong>",
   adCta:"Open the bot in Telegram",adT1:"100% free",adT2:"No sign-up",adT3:"No wallet connection",adAlso:"Also in the bot",adCostQ:"What does it cost?",adCostA:"Nothing. If paid extras ever come, everything on this page stays free.",adGuideH:"New to RSI? Start here",adGuideS:"Short guide: what under 30 and over 70 really mean",
   adF1:"Price alarms<small>A message when BTC hits 60,000 or drops 10%.</small>",adF2:"Morning overview<small>Your coins in one message, at your local morning.</small>",
@@ -605,7 +648,7 @@ const T={
   cInd:"Индикатор, не сигнал за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
   shareRsi:"RSI на живо за BTC, ETH и SOL — безплатно:",shareGold:"Цена на златото и среброто на грам — безплатно:",shareWi:"Ами ако беше купил…? Пробвай безплатно:",
   adPill:"Безплатни RSI известия в Telegram",adLive:"На живо 24/7",
-  adH:"Разбери кога монета е паднала или скочила твърде бързо.",
+  adH:"Разбери кога монета е <span class=\"cold\">паднала</span> или <span class=\"hot\">скочила</span> твърде бързо.",
   adLead:"Безплатен Telegram бот, който ти пише, когато RSI на монета падне под 30 или се качи над 70. Само затворени свещи. <strong>Без сигнали за търговия.</strong>",
   adCta:"Отвори бота в Telegram",adT1:"100% безплатно",adT2:"Без регистрация",adT3:"Без връзка с портфейл",adAlso:"Още в бота",adCostQ:"Колко струва?",adCostA:"Нищо. Ако някога има платени екстри, всичко на тази страница остава безплатно.",adGuideH:"Нов си в RSI? Започни оттук",adGuideS:"Кратко ръководство: какво наистина значат под 30 и над 70",
   adF1:"Ценови аларми<small>Съобщение, когато BTC стигне 60 000 или падне с 10%.</small>",adF2:"Сутрешен преглед<small>Твоите монети в едно съобщение, сутрин по твоето време.</small>",
