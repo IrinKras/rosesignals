@@ -16,6 +16,12 @@
 <meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og.png?v=37">
 <meta name="theme-color" content="#14070f">
 <link rel="icon" href="favicon.png?v=36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rose Signals">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1619,6 +1625,10 @@ document.querySelector(".privlink a").addEventListener("click",e=>{
   const u=new URL("privacy.html?lang="+st.lang,location.href).href;
   if(inTg&&tg.openLink){ e.preventDefault(); tg.openLink(u); } else e.currentTarget.href=u;
 });
+
+/* v40: инсталиране като приложение (PWA) — само в браузъра, не в Telegram */
+if(!inTg&&"serviceWorker" in navigator&&location.protocol==="https:") addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+if(new URLSearchParams(location.search).get("pwa")==="1") try{ gc("pwa-open"); }catch(e){}
 </script>
 </body>
 </html>
