@@ -325,6 +325,11 @@
   body.tg:not(.light) #sky{display:none}
   body.tg:not(.light) .panel{background:#1d0a1fd9;border-color:#ff5c9726}
   body.tg:not(.light) nav{background:#14070f;border-top-color:#ff5c9726}
+
+  /* v40.1: инсталирано като приложение на iPhone — съдържанието започва под часовника, не зад него */
+  body:not(.tg) .wrap{padding-top:calc(16px + env(safe-area-inset-top))}
+  body:not(.tg) nav{top:env(safe-area-inset-top)}
+  body:not(.tg):after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#14070f;z-index:60;pointer-events:none}
 </style>
 </head>
 <body>
