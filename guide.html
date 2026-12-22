@@ -76,6 +76,8 @@
   ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px;max-width:62ch}
   ol.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--rose);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:14px}
   figure{margin:8px 0 18px}
+  .buds img{display:block;width:100%;height:auto;border-radius:18px}
+  .buds .cap3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;font-size:13px;line-height:1.35;text-align:center;color:var(--muted)}
   .scale .bar{display:grid;grid-template-columns:30fr 40fr 30fr;border-radius:12px;overflow:hidden;font-weight:800;font-size:15px;color:#fff;text-align:center}
   .scale .z{padding:10px 4px}
   .scale .lo{background:var(--blue)} .scale .mid{background:var(--mid)} .scale .hi{background:var(--orange);color:#2a1606}
@@ -230,6 +232,7 @@
       <a href="#start">Getting started</a>
       <a href="#tools">Everything else in the bot</a>
       <a href="#research">Check a coin before you decide</a>
+      <a href="#plan">My plan</a>
       <a href="#app">The mini app</a>
       <a href="#privacy">Privacy and cost</a>
       <a href="#words">Glossary</a>
@@ -240,7 +243,7 @@
     <h2>What Rose Signals is, and what it isn't</h2>
     <p>Rose Signals is a free Telegram bot that watches the crypto market for you and tells you when something you care about happens: a coin's RSI enters an extreme zone, a price reaches your alarm, or a coin on your list moves a lot in a day.</p>
     <div class="two">
-      <div class="box yes"><h3>It is</h3><ul><li>Prices, alarms and summaries for the coins you choose</li><li>RSI alerts on closed candles for coins in the top 100</li><li>Calculators that show the maths, fees included</li><li>Short lessons, so the numbers make sense</li><li>Public facts to check a coin: real use, code, exchanges, new listings</li></ul></div>
+      <div class="box yes"><h3>It is</h3><ul><li>Prices, alarms and summaries for the coins you choose</li><li>RSI alerts on closed candles for coins in the top 100</li><li>Calculators that show the maths, fees included</li><li>Your own plan: you write the rules, the bot remembers them</li><li>Short lessons, so the numbers make sense</li><li>Public facts to check a coin: real use, code, exchanges, new listings</li></ul></div>
       <div class="box no"><h3>It isn't</h3><ul><li>“Buy now / sell now” calls or trade recommendations</li><li>Financial advice or a promise of profit</li><li>A wallet or exchange. It never touches your money or keys</li></ul></div>
     </div>
     <p>Every number the bot sends is information. What you do with it is your decision, and the guide below is here to help you make it with clear eyes.</p>
@@ -349,21 +352,47 @@
       <li><b>In circulation:</b> how much of the maximum supply already exists. A low share means many new coins are still to come, and they can weigh on the price.</li>
     </ul>
     <h3>📡 Listing radar: <code>/listings</code></h3>
-    <p>Every 10 minutes the bot reads the official lists of Binance, Coinbase, Upbit, OKX, Bybit, Kraken, KuCoin, Bitget, Gate and MEXC. If a coin you follow (Watchlist, RSI or an alarm) gets listed, or disappears from an exchange, you hear about it right away. A delisting warning gives you time to move coins you keep there. Prices often swing hard right after a listing: the message is a fact from the exchange, not a buy call. One button turns these alerts off.</p>
+    <p>Every 10 minutes the bot reads the official lists of Binance, Coinbase, Upbit, OKX, Bybit, Kraken, KuCoin, Bitget, Gate and MEXC. If a coin you follow (Watchlist, RSI or an alarm) gets listed, or disappears from an exchange, you hear about it right away. A delisting warning gives you time to move coins you keep there. Prices often swing hard right after a listing: the message is a fact from the exchange, not a buy call. The “🕓 Coming soon” part shows pairs an exchange has already added but doesn't trade yet. One button turns these alerts off.</p>
     <h3>📜 “And before?”: <code>/past BTC</code></h3>
     <p>What happened after daily RSI went under 30 or above 70 over the last 2 years: how many times the price was higher or lower 7 and 30 days later, and the median change. Daily RSI alerts carry one line of this. With fewer than 3 cases the bot says there are too few to tell. The past is not a promise: “9 out of 14” can turn into “0 out of 1” the next time.</p>
     <h3>🌹 Rose Wrapped: <code>/wrapped</code></h3>
     <p>Your year in crypto as six cards: a rose with one petal per coin you follow, your wildest day, the hot and cold RSI days, “what if” from 1 January, and your Rose type. No amounts and no wallet, only the coins you follow. The last card is made for sharing.</p>
   </section>
 
+  <section id="plan">
+    <h2>My plan: your rules, written while you're calm</h2>
+    <p>The hardest decisions come when the price is flying or falling. With <code>/plan</code> you write your rules ahead of time, while you're calm. The bot checks them on past prices, watches them every day, and reminds you in your own words when the moment comes.</p>
+    <figure class="buds"><img src="plan-rose.jpg?v=40" alt="A rose opening: bud, half open, full bloom" width="1200" height="430">
+      <div class="cap3"><span>Your conditions are far away</span><span>Getting closer</span><span>All of them are met</span></div>
+    </figure>
+    <ol class="steps">
+      <li><b>Coin and amount.</b> The amount is only a reminder. The bot never touches money.</li>
+      <li><b>When you want to get in.</b> Daily RSI under 30, 35 or 40, a price at least 10, 20 or 30% under the 90-day high, or your own coin price. If you pick several, all of them must be true together.</li>
+      <li><b>How big a drop you can take, and why.</b> One sentence to yourself. You'll see it exactly when you need it.</li>
+      <li><b>When you want to get out.</b> A target (+%), a limit (−%), daily RSI above 60, 70 or 80, and a review after 30, 90 or 180 days. Whichever comes first counts. You can also type your own percent for the target and the limit.</li>
+    </ol>
+    <h3>Before you save: a test on history</h3>
+    <p>The bot checks your rules on the last 3 years (or as much history as the coin has): how many times the conditions were met, what happened 7, 30 and 90 days later, how deep the drop went and how the whole plan ended. If you don't like the past, change the rules or drop the plan. Fees aren't included, and the past is not a promise.</p>
+    <h3>After that</h3>
+    <ul class="dots">
+      <li><b>One check a day,</b> after the daily candle closes. Messages come from 8:00 Sofia time, at most one a day for all your plans together.</li>
+      <li><b>You decide:</b> “I follow my plan”, “Skip this time” or “Change the plan”. The bot doesn't buy or sell for you.</li>
+      <li><b>Review:</b> on the day you chose, you see how the coin moved next to BTC, ETH, gold or cash, and next to the market. Go on, change the targets or close the plan.</li>
+      <li><b>Picture:</b> you can save your plan as a picture. The amount stays hidden unless you turn it on.</li>
+    </ul>
+    <p class="small">Good to know: the price is checked once a day, so in a sharp fall it can go well below your limit before you get a message. If you want to know sooner, set a price alarm too. Up to 3 active plans, free. The list is in <code>/plans</code>.</p>
+  </section>
+
   <section id="app">
     <h2>The mini app</h2>
     <p>Tap <b>📱 App</b> next to the message box. It opens inside Telegram and follows your light or dark theme.</p>
     <ul class="dots">
-      <li><b>Rose:</b> each petal is a coin, its length is the RSI. Switch between your coins, the top 20 and AI coins, and between 4 hours and 1 day. Tap a coin to see its gauge and 30-day history.</li>
+      <li><b>Rose:</b> each petal is a coin, its length is the RSI. Switch between your coins, the top 20 and AI coins, and between 4 hours and 1 day. The time frame is written beside every number, because RSI on 4 hours and on 1 day is often very different. Your plan always uses 1 day. Tap a coin to see its gauge and 30-day history.</li>
       <li><b>Alarms:</b> a quick start: tap a coin and the bot opens an alarm for it.</li>
       <li><b>Tools:</b> converter, “what if”, compare, DCA, gold and silver, the karat calculator.</li>
     </ul>
+    <h3>Put it on your phone</h3>
+    <p>The site can open from its own icon, like an app. Open <b>irinkras.github.io/rosesignals</b>. On iPhone (Safari): Share → “Add to Home Screen”. On Android (Chrome): the ⋮ menu → “Install app” or “Add to Home screen”. Plans and alerts stay in the bot.</p>
   </section>
 
   <section id="privacy">
@@ -419,6 +448,7 @@
       <a href="#start-bg">Първи стъпки</a>
       <a href="#tools-bg">Всичко друго в бота</a>
       <a href="#research-bg">Провери монета, преди да решиш</a>
+      <a href="#plan-bg">Моят план</a>
       <a href="#app-bg">Мини приложението</a>
       <a href="#privacy-bg">Поверителност и цена</a>
       <a href="#words-bg">Речник</a>
@@ -429,7 +459,7 @@
     <h2>Какво е Rose Signals и какво не е</h2>
     <p>Rose Signals е безплатен Telegram бот, който следи крипто пазара вместо теб и ти казва, когато се случи нещо важно за теб: RSI на монета влезе в крайна зона, цена стигне твоята аларма или монета от списъка ти се движи силно за деня.</p>
     <div class="two">
-      <div class="box yes"><h3>Това е</h3><ul><li>Цени, аларми и прегледи за монетите, които избереш</li><li>RSI известия на затворени свещи за монети от топ 100</li><li>Калкулатори, които показват сметката, с таксите</li><li>Кратки уроци, за да имат смисъл числата</li><li>Публични факти за проверка на монета: реална употреба, код, борси, нови листвания</li></ul></div>
+      <div class="box yes"><h3>Това е</h3><ul><li>Цени, аларми и прегледи за монетите, които избереш</li><li>RSI известия на затворени свещи за монети от топ 100</li><li>Калкулатори, които показват сметката, с таксите</li><li>Твоят собствен план: правилата ги пишеш ти, ботът ги помни</li><li>Кратки уроци, за да имат смисъл числата</li><li>Публични факти за проверка на монета: реална употреба, код, борси, нови листвания</li></ul></div>
       <div class="box no"><h3>Това не е</h3><ul><li>Препоръки „купи сега / продай сега“</li><li>Финансов съвет или обещание за печалба</li><li>Портфейл или борса. Ботът никога не докосва парите или ключовете ти</li></ul></div>
     </div>
     <p>Всяко число, което ботът праща, е информация. Какво ще направиш с нея, решаваш ти, а това ръководство е тук, за да решаваш с ясна глава.</p>
@@ -538,21 +568,47 @@
       <li><b>В обращение:</b> колко от максималния брой монети вече съществуват. Нисък дял значи, че предстоят още много нови монети, а те могат да натискат цената.</li>
     </ul>
     <h3>📡 Радар за листвания: <code>/listings</code></h3>
-    <p>На всеки 10 минути ботът чете официалните списъци на Binance, Coinbase, Upbit, OKX, Bybit, Kraken, KuCoin, Bitget, Gate и MEXC. Ако монета, която следиш (Watchlist, RSI или аларма), влезе в борса или изчезне от някоя, научаваш веднага. Предупреждението за делистване ти дава време да преместиш монетите, които държиш там. Цената често се люшка силно веднага след листване: съобщението е факт от борсата, не препоръка за покупка. С един бутон спираш тези известия.</p>
+    <p>На всеки 10 минути ботът чете официалните списъци на Binance, Coinbase, Upbit, OKX, Bybit, Kraken, KuCoin, Bitget, Gate и MEXC. Ако монета, която следиш (Watchlist, RSI или аларма), влезе в борса или изчезне от някоя, научаваш веднага. Предупреждението за делистване ти дава време да преместиш монетите, които държиш там. Цената често се люшка силно веднага след листване: съобщението е факт от борсата, не препоръка за покупка. Разделът „🕓 Предстои“ показва двойки, които борсата вече е добавила, но още не търгува. С един бутон спираш тези известия.</p>
     <h3>📜 „А преди?“: <code>/past BTC</code></h3>
     <p>Какво е ставало, след като дневният RSI е падал под 30 или е минавал над 70 през последните 2 години: колко пъти цената е била по-висока или по-ниска след 7 и след 30 дни и каква е средната промяна. Дневните RSI известия носят един ред от това. Ако случаите са под 3, ботът казва, че са твърде малко за извод. Миналото не е обещание: „9 от 14“ следващия път може да стане „0 от 1“.</p>
     <h3>🌹 Rose Wrapped: <code>/wrapped</code></h3>
     <p>Твоята година в крипто в шест карти: роза с по едно листенце за всяка монета, която следиш, най-силният ти ден, студените и горещите RSI дни, „ами ако“ от 1 януари и твоят „тип“. Без суми и без портфейл, само монетите, които следиш. Последната карта е направена за споделяне.</p>
   </section>
 
+  <section id="plan-bg">
+    <h2>Моят план: твоите правила, написани на спокойствие</h2>
+    <p>Най-трудните решения се взимат, когато цената лети нагоре или пада. С <code>/plan</code> пишеш правилата си предварително, докато си спокоен. Ботът ги проверява върху историята, следи ги всеки ден и ти ги напомня с твоите собствени думи, когато моментът дойде.</p>
+    <figure class="buds"><img src="plan-rose.jpg?v=40" alt="Роза, която се отваря: пъпка, полуотворена и разцъфнала" width="1200" height="430">
+      <div class="cap3"><span>Условията ти са далеч</span><span>Наближават</span><span>Изпълнени са всички</span></div>
+    </figure>
+    <ol class="steps">
+      <li><b>Монета и сума.</b> Сумата е само за напомняне. Ботът не пипа пари.</li>
+      <li><b>Кога искаш да влезеш.</b> Дневен RSI под 30, 35 или 40, цена поне 10, 20 или 30% под върха за 90 дни, или твоя цена на монетата. Ако избереш няколко, трябва да са изпълнени всички заедно.</li>
+      <li><b>Колко спад понасяш и защо.</b> Едно изречение до себе си. Ще го видиш точно когато ти трябва.</li>
+      <li><b>Кога искаш да излезеш.</b> Цел (+%), граница (−%), дневен RSI над 60, 70 или 80 и преглед след 30, 90 или 180 дни. Важи първото, което се изпълни. За целта и границата можеш да напишеш и свой процент.</li>
+    </ol>
+    <h3>Преди да запазиш: тест върху историята</h3>
+    <p>Ботът проверява правилата ти върху последните 3 години (или колкото история има монетата): колко пъти условията са се изпълнили, какво е станало след 7, 30 и 90 дни, колко дълбок е бил спадът и как е завършвал целият план. Ако миналото не ти харесва, промени правилата или се откажи. Тестът е без такси и е минало, не обещание.</p>
+    <h3>После</h3>
+    <ul class="dots">
+      <li><b>Проверка веднъж на ден,</b> след като дневната свещ затвори. Съобщението идва от 8:00 българско време, най-много едно на ден за всичките ти планове.</li>
+      <li><b>Ти решаваш:</b> „Следвам плана си“, „Пропускам сега“ или „Промени плана“. Ботът не купува и не продава вместо теб.</li>
+      <li><b>Преглед:</b> на избрания ден виждаш как се е движила монетата спрямо BTC, ETH, злато или пари в брой и спрямо пазара. Продължаваш, променяш целите или затваряш плана.</li>
+      <li><b>Картинка:</b> можеш да запазиш плана си като картинка. Сумата не се вижда, освен ако сам я включиш.</li>
+    </ul>
+    <p class="small">Добре е да знаеш: цената се гледа веднъж на ден, затова при рязък спад тя може да мине доста под границата ти, преди да получиш съобщение. Ако искаш да разбереш по-бързо, сложи и ценова аларма. До 3 активни плана, безплатно. Списъкът е в <code>/plans</code>.</p>
+  </section>
+
   <section id="app-bg">
     <h2>Мини приложението</h2>
     <p>Натисни <b>📱 Приложение</b> до полето за съобщение. Отваря се в Telegram и следва светлата или тъмната ти тема.</p>
     <ul class="dots">
-      <li><b>Роза:</b> всяко листенце е монета, а дължината му е RSI. Превключвай между твоите монети, топ 20 и AI монетите, и между 4 часа и 1 ден. Докосни монета, за да видиш уреда и историята за 30 дни.</li>
+      <li><b>Роза:</b> всяко листенце е монета, а дължината му е RSI. Превключвай между твоите монети, топ 20 и AI монетите, и между 4 часа и 1 ден. Периодът е написан до всяко число, защото RSI на 4 часа и на 1 ден често са много различни. Твоят план винаги гледа 1 ден. Докосни монета, за да видиш уреда и историята за 30 дни.</li>
       <li><b>Аларми:</b> бърз старт: докосваш монета и ботът отваря аларма за нея.</li>
       <li><b>Инструменти:</b> конвертор, „Ами ако?“, сравнение, DCA, злато и сребро, калкулатор за карати.</li>
     </ul>
+    <h3>Сложи го на телефона си</h3>
+    <p>Сайтът може да се отваря с икона като приложение. Отвори <b>irinkras.github.io/rosesignals</b>. На iPhone (Safari): Share (Споделяне) → „Add to Home Screen“ (на началния екран). На Android (Chrome): менюто ⋮ → „Инсталиране на приложението“ или „Добавяне към началния екран“. Плановете и известията остават в бота.</p>
   </section>
 
   <section id="privacy-bg">
