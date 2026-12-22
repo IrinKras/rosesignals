@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rose Signals Live · RSI, gold per gram, crypto calculators</title>
-<meta name="description" content="Free crypto tools: live RSI for the top 20 coins, gold, silver, platinum and palladium prices, DCA and what-if calculators, price alerts in Telegram. No trading signals. Not financial advice.">
+<meta name="description" content="Free crypto tools: live RSI for the top 20 coins, gold, silver, platinum and palladium prices, DCA and what-if calculators, price alerts in Telegram. Signals from your coins. The decision is yours. Not financial advice.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://irinkras.github.io/rosesignals/">
 <meta property="og:title" content="Rose Signals · Free crypto tools">
-<meta property="og:description" content="Live RSI · gold & metals · DCA calculator · alerts in Telegram. No trading signals.">
+<meta property="og:description" content="Live RSI · gold & metals · DCA calculator · alerts in Telegram. Signals from your coins, the decision is yours.">
 <meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png?v=37">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -382,7 +382,7 @@
     <div class="roseLeg" id="roseLeg"></div>
     <div class="small" style="text-align:center;margin:0 0 10px" data-t="roseHint">Long petal = the price rose fast. Tap a coin for details.</div>
     <div class="rlist" id="mapBody"><div class="empty" data-t="loading">Loading…</div></div>
-    <div class="mnote" data-t="mapNote">🔒 Closed candles only · no repainting. RSI is an indicator, not a buy or sell signal.</div>
+    <div class="mnote" data-t="mapNote">🔒 Closed candles only · no repainting. RSI is an indicator, not a recommendation to buy or sell.</div>
     <button class="ghost" data-share="map" data-t="mapShare" style="margin-top:10px">📸 Share the RSI map</button>
     <canvas class="card" id="card-map" width="1080" height="1350"></canvas>
   </section>
@@ -548,7 +548,7 @@
     <a class="cta" data-link="app_cv" data-t="cvCta">💱 200+ coins in the bot</a>
   </section>
 
-  <footer data-t="foot">Prices: CoinGecko and Coinbase. Information and tools — no trading signals, not financial advice.</footer>
+  <footer data-t="foot">Prices: CoinGecko and Coinbase. Information and tools, not financial advice. The decision is yours.</footer>
   <div class="privlink"><a href="privacy.html" data-t="privLink">Privacy</a></div>
 </div>
 
@@ -572,12 +572,12 @@ const T={
   histL:(n,tf)=>tf==="1d"?`Last ${n} days · daily RSI`:`Last ${n} × 4h candles (${Math.round(n/6)} days)`,
   hBelow:"below 30",hAbove:"above 70",hLow:"lowest",hHigh:"highest",
   mapH:"RSI map",moreBtn:"▾ More: RSI history and the RSI map (top 20 · AI · mine)",mapSub:"Daily and 4-hour RSI. Tap a coin to see it on the gauge.",
-  mapNote:"🔒 Closed candles only · no repainting. 🔔 = the bot already messages you about it. RSI is an indicator, not a buy or sell signal.",
+  mapNote:"🔒 Closed candles only · no repainting. 🔔 = the bot already messages you about it. RSI is an indicator, not a recommendation to buy or sell.",
   mTop:"Top 20",mAi:"🤖 AI",mMine:"⭐ Mine",mMineEmpty:"No coins here yet. Add coins in ⭐ My coins, or turn on an RSI alert above.",
   cMapAi:"RSI map · AI coins",cMapMine:"RSI map · my coins",rsiAlertOn:c=>`🔔 The bot already messages you about ${c} · see your RSI coins`,mapShare:"📸 Share the RSI map",
   mBelow:"below 30 (1d)",mMid:"between 30–70",mAbove:"above 70 (1d)",mCoin:"COIN",mapErr:"Couldn't load the map right now. Try again in a minute.",
   shareMap:"RSI map of the top 20 coins — free:",cMapT:"RSI map · top 20",
-  rsiInd:"RSI shows how strong the recent move was — it doesn't predict the next one. A coin can stay below 30 or above 70 for days. One piece of information, not a buy or sell signal.",
+  rsiInd:"RSI shows how strong the recent move was — it doesn't predict the next one. A coin can stay below 30 or above 70 for days. One piece of information, not a recommendation to buy or sell.",
   rsiCta:"🔔 Ping me when RSI enters a zone",rsiAlert:(c,f)=>`🔔 Message me when ${c} goes below 30 / above 70`,rsiAlertNo:"🔔 Bot alerts cover the top 10 coins: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Share as image",
   zLow:"In the blue zone — below 30",zHigh:"In the orange zone — above 70",zMid:"Between 30 and 70 — nothing unusual",
   closed:(d)=>`Last closed ${d} candle · Coinbase`,loading:"Loading…",err:"Couldn't load prices right now. Try again in a minute.",
@@ -601,17 +601,17 @@ const T={
   line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`,line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
   cvH:"Converter",cvSub:"Crypto ↔ dollars, euros, gold. Live prices.",cvCta:"💱 200+ coins in the bot",
   privLink:"🔒 Privacy",
-  foot:"Prices: CoinGecko and Coinbase. Information and tools — no trading signals, not financial advice. Anonymous visit counter (GoatCounter): no cookies, no personal data.",
+  foot:"Prices: CoinGecko and Coinbase. Information and tools, not financial advice. The decision is yours. Anonymous visit counter (GoatCounter): no cookies, no personal data.",
   cRsiT:"RSI(14) right now",cGoldT:"Gold & silver today",cWiT:"What if you had bought…?",cWorth:"would be worth today:",
-  cInd:"An indicator, not a buy or sell signal.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
+  cInd:"An indicator, not a recommendation to buy or sell.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
   shareRsi:"Live RSI for BTC, ETH and SOL — free:",shareGold:"Gold & silver price per gram — free:",shareWi:"What if you had bought…? Try it free:",
-  adPill:"Free RSI alerts in Telegram",adLive:"Live 24/7",
+  adPill:"Signals from your coins. The decision is yours.",adLive:"Live 24/7",
   adH:"Know when your coins run <span class=\"hot\">hot</span> or <span class=\"cold\">cold</span>.",
-  adLead:"A free Telegram bot that messages you when a coin's RSI drops below 30 or climbs above 70. Closed candles only. <strong>No trading signals.</strong>",
+  adLead:"A free Telegram bot that messages you when a coin's RSI drops below 30 or climbs above 70. Closed candles only. <strong>No sign-up, no wallet.</strong>",
   adCta:"Open the bot in Telegram",adT1:"100% free",adT2:"No sign-up",adT3:"No wallet connection",adAlso:"Also in the bot",adCostQ:"What does it cost?",adCostA:"Nothing. If paid extras ever come, everything on this page stays free.",adGuideH:"New to RSI? Start here",adGuideS:"Short guide: what under 30 and over 70 really mean",
   adF1:"Price alarms<small>A message when BTC hits 60,000 or drops 10%.</small>",adF2:"Morning overview<small>Your coins in one message, at your local morning.</small>",
   adF3:"What if you had bought?<small>Any coin, any amount, any date. Or every month.</small>",adF4:"Prices in any chat<small>Type @RoseSignalsBG_bot BTC in a group or a DM.</small>",
-  adMsg:"📉 <b>SOL · RSI on 1d: 28.4</b><br>Entered the zone below 30 (textbook “oversold”).<br>Price: 56.32 $<br><br>🔒 <em>On a closed 1d candle: this value won't change.</em><br><em>An indicator, not a buy signal. The price can keep falling.</em>",
+  adMsg:"📉 <b>SOL · RSI on 1d: 28.4</b><br>Entered the zone below 30 (textbook “oversold”).<br>Price: 56.32 $<br><br>🔒 <em>On a closed 1d candle: this value won't change.</em><br><em>An indicator, not advice to buy. The price can keep falling.</em>",
   adCap:"Example of a real bot message. Information, not financial advice.",adTry:"Live right now · try it",
   tMine:"My coins",mineH:"My coins",mineSub:"Your coins with live prices, 24h change, 7-day chart and daily RSI.",edit:"✏️ Edit",done:"✅ Done",
   mineEmpty:"No coins yet. Add one below — or start with the three most popular:",mineQuick:"⚡ BTC + ETH + SOL",sinceL:(d,p,f)=>`📌 Since you added it ${d} at ${f}: ${p}`,sinceD:n=>n<1?"today":`${n} ${n===1?"day":"days"} ago`,
@@ -633,12 +633,12 @@ const T={
   histL:(n,tf)=>tf==="1d"?`Последните ${n} дни · дневен RSI`:`Последните ${n} свещи по 4ч (${Math.round(n/6)} дни)`,
   hBelow:"под 30",hAbove:"над 70",hLow:"най-нисък",hHigh:"най-висок",
   mapH:"RSI карта",moreBtn:"▾ Още: RSI история и RSI карта (топ 20 · AI · моите)",mapSub:"Дневен и 4-часов RSI. Докосни монета, за да я видиш на циферблата.",
-  mapNote:"🔒 Само затворени свещи · без пренарисуване. 🔔 = ботът вече ти пише за нея. RSI е индикатор, не сигнал за покупка или продажба.",
+  mapNote:"🔒 Само затворени свещи · без пренарисуване. 🔔 = ботът вече ти пише за нея. RSI е индикатор, не препоръка за покупка или продажба.",
   mTop:"Топ 20",mAi:"🤖 AI",mMine:"⭐ Моите",mMineEmpty:"Още няма монети тук. Добави в ⭐ Моите монети или включи RSI известие отгоре.",
   cMapAi:"RSI карта · AI монети",cMapMine:"RSI карта · моите монети",rsiAlertOn:c=>`🔔 Вече ти пишем за ${c} · виж RSI монетите си`,mapShare:"📸 Сподели RSI картата",
   mBelow:"под 30 (1д)",mMid:"между 30–70",mAbove:"над 70 (1д)",mCoin:"МОНЕТА",mapErr:"Картата не се зареди. Опитай пак след минута.",
   shareMap:"RSI карта на топ 20 монети — безплатно:",cMapT:"RSI карта · топ 20",
-  rsiInd:"RSI показва колко силно се е движила цената досега — не предсказва следващото движение. Монета може да стои под 30 или над 70 дни наред. Една информация, не сигнал за покупка или продажба.",
+  rsiInd:"RSI показва колко силно се е движила цената досега — не предсказва следващото движение. Монета може да стои под 30 или над 70 дни наред. Една информация, не препоръка за покупка или продажба.",
   rsiCta:"🔔 Пиши ми, когато RSI влезе в зона",rsiAlert:(c,f)=>`🔔 Пиши ми, когато ${c} мине под 30 / над 70`,rsiAlertNo:"🔔 Ботът пише за топ 10 монети: BTC, ETH, SOL, XRP, DOGE, ADA, LINK, AVAX, LTC, DOT",shareImg:"📸 Сподели като картинка",
   zLow:"В синята зона — под 30",zHigh:"В оранжевата зона — над 70",zMid:"Между 30 и 70 — нищо необичайно",
   closed:(d)=>`Последна затворена свещ ${d} · Coinbase`,loading:"Зареждам…",err:"Не успях да заредя цените. Опитай пак след минута.",
@@ -662,17 +662,17 @@ const T={
   line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`,line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
   cvH:"Конвертор",cvSub:"Крипто ↔ долари, евро, злато. Цени на живо.",cvCta:"💱 200+ монети в бота",
   privLink:"🔒 Поверителност",
-  foot:"Цени: CoinGecko и Coinbase. Информация и инструменти — без сигнали за търговия, не е финансов съвет. Анонимен брояч на посещения (GoatCounter): без бисквитки и без лични данни.",
+  foot:"Цени: CoinGecko и Coinbase. Информация и инструменти, не финансов съвет. Решението е твое. Анонимен брояч на посещения (GoatCounter): без бисквитки и без лични данни.",
   cRsiT:"RSI(14) в момента",cGoldT:"Злато и сребро днес",cWiT:"Ами ако беше купил…?",cWorth:"днес щяха да струват:",
-  cInd:"Индикатор, не сигнал за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
+  cInd:"Индикатор, не препоръка за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
   shareRsi:"RSI на живо за BTC, ETH и SOL — безплатно:",shareGold:"Цена на златото и среброто на грам — безплатно:",shareWi:"Ами ако беше купил…? Пробвай безплатно:",
-  adPill:"Безплатни RSI известия в Telegram",adLive:"На живо 24/7",
+  adPill:"Сигнали от твоите монети. Решението е твое.",adLive:"На живо 24/7",
   adH:"Разбери кога монета е <span class=\"cold\">паднала</span> или <span class=\"hot\">скочила</span> твърде бързо.",
-  adLead:"Безплатен Telegram бот, който ти пише, когато RSI на монета падне под 30 или се качи над 70. Само затворени свещи. <strong>Без сигнали за търговия.</strong>",
+  adLead:"Безплатен Telegram бот, който ти пише, когато RSI на монета падне под 30 или се качи над 70. Само затворени свещи. <strong>Без регистрация, без портфейл.</strong>",
   adCta:"Отвори бота в Telegram",adT1:"100% безплатно",adT2:"Без регистрация",adT3:"Без връзка с портфейл",adAlso:"Още в бота",adCostQ:"Колко струва?",adCostA:"Нищо. Ако някога има платени екстри, всичко на тази страница остава безплатно.",adGuideH:"Нов си в RSI? Започни оттук",adGuideS:"Кратко ръководство: какво наистина значат под 30 и над 70",
   adF1:"Ценови аларми<small>Съобщение, когато BTC стигне 60 000 или падне с 10%.</small>",adF2:"Сутрешен преглед<small>Твоите монети в едно съобщение, сутрин по твоето време.</small>",
   adF3:"Ами ако беше купил?<small>Всяка монета, сума и дата. Или всеки месец.</small>",adF4:"Цени във всеки чат<small>Напиши @RoseSignalsBG_bot BTC в група или в личен чат.</small>",
-  adMsg:"📉 <b>SOL · RSI на 1д: 28.4</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br>Цена: 56.32 $<br><br>🔒 <em>На затворена дневна свещ: тази стойност няма да се промени.</em><br><em>Индикатор, не сигнал за покупка. Цената може да падне още.</em>",
+  adMsg:"📉 <b>SOL · RSI на 1д: 28.4</b><br>Влезе в зона под 30 (по учебник „препродаден“).<br>Цена: 56.32 $<br><br>🔒 <em>На затворена дневна свещ: тази стойност няма да се промени.</em><br><em>Индикатор, не препоръка за покупка. Цената може да падне още.</em>",
   adCap:"Пример за истинско съобщение от бота. Информация, не финансов съвет.",adTry:"На живо в момента · пробвай",
   tMine:"Мои",mineH:"Моите монети",mineSub:"Твоите монети с цена на живо, промяна за 24ч, графика за 7 дни и дневен RSI.",edit:"✏️ Редактирай",done:"✅ Готово",
   mineEmpty:"Още нямаш монети. Добави отдолу — или започни с трите най-популярни:",mineQuick:"⚡ BTC + ETH + SOL",sinceL:(d,p,f)=>`📌 Добавена ${d} при ${f}: ${p}`,sinceD:n=>n<1?"днес":`преди ${n} ${n===1?"ден":"дни"}`,
