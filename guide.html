@@ -628,6 +628,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest("[data-gc]"); if
 const STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href$=".pdf"]'); if(!a||!STANDALONE) return;
   e.preventDefault(); const u=new URL(a.getAttribute("href"),location.href).href;
+  /* iPhone: всичко в нашия адрес остава вътре в приложението без връщане; чужд адрес се отваря в прозорец с „Готово“ */
+  if(navigator.standalone===true){ location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u)); return; }
   const w=window.open(u,"_blank","noopener"); if(!w) location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u)); });
 
 setLang(lang,false); gc("guide-"+lang);
