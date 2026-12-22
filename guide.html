@@ -624,6 +624,11 @@ function gc(p){ if(GC_OFF) return; const ev={path:p,title:p,event:true};
   s.dataset.goatcounter="https://rosesignals.goatcounter.com/count"; s.dataset.goatcounterSettings=JSON.stringify({no_onload:true});
   s.onload=()=>gcQ.splice(0).forEach(ev=>{ try{ goatcounter.count(ev); }catch(e){} }); document.head.appendChild(s); })();
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-gc]"); if(a) gc(a.dataset.gc); });
+/* v40.3: инсталирано като приложение — PDF се отваря в отделен прозорец (иначе няма връщане назад) */
+const STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+document.addEventListener("click",e=>{ const a=e.target.closest('a[href$=".pdf"]'); if(!a||!STANDALONE) return;
+  e.preventDefault(); const u=new URL(a.getAttribute("href"),location.href).href;
+  const w=window.open(u,"_blank","noopener"); if(!w) location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u)); });
 
 setLang(lang,false); gc("guide-"+lang);
 { const src=(qs.get("s")||"").replace(/[^a-z]/g,"").slice(0,12); if(src) gc("guide-from-"+src); }
