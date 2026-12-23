@@ -693,11 +693,21 @@ function gc(p){ if(GC_OFF) return; const ev={path:p,title:p,event:true};
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-gc]"); if(a) gc(a.dataset.gc); });
 /* v40.3: инсталирано като приложение — PDF се отваря в отделен прозорец (иначе няма връщане назад) */
 const STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-document.addEventListener("click",e=>{ const a=e.target.closest('a[href$=".pdf"]'); if(!a||!STANDALONE) return;
-  e.preventDefault(); const u=new URL(a.getAttribute("href"),location.href).href;
-  /* iPhone: всичко в нашия адрес остава вътре в приложението без връщане; чужд адрес се отваря в прозорец с „Готово“ */
-  if(navigator.standalone===true){ location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u)); return; }
-  const w=window.open(u,"_blank","noopener"); if(!w) location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u)); });
+/* v43.1: в инсталираното приложение файлът се дава на телефона (преглед, „Запази във Файлове“, печат).
+   Преди минаваше през прегледа на Google, който понякога връща празна страница. */
+const pdfs={};
+function pdfFile(u){ return pdfs[u]||(pdfs[u]=fetch(u,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); })
+  .then(b=>new File([b],"Rose-Signals-"+u.split("/").pop(),{type:"application/pdf"})).catch(e=>{ delete pdfs[u]; throw e; })); }
+const canShare=()=>{ try{ return !!navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.pdf",{type:"application/pdf"})]}); }catch(e){ return false; } };
+if(STANDALONE&&canShare()) addEventListener("load",()=>setTimeout(()=>pdfFile(new URL("guide-"+lang+".pdf",location).href).catch(()=>{}),1200));
+document.addEventListener("click",async e=>{ const a=e.target.closest('a[href$=".pdf"]'); if(!a||!STANDALONE) return;
+  e.preventDefault(); const u=a.href, google=()=>location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u));
+  if(!canShare()){ if(navigator.standalone===true){ google(); return; } const w=window.open(u,"_blank","noopener"); if(!w) google(); return; }
+  if(a.dataset.busy) return; a.dataset.busy="1"; const old=a.dataset.old||(a.dataset.old=a.textContent), bg=lang==="bg", say=x=>{ a.textContent=x; };
+  say(bg?"Зареждам…":"Loading…");
+  try{ const f=await pdfFile(u); try{ await navigator.share({files:[f]}); say(old); }catch(x){ say(x&&x.name==="NotAllowedError"?(bg?"Готово, натисни пак":"Ready, tap again"):old); } }
+  catch(x){ say(bg?"Няма връзка, опитай пак":"No connection, try again"); }
+  delete a.dataset.busy; });
 
 setLang(lang,false); gc("guide-"+lang);
 { const src=(qs.get("s")||"").replace(/[^a-z]/g,"").slice(0,12); if(src) gc("guide-from-"+src); }
