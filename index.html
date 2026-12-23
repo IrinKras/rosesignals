@@ -589,7 +589,7 @@
     <a class="cta" data-link="app_cv" data-t="cvCta">💱 200+ coins in the bot</a>
   </section>
 
-  <footer data-t="foot">Prices: CoinGecko and Coinbase. Information and tools, not financial advice. The decision is yours.</footer>
+  <footer data-t="foot">Prices: CoinGecko, Coinbase and Binance. Information and tools, not financial advice. The decision is yours.</footer>
   <a class="a2badge" id="a2badge" hidden href="https://alternativeto.net/software/rose-signals/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener"></a>
   <div class="privlink"><a href="privacy.html" data-t="privLink">Privacy</a></div>
 </div>
@@ -646,11 +646,11 @@ const T={
   dLine2:(n,i)=>`${n} buys · invested ${i}`,dAvg:"Average buy price",dNow:"Price now",dWorst:"Worst moment on the way",dLump:"If you had put it all in at the start",
   dcaLegV:"Value",dcaLegI:"Invested",dRem:(s,a,f)=>`⏰ Remind me in the bot: ${a} in ${s} ${f}`,cWorthD:"worth today",
   note:"The past doesn't guarantee the future. Not investment advice.",wiCta:"🔮 More coins & dates in the bot",
-  p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year","2y":"2 years","3y":"3 years"},wiLong:(c)=>`${c}: for more than 1 year I need Coinbase prices, and it isn't on Coinbase. Pick 1 year, or try it in the bot.`,
+  p:{"1m":"1 month","3m":"3 months","6m":"6 months","1y":"1 year","2y":"2 years","3y":"3 years"},wiLong:(c)=>`${c}: I couldn't get prices that far back. Pick a shorter period, or try again in a moment.`,
   line1:(a,s,d)=>`${a} in ${s} on ${d} would be worth today:`,line2:(t,n,m)=>`Price then: ${t} · now: ${n} · ×${m}`,
   cvH:"Converter",cvSub:"Crypto ↔ dollars, euros, gold. Live prices.",cvCta:"💱 200+ coins in the bot",
   privLink:"🔒 Privacy",
-  foot:"Prices: CoinGecko and Coinbase. Information and tools, not financial advice. The decision is yours. Anonymous visit counter (GoatCounter): no cookies, no personal data.",
+  foot:"Prices: CoinGecko, Coinbase and Binance. Information and tools, not financial advice. The decision is yours. Anonymous visit counter (GoatCounter): no cookies, no personal data.",
   cRsiT:"RSI(14) right now",cGoldT:"Gold & silver today",cWiT:"What if you had bought…?",cWorth:"would be worth today:",
   cInd:"An indicator, not a recommendation to buy or sell.",scan:"Scan the QR code or open:",free:"free • English & Bulgarian",
   shareRsi:"Live RSI for BTC, ETH and SOL — free:",shareGold:"Gold & silver price per gram — free:",shareWi:"What if you had bought…? Try it free:",
@@ -715,11 +715,11 @@ const T={
   dLine2:(n,i)=>`${n} покупки · вложено ${i}`,dAvg:"Средна цена на покупка",dNow:"Цена сега",dWorst:"Най-лош момент по пътя",dLump:"Ако беше вложил всичко в началото",
   dcaLegV:"Стойност",dcaLegI:"Вложено",dRem:(s,a,f)=>`⏰ Напомняй ми в бота: ${a} в ${s} ${f}`,cWorthD:"днес струват",
   note:"Миналото не гарантира бъдещето. Не е инвестиционен съвет.",wiCta:"🔮 Още монети и дати в бота",
-  p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година","2y":"2 години","3y":"3 години"},wiLong:(c)=>`${c}: за повече от 1 година ми трябват цени от Coinbase, а там я няма. Избери 1 година или пробвай в бота.`,
+  p:{"1m":"1 месец","3m":"3 месеца","6m":"6 месеца","1y":"1 година","2y":"2 години","3y":"3 години"},wiLong:(c)=>`${c}: не успях да взема толкова стари цени. Избери по-къс период или пробвай пак след малко.`,
   line1:(a,s,d)=>`${a} в ${s} на ${d} днес щяха да струват:`,line2:(t,n,m)=>`Цена тогава: ${t} · сега: ${n} · ×${m}`,
   cvH:"Конвертор",cvSub:"Крипто ↔ долари, евро, злато. Цени на живо.",cvCta:"💱 200+ монети в бота",
   privLink:"🔒 Поверителност",
-  foot:"Цени: CoinGecko и Coinbase. Информация и инструменти, не финансов съвет. Решението е твое. Анонимен брояч на посещения (GoatCounter): без бисквитки и без лични данни.",
+  foot:"Цени: CoinGecko, Coinbase и Binance. Информация и инструменти, не финансов съвет. Решението е твое. Анонимен брояч на посещения (GoatCounter): без бисквитки и без лични данни.",
   cRsiT:"RSI(14) в момента",cGoldT:"Злато и сребро днес",cWiT:"Ами ако беше купил…?",cWorth:"днес щяха да струват:",
   cInd:"Индикатор, не препоръка за покупка или продажба.",scan:"Сканирай QR кода или отвори:",free:"безплатно • на български и английски",
   shareRsi:"RSI на живо за BTC, ETH и SOL — безплатно:",shareGold:"Цена на златото и среброто на грам — безплатно:",shareWi:"Ами ако беше купил…? Пробвай безплатно:",
@@ -1099,10 +1099,22 @@ async function cbHist(sym,days){ sym=WI_CB[sym]||sym;
   const [tu,nu,fx0,fx1]=await Promise.all([cbClose(`${sym}-USD`,d),cbNow(`${sym}-USD`),cbClose(`USDT-${C}`,d),cbNow(`USDT-${C}`)]);
   return {then:tu*fx0,now:nu*fx1,day:d};
 }
+/* v43.5: монети, които са в Coinbase отскоро (BNB) — старите цени от публичните данни на Binance, в USDT × курса */
+const DAY=864e5;
+async function bnK(sym,start,limit){ return fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}USDT&interval=1d&startTime=${Math.floor(start/DAY)*DAY}&limit=${limit}`,2); }
+async function fxNow(){ return cbNow(`USDT-${st.cur.toUpperCase()}`); }
+async function bnHist(sym,days){ const d=new Date(Date.now()-days*DAY), C=st.cur.toUpperCase();
+  const [a,b,f0,f1]=await Promise.all([bnK(sym,+d,1),bnK(sym,Date.now()-DAY,2),cbClose(`USDT-${C}`,d).catch(()=>C==="USD"?1:Promise.reject(new Error("fx"))),fxNow()]);
+  if(!a.length||!b.length||Math.abs(a[0][0]-d)>4*DAY) throw new Error("nc");
+  return {then:parseFloat(a[0][4])*f0,now:parseFloat(b[b.length-1][4])*f1,day:d}; }
+async function bnSeries(sym,days){ const out=[]; let a=Date.now()-days*DAY-2*DAY;
+  for(let i=0;i<3&&a<Date.now();i++){ const c=await bnK(sym,a,1000); if(!c.length) break; for(const k of c) out.push([k[0],parseFloat(k[4])]); a=c[c.length-1][0]+DAY; if(c.length<1000) break; }
+  if(out.length<2) throw new Error("nc"); const fx=await fxNow(); return out.map(([t0,p])=>[t0,p*fx]); }
+const farBack=(ser,days)=>{ if(ser[0][0]>Date.now()-(days-10)*DAY) throw new Error("nc"); return ser; };   // по-къса история не се брои за пълна
 async function getHist(sym,days){
   const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`wi_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
-    if(days>365){ try{ const r=await cbHist(sym,days); return {then:r.then,now:r.now,day:+r.day}; }catch(e){ throw new Error("long"); } }   // v39: CoinGecko дава до 365 дни
+    if(days>365){ try{ const r=await cbHist(sym,days).catch(()=>bnHist(sym,days)); return {then:r.then,now:r.now,day:+r.day}; }catch(e){ throw new Error("long"); } }   // v39: CoinGecko дава до 365 дни
     try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${Math.min(365,days+2)}&interval=daily`);
       const p=j.prices; if(!p||p.length<2) throw new Error("empty"); const target=Date.now()-days*864e5; let th=p[0];
       for(const x of p){ if(Math.abs(x[0]-target)<Math.abs(th[0]-target)) th=x; } return {then:th[1],now:p[p.length-1][1],day:th[0]};
@@ -1119,8 +1131,9 @@ async function getSeries(sym,days){   // дневни цени за DCA: CoinGec
   const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   return cached(`ser_${sym}_${st.cur}_${days}`,30*60e3,async()=>{
     if(days>365){ const C=st.cur.toUpperCase(), cs=WI_CB[sym]||sym;   // v39: над 1 година — само Coinbase (CoinGecko дава до 365 дни)
-      try{ try{ return await cbSeriesProd(`${cs}-${C}`,days); }catch(e2){ if(C==="USD") throw e2; }
-        const [u,fx]=await Promise.all([cbSeriesProd(`${cs}-USD`,days),cbNow(`USDT-${C}`)]); return u.map(([t0,p])=>[t0,p*fx]); }
+      try{ try{ return farBack(await cbSeriesProd(`${cs}-${C}`,days),days); }catch(e2){}
+        if(C!=="USD") try{ const [u,fx]=await Promise.all([cbSeriesProd(`${cs}-USD`,days),cbNow(`USDT-${C}`)]); return farBack(u,days).map(([t0,p])=>[t0,p*fx]); }catch(e3){}
+        return farBack(await bnSeries(sym,days),days); }
       catch(e){ throw new Error("long"); } }
     try{ const j=await fetchJSON(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=${st.cur}&days=${Math.min(365,days+2)}&interval=daily`);
       if(!j.prices||j.prices.length<3) throw new Error("empty"); return j.prices; }
@@ -1130,7 +1143,7 @@ async function getSeries(sym,days){   // дневни цени за DCA: CoinGec
   });
 }
 function dcaCalc(ser,amount,mode,days){
-  const step=mode==="w"?7*864e5:(365.25/12)*864e5, start=Date.now()-days*864e5, now=ser[ser.length-1][1];
+  const step=mode==="w"?7*864e5:(365.25/12)*864e5, start=Math.max(Date.now()-days*864e5,ser[0][0]), now=ser[ser.length-1][1];   // нова монета: от първата ѝ цена
   let coins=0,inv=0,n=0,worst=0,worstDay=null,j=0; const pts=[];
   const priceAt=ts=>{ while(j<ser.length-1&&ser[j+1][0]<=ts) j++; return ser[j][1]; };
   let next=start;
