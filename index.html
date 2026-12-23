@@ -279,7 +279,7 @@
   .pll{text-align:left;padding:9px 0;border-top:1px solid var(--line)} .pll span{color:var(--muted)}
   .plbig{font-size:44px;font-weight:900;line-height:1.1;margin:2px 0} .plbig.up{color:var(--rose)} .plbig.dn{color:var(--blue)} .plch{width:100%;height:auto;display:block;margin:0 0 8px}
   .plx{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 0 6px;border-top:1px solid var(--line);font-size:13px;text-align:left} .plx b{width:100%;font-size:13px;font-weight:700}
-  .plx{gap:5px} .plx span{border:1px solid var(--line);border-radius:999px;padding:5px 8px;font-weight:700;font-size:12px;white-space:nowrap}
+  .plx{gap:5px 4px} .plx span{border:1px solid var(--line);border-radius:999px;padding:5px 6px;font-weight:700;font-size:11.5px;letter-spacing:-.01em;white-space:nowrap}
   #toolsBody{margin-top:14px}
   .rrow:active{background:var(--glass)}
   .lrows{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
@@ -780,6 +780,8 @@ if(inTg){tg.ready();tg.expand();applyTheme();try{tg.onEvent("themeChanged",apply
 /* v31: откъде идва човекът — ?from=fb|ig|tt|x (или utm_source / fbclid) */
 const SRC_MAP={facebook:"fb",fb:"fb",instagram:"ig",ig:"ig",tiktok:"tt",tt:"tt",x:"x",twitter:"x",linkedin:"li",li:"li"};
 const qs=new URLSearchParams(location.search);
+/* v41.3: езикът следва бота, но само когато там се е сменил — изборът в самото приложение остава */
+if(inTg) try{ const l=qs.get("l"); if((l==="bg"||l==="en")&&localStorage.getItem("rs_bot_lang")!==l){ localStorage.setItem("rs_bot_lang",l); if(st.lang!==l){ st.lang=l; save(); } } }catch(e){}
 let SRC=(qs.get("from")||qs.get("utm_source")||"").toLowerCase().trim();
 SRC=SRC_MAP[SRC]||(/^[a-z0-9]{1,12}$/.test(SRC)?SRC:"");
 if(!SRC&&qs.get("fbclid")) SRC="fb";
