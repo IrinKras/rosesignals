@@ -154,6 +154,14 @@
   .ghost{border-color:#ff8fbd55;background:#ffffff0e}
   section{border-top-color:#ff5c9722}
   .msg{background:#1c0b1dd9;border-color:#ff5c9733;color:#eadbe5} .msg .from{color:#ff8fbd}
+  #pdfv{position:fixed;inset:0;z-index:999;background:#150a17;display:flex;flex-direction:column}
+  #pdfv .pb{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 10px;background:#22102a;border-bottom:1px solid rgba(255,255,255,.12)}
+  #pdfv .pb span{flex:1;text-align:center;font-size:14px;color:#cdb8c8;white-space:nowrap}
+  #pdfv button{font:inherit;font-size:15px;font-weight:700;color:#faf4f8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 14px;min-height:42px;min-width:42px;white-space:nowrap}
+  #pdfv button.g{background:#dc2f74;border-color:#dc2f74}
+  #pdfv .pp{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #pdfv .pp p{padding:60px 28px;text-align:center;color:#e2d2de;margin:0 auto}
+  #pdfv .pg{width:100%;background:#fff;margin:0 0 10px}#pdfv.big .pg{width:190%}#pdfv .pg canvas{display:block;width:100%;height:100%}
   .pcover{display:none}
 
   /* PDF / печат: светло, без бутони за език, връзките се виждат като текст */
@@ -700,14 +708,35 @@ function pdfFile(u){ return pdfs[u]||(pdfs[u]=fetch(u,{cache:"no-cache"}).then(r
   .then(b=>new File([b],"Rose-Signals-"+u.split("/").pop(),{type:"application/pdf"})).catch(e=>{ delete pdfs[u]; throw e; })); }
 const canShare=()=>{ try{ return !!navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.pdf",{type:"application/pdf"})]}); }catch(e){ return false; } };
 if(STANDALONE&&canShare()) addEventListener("load",()=>setTimeout(()=>pdfFile(new URL("guide-"+lang+".pdf",location).href).catch(()=>{}),1200));
-document.addEventListener("click",async e=>{ const a=e.target.closest('a[href$=".pdf"]'); if(!a||!STANDALONE) return;
-  e.preventDefault(); const u=a.href, google=()=>location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u));
-  if(!canShare()){ if(navigator.standalone===true){ google(); return; } const w=window.open(u,"_blank","noopener"); if(!w) google(); return; }
-  if(a.dataset.busy) return; a.dataset.busy="1"; const old=a.dataset.old||(a.dataset.old=a.textContent), bg=lang==="bg", say=x=>{ a.textContent=x; };
-  say(bg?"Зареждам…":"Loading…");
-  try{ const f=await pdfFile(u); try{ await navigator.share({files:[f]}); say(old); }catch(x){ say(x&&x.name==="NotAllowedError"?(bg?"Готово, натисни пак":"Ready, tap again"):old); } }
-  catch(x){ say(bg?"Няма връзка, опитай пак":"No connection, try again"); }
-  delete a.dataset.busy; });
+/* v43.2: в приложението PDF първо се ОТВАРЯ (наш преглед, pdf.js от нашия сайт), а „Свали“ е отделен бутон в него */
+async function pdfShare(u,btn){ if(btn.dataset.busy) return; btn.dataset.busy="1"; const bg=lang==="bg", old=btn.dataset.old||(btn.dataset.old=btn.textContent), say=x=>{ btn.textContent=x; };
+  if(!canShare()){ const w=window.open(u,"_blank","noopener"); if(!w) location.assign("https://docs.google.com/viewer?url="+encodeURIComponent(u)); delete btn.dataset.busy; return; }
+  say("…"); try{ const f=await pdfFile(u); try{ await navigator.share({files:[f]}); say(old); }catch(x){ say(x&&x.name==="NotAllowedError"?(bg?"Готово, натисни пак":"Ready, tap again"):old); } }
+  catch(x){ say(bg?"Няма връзка":"No connection"); setTimeout(()=>say(old),2500); }
+  delete btn.dataset.busy; }
+let pdfOff=null;
+async function pdfOpen(u){
+  const bg=lang==="bg", v=document.createElement("div"); v.id="pdfv"; let doc=null, task=null, dead=false, ob=null;
+  v.innerHTML=`<div class="pb"><button data-x="close">${bg?"✕ Затвори":"✕ Close"}</button><span></span><button data-x="zoom" aria-label="${bg?"Увеличи":"Zoom in"}">＋</button><button data-x="get" class="g">${bg?"↓ Свали":"↓ Save"}</button></div><div class="pp"><p>${bg?"Отварям ръководството…":"Opening the guide…"}</p></div>`;
+  document.body.appendChild(v); document.documentElement.style.overflow="hidden"; const box=v.querySelector(".pp"), num=v.querySelector(".pb span");
+  const close=back=>{ if(dead) return; dead=true; pdfOff=null; if(ob) ob.disconnect(); v.remove(); document.documentElement.style.overflow=""; if(task) task.destroy(); if(!back&&history.state&&history.state.pdf) history.back(); };
+  pdfOff=close; history.pushState({pdf:1},"");
+  v.addEventListener("click",e=>{ const b=e.target.closest("[data-x]"); if(!b) return; const x=b.dataset.x; if(x==="close") close(); if(x==="get"){ gc("guide-pdf-save-"+lang); pdfShare(u,b); }
+    if(x==="zoom"){ const k=(box.scrollTop+box.clientHeight/2)/box.scrollHeight, on=v.classList.toggle("big"); b.textContent=on?"－":"＋"; box.scrollTop=k*box.scrollHeight-box.clientHeight/2; box.scrollLeft=on?(box.scrollWidth-box.clientWidth)/2:0; } });
+  try{
+    const [lib,f]=await Promise.all([import("./pdf-view.js"),pdfFile(u)]); lib.GlobalWorkerOptions.workerSrc=new URL("pdf-view-worker.js",location.href).href;
+    const data=await f.arrayBuffer(); if(dead) return; task=lib.getDocument({data,isEvalSupported:false}); doc=await task.promise; if(dead) return;
+    const p1=await doc.getPage(1), s=p1.getViewport({scale:1}); box.innerHTML=""; const vis=new Set();
+    /* рисуват се само страниците около екрана; далечните се освобождават, за да не свърши паметта на телефона */
+    const draw=async d=>{ if(d.dataset.on||dead) return; d.dataset.on="1"; try{ const pg=await doc.getPage(+d.dataset.n), W=Math.min(1700,Math.round(box.clientWidth*Math.min(3,devicePixelRatio||1)*1.35)), vp=pg.getViewport({scale:W/s.width}), c=document.createElement("canvas");
+      c.width=Math.round(vp.width); c.height=Math.round(vp.height); await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise; if(d.dataset.on&&!dead) d.replaceChildren(c); }catch(x){ delete d.dataset.on; } };
+    ob=new IntersectionObserver(es=>es.forEach(e=>{ const d=e.target; if(e.isIntersecting){ vis.add(+d.dataset.n); draw(d); } else { vis.delete(+d.dataset.n); if(d.dataset.on){ delete d.dataset.on; const c=d.querySelector("canvas"); if(c){ c.width=0; } d.replaceChildren(); } } }),{root:box,rootMargin:"900px 0px"});
+    for(let n=1;n<=doc.numPages;n++){ const d=document.createElement("div"); d.className="pg"; d.dataset.n=n; d.style.aspectRatio=s.width+"/"+s.height; box.appendChild(d); ob.observe(d); }
+    const cnt=()=>{ const h=box.firstElementChild.offsetHeight+10; num.textContent=Math.min(doc.numPages,1+Math.floor((box.scrollTop+box.clientHeight*.4)/h))+" / "+doc.numPages; }; box.addEventListener("scroll",cnt,{passive:true}); cnt();
+  }catch(x){ if(!dead) box.innerHTML=`<p>${bg?"Не успях да го отворя тук. Провери връзката или го свали с бутона горе.":"I couldn't open it here. Check your connection or save it with the button above."}</p>`; } }
+addEventListener("popstate",()=>{ if(pdfOff) pdfOff(true); });
+if(STANDALONE) document.querySelectorAll('a[href$=".pdf"]').forEach(a=>{ a.textContent=a.getAttribute("href").includes("bg")?"Отвори като PDF":"Open as PDF"; });
+document.addEventListener("click",e=>{ const a=e.target.closest('a[href$=".pdf"]'); if(!a||!STANDALONE) return; e.preventDefault(); if(!pdfOff) pdfOpen(a.href); });
 
 setLang(lang,false); gc("guide-"+lang);
 { const src=(qs.get("s")||"").replace(/[^a-z]/g,"").slice(0,12); if(src) gc("guide-from-"+src); }
