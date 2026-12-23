@@ -120,6 +120,7 @@
   .swap{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--white);font-size:20px;cursor:pointer}
   .skel{opacity:.35}
   footer{color:#8a7a8e;font-size:11.5px;text-align:center;margin-top:20px;line-height:1.6}
+  .a2badge{display:block;width:171px;margin:16px auto 6px} .a2badge[hidden]{display:none} .a2badge img{display:block;width:171px;height:58px}
   .privlink{text-align:center;margin:6px 0 4px}.privlink a{color:#8a7a8e;font-size:11.5px}
   .tgbar{display:none;text-align:center;margin:4px 0 12px}
   .tgbar a{color:var(--rose2);font-weight:700;font-size:13.5px;text-decoration:none}
@@ -582,6 +583,7 @@
   </section>
 
   <footer data-t="foot">Prices: CoinGecko and Coinbase. Information and tools, not financial advice. The decision is yours.</footer>
+  <a class="a2badge" id="a2badge" hidden href="https://alternativeto.net/software/rose-signals/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener"></a>
   <div class="privlink"><a href="privacy.html" data-t="privLink">Privacy</a></div>
 </div>
 
@@ -1777,6 +1779,9 @@ if(AD){ window.scrollTo({top:0}); document.body.dataset.ready="1";
 document.fonts&&document.fonts.ready.then(()=>{});
 
 /* v36g: поверителност — с езика на човека; в Telegram се отваря в браузъра, за да не заседне */
+/* v41.8: значката на AlternativeTo — само на сайта; в Telegram не се показва и не се тегли. Не се ли зареди, остава скрита */
+if(!inTg){ const a=document.getElementById("a2badge"), i=new Image(171,58); i.alt="Rose Signals | AlternativeTo"; i.referrerPolicy="no-referrer";
+  i.onload=()=>{ a.appendChild(i); a.hidden=false; }; i.src="https://alternativeto.net/static/badges/badge-compact-dark.svg"; }
 document.querySelector(".privlink a").addEventListener("click",e=>{
   const u=new URL("privacy.html?lang="+st.lang,location.href).href;
   if(inTg&&tg.openLink){ e.preventDefault(); tg.openLink(u); } else e.currentTarget.href=u;
