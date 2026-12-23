@@ -279,7 +279,8 @@
   .pll{text-align:left;padding:9px 0;border-top:1px solid var(--line)} .pll span{color:var(--muted)}
   .plbig{font-size:44px;font-weight:900;line-height:1.1;margin:2px 0} .plbig.up{color:var(--rose)} .plbig.dn{color:var(--blue)} .plch{width:100%;height:auto;display:block;margin:0 0 8px}
   .plx{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 0 6px;border-top:1px solid var(--line);font-size:13px;text-align:left} .plx b{width:100%;font-size:13px;font-weight:700}
-  .plx span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-weight:700}
+  .plx{gap:5px} .plx span{border:1px solid var(--line);border-radius:999px;padding:5px 8px;font-weight:700;font-size:12px;white-space:nowrap}
+  #toolsBody{margin-top:14px}
   .rrow:active{background:var(--glass)}
   .lrows{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
   .lrow{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--white);text-decoration:none;cursor:pointer;border:0;background:transparent;width:100%;text-align:left;font:inherit}
@@ -1556,7 +1557,7 @@ function plCalc(p,rows){
     if(p.eb) add("below",below>=p.eb,below/p.eb,t("plCb")(p.eb),below.toFixed(0)+"%");
     if(p.el) add("level",px<=p.el,1-(px/p.el-1)/.5,t("plCl")(plUsd(p.el)),plUsd(px));
     o.c=c; o.n=c.filter(x=>x.met).length; o.met=c.length>0&&o.n===c.length;
-    o.b=o.met?1:Math.min(.95,c.reduce((a,x)=>a+x.x,0)/(c.length||1));
+    o.b=o.met?1:Math.min(.95,c.reduce((a,x)=>a+(x.met?1:.75*x.x*x.x),0)/(c.length||1));
   }else{
     const path=rows.filter(r=>r[0]+86400>=p.ed).map(r=>(r[1]/p.ep-1)*100);
     o.path=path.length?path:[(px/p.ep-1)*100]; if(o.path.length<2) o.path=[0,...o.path];
@@ -1568,7 +1569,7 @@ function plCalc(p,rows){
 const PL_N=16, plImg=new Image(); let plWait=new Set();
 plImg.onload=()=>{ const w=[...plWait]; plWait.clear(); w.forEach(f=>f()); };
 function plReady(f){ if(plImg.complete&&plImg.naturalWidth){ f(); return; } plWait.add(f); if(!plImg.src) plImg.src="plan-bloom.webp?v=41"; }
-const plStep=b=>b>=1?PL_N:Math.min(PL_N-1,Math.round(Math.max(0,b)*PL_N));   /* последният кадър — само при изпълнени условия */
+const plStep=b=>b>=1?PL_N:Math.min(PL_N-1,Math.round(Math.pow(Math.max(0,b),1.6)*PL_N));   /* последният кадър — само при изпълнени условия */
 function plPaint(cv,pos){
   const css=cv.clientWidth||+cv.dataset.w||240, dpr=Math.min(2,window.devicePixelRatio||1), W=Math.round(css*dpr); if(cv.width!==W){ cv.width=W; cv.height=W; }
   const x=cv.getContext("2d"), q=plImg.naturalWidth/5, i=Math.floor(pos), a=pos-i, fr=(k,al)=>{ x.globalAlpha=al; x.drawImage(plImg,(k%5)*q,Math.floor(k/5)*q,q,q,0,0,W,W); };
@@ -1577,8 +1578,12 @@ const plDraw=(cv,b)=>plReady(()=>{ if(cv.isConnected) plPaint(cv,plStep(b)); });
 const plSeen={};
 function plBloom(cv,b,key){          /* отваря се пред очите ти, веднъж на отваряне */
   const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches, to=plStep(b);
-  plReady(()=>{ if(!cv.isConnected) return; if(still||plSeen[key]){ plPaint(cv,to); return; } plSeen[key]=1; const t0=performance.now(), T=700+1100*to/PL_N;
-    const step=now=>{ if(!cv.isConnected) return; const u=Math.max(0,Math.min(1,(now-t0)/T)), e=1-Math.pow(1-u,2.4); plPaint(cv,to*e); if(u<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
+  plReady(()=>{ if(!cv.isConnected) return; if(still||plSeen[key]){ plPaint(cv,to); return; } plSeen[key]=1; plPaint(cv,0);
+    /* тръгва чак когато розата е на екрана и прозорецът се е отворил докрай */
+    const go=()=>{ const t0=performance.now()+450, T=1200+1600*to/PL_N;
+    const step=now=>{ if(!cv.isConnected) return; const u=Math.max(0,Math.min(1,(now-t0)/T)), e=1-Math.pow(1-u,2.4); plPaint(cv,to*e); if(u<1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    if(!("IntersectionObserver" in window)){ go(); return; }
+    const ob=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ ob.disconnect(); go(); } },{threshold:.45}); ob.observe(cv); }); }
 function plChart(p,o){
   const W=320,H=132,top=12,bot=12, marks=[p.tp,p.sl?-p.sl:null].filter(v=>v!=null); let lo=Math.min(0,...o.path,...marks), hi=Math.max(0,...o.path,...marks); const pad=(hi-lo||1)*.08; lo-=pad; hi+=pad;
   const Y=v=>top+(H-top-bot)*(1-(v-lo)/(hi-lo)), n=o.path.length-1, X=k=>4+(W-14)*k/n, col=o.ch>=0?"var(--rose)":"var(--blue)", pts=o.path.map((v,k)=>X(k).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
