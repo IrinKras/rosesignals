@@ -7,7 +7,7 @@
 <meta name="description" content="What RSI is, what under 30 and over 70 really mean, why closed candles matter, and how to use every tool in the free Rose Signals Telegram bot. English and Bulgarian.">
 <meta property="og:title" content="The Rose Signals guide: RSI explained, honestly">
 <meta property="og:description" content="What RSI is, how to read it without fooling yourself, and how to use the free bot.">
-<meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png?v=40">
+<meta property="og:image" content="https://irinkras.github.io/rosesignals/og-share.jpg">
 <meta property="og:url" content="https://irinkras.github.io/rosesignals/guide.html">
 <meta name="theme-color" content="#0b0710">
 <link rel="icon" href="favicon.png?v=36">
@@ -370,28 +370,30 @@
     </figure>
     <ol class="steps">
       <li><b>Coin and amount.</b> The amount is only a reminder. The bot never touches money.</li>
-      <li><b>When you want to get in.</b> Daily RSI under 30, 35 or 40, a price at least 10, 20 or 30% under the 90-day high, or your own coin price. If you pick several, all of them must be true together. RSI and the drop use the last closed daily candle, your coin price is watched live.</li>
+      <li><b>1 day or 4 hours.</b> The candles your plan uses. 1 day is calmer. 4 hours is faster and sends more messages, at night too.</li>
+      <li><b>When you want to get in.</b> RSI under 30, 35 or 40, a price at least 10, 20 or 30% under the 90-day high, or your own coin price. If you pick several, all of them must be true together. RSI and the drop use the last closed candle, your coin price is watched live.</li>
       <li><b>How big a drop you can take, and why.</b> One sentence to yourself. You'll see it exactly when you need it.</li>
-      <li><b>When you want to get out.</b> A target (+%), a limit (−%), daily RSI above 60, 70 or 80, and a review after 30, 90 or 180 days. Whichever comes first counts. You can also type your own percent for the target and the limit.</li>
+      <li><b>When you want to get out.</b> A target (+%), a limit (−%), RSI above 60, 70 or 80, and a review after 30, 90 or 180 days (7, 30 or 90 on 4 hours). Whichever comes first counts. You can also type your own percent for the target and the limit.</li>
     </ol>
     <h3>Before you save: a test on history</h3>
-    <p>The bot checks your rules on the last 3 years (or as much history as the coin has): how many times the conditions were met, what happened 7, 30 and 90 days later, how deep the drop went and how the whole plan ended. If you don't like the past, change the rules or drop the plan. Fees aren't included, and the past is not a promise.</p>
+    <p>The bot checks your rules on the last 3 years (1 year on 4 hours, or as much history as the coin has): how many times the conditions were met, what happened 7, 30 and 90 days later (1, 7 and 30 on 4 hours), how deep the drop went and how the whole plan ended. If you don't like the past, change the rules or drop the plan. Fees aren't included, and the past is not a promise.</p>
     <h3>After that</h3>
     <ul class="dots">
       <li><b>If you set a coin price,</b> the bot messages you within minutes of all your conditions being met together, at night too. At most once a day for each plan.</li>
-      <li><b>Everything else: one check a day,</b> after the daily candle closes. These messages come from 8:00 Sofia time, at most one a day for all your plans together.</li>
+      <li><b>A plan on 4 hours</b> is checked after every closed 4-hour candle, for getting in and for getting out. The bot messages you right away.</li>
+      <li><b>A plan on 1 day: one check a day,</b> after the daily candle closes. These messages come from 8:00 Sofia time, at most one a day for all your plans together.</li>
       <li><b>You decide:</b> “I follow my plan”, “Skip this time” or “Change the plan”. The bot doesn't buy or sell for you.</li>
       <li><b>Review:</b> on the day you chose, you see how the coin moved next to BTC, ETH, gold or cash, and next to the market. Go on, change the targets or close the plan.</li>
       <li><b>Picture:</b> you can save your plan as a picture. The amount stays hidden unless you turn it on.</li>
     </ul>
-    <p class="small">Good to know: your target and your limit are checked once a day, so in a sharp fall the price can go well below your limit before you get a message. If you want to know sooner, set a price alarm too. Up to 3 active plans, free. The list is in <code>/plans</code>.</p>
+    <p class="small">Good to know: your target and your limit are checked only when a candle closes (once a day, or every 4 hours), so in a sharp fall the price can go well below your limit before you get a message. If you want to know sooner, set a price alarm too. Up to 3 active plans, free. The list is in <code>/plans</code>.</p>
   </section>
 
   <section id="app">
     <h2>The mini app</h2>
     <p>Tap <b>📱 App</b> next to the message box. It opens inside Telegram and follows your light or dark theme.</p>
     <ul class="dots">
-      <li><b>Rose:</b> each petal is a coin, its length is the RSI. Switch between your coins, the top 20 and AI coins, and between 4 hours and 1 day. The time frame is written beside every number, because RSI on 4 hours and on 1 day is often very different. Your plan always uses 1 day. Tap a coin to see its gauge and 30-day history.</li>
+      <li><b>Rose:</b> each petal is a coin, its length is the RSI. Switch between your coins, the top 20 and AI coins, and between 4 hours and 1 day. The time frame is written beside every number, because RSI on 4 hours and on 1 day is often very different. Your plan uses the one you picked for it. Tap a coin to see its gauge and 30-day history.</li>
       <li><b>Alarms:</b> a quick start: tap a coin and the bot opens an alarm for it.</li>
       <li><b>My plan:</b> each of your plans is a rose that opens as your conditions get closer. Tap it to see which ones are met and, once you're in, how the price moves between your target and your limit. New plans and changes are made in the bot.</li>
       <li><b>Tools:</b> converter, “what if”, compare, DCA, gold and silver, the karat calculator.</li>
@@ -588,28 +590,30 @@
     </figure>
     <ol class="steps">
       <li><b>Монета и сума.</b> Сумата е само за напомняне. Ботът не пипа пари.</li>
-      <li><b>Кога искаш да влезеш.</b> Дневен RSI под 30, 35 или 40, цена поне 10, 20 или 30% под върха за 90 дни, или твоя цена на монетата. Ако избереш няколко, трябва да са изпълнени всички заедно. RSI и спадът се гледат по последната затворена дневна свещ, а твоята цена се следи на живо.</li>
+      <li><b>1 ден или 4 часа.</b> По кои свещи работи планът ти. 1 ден е по-спокойно. 4 часа е по-бързо и праща повече съобщения, и през нощта.</li>
+      <li><b>Кога искаш да влезеш.</b> RSI под 30, 35 или 40, цена поне 10, 20 или 30% под върха за 90 дни, или твоя цена на монетата. Ако избереш няколко, трябва да са изпълнени всички заедно. RSI и спадът се гледат по последната затворена свещ, а твоята цена се следи на живо.</li>
       <li><b>Колко спад понасяш и защо.</b> Едно изречение до себе си. Ще го видиш точно когато ти трябва.</li>
-      <li><b>Кога искаш да излезеш.</b> Цел (+%), граница (−%), дневен RSI над 60, 70 или 80 и преглед след 30, 90 или 180 дни. Важи първото, което се изпълни. За целта и границата можеш да напишеш и свой процент.</li>
+      <li><b>Кога искаш да излезеш.</b> Цел (+%), граница (−%), RSI над 60, 70 или 80 и преглед след 30, 90 или 180 дни (7, 30 или 90 при 4 часа). Важи първото, което се изпълни. За целта и границата можеш да напишеш и свой процент.</li>
     </ol>
     <h3>Преди да запазиш: тест върху историята</h3>
-    <p>Ботът проверява правилата ти върху последните 3 години (или колкото история има монетата): колко пъти условията са се изпълнили, какво е станало след 7, 30 и 90 дни, колко дълбок е бил спадът и как е завършвал целият план. Ако миналото не ти харесва, промени правилата или се откажи. Тестът е без такси и е минало, не обещание.</p>
+    <p>Ботът проверява правилата ти върху последните 3 години (1 година при 4 часа, или колкото история има монетата): колко пъти условията са се изпълнили, какво е станало след 7, 30 и 90 дни (1, 7 и 30 при 4 часа), колко дълбок е бил спадът и как е завършвал целият план. Ако миналото не ти харесва, промени правилата или се откажи. Тестът е без такси и е минало, не обещание.</p>
     <h3>После</h3>
     <ul class="dots">
       <li><b>Ако си сложил цена на монетата,</b> ботът ти пише до няколко минути, след като всички условия са изпълнени заедно, и през нощта. Най-много веднъж на ден за план.</li>
-      <li><b>Всичко останало: проверка веднъж на ден,</b> след като дневната свещ затвори. Тези съобщения идват от 8:00 българско време, най-много едно на ден за всичките ти планове.</li>
+      <li><b>План на 4 часа</b> се проверява след всяка затворена 4-часова свещ, и за вход, и за изход. Ботът ти пише веднага.</li>
+      <li><b>План на 1 ден: проверка веднъж на ден,</b> след като дневната свещ затвори. Тези съобщения идват от 8:00 българско време, най-много едно на ден за всичките ти планове.</li>
       <li><b>Ти решаваш:</b> „Следвам плана си“, „Пропускам сега“ или „Промени плана“. Ботът не купува и не продава вместо теб.</li>
       <li><b>Преглед:</b> на избрания ден виждаш как се е движила монетата спрямо BTC, ETH, злато или пари в брой и спрямо пазара. Продължаваш, променяш целите или затваряш плана.</li>
       <li><b>Картинка:</b> можеш да запазиш плана си като картинка. Сумата не се вижда, освен ако сам я включиш.</li>
     </ul>
-    <p class="small">Добре е да знаеш: целта и границата се проверяват веднъж на ден, затова при рязък спад цената може да мине доста под границата ти, преди да получиш съобщение. Ако искаш да разбереш по-бързо, сложи и ценова аларма. До 3 активни плана, безплатно. Списъкът е в <code>/plans</code>.</p>
+    <p class="small">Добре е да знаеш: целта и границата се проверяват само при затваряне на свещ (веднъж на ден или на всеки 4 часа), затова при рязък спад цената може да мине доста под границата ти, преди да получиш съобщение. Ако искаш да разбереш по-бързо, сложи и ценова аларма. До 3 активни плана, безплатно. Списъкът е в <code>/plans</code>.</p>
   </section>
 
   <section id="app-bg">
     <h2>Мини приложението</h2>
     <p>Натисни <b>📱 Приложение</b> до полето за съобщение. Отваря се в Telegram и следва светлата или тъмната ти тема.</p>
     <ul class="dots">
-      <li><b>Роза:</b> всяко листенце е монета, а дължината му е RSI. Превключвай между твоите монети, топ 20 и AI монетите, и между 4 часа и 1 ден. Периодът е написан до всяко число, защото RSI на 4 часа и на 1 ден често са много различни. Твоят план винаги гледа 1 ден. Докосни монета, за да видиш уреда и историята за 30 дни.</li>
+      <li><b>Роза:</b> всяко листенце е монета, а дължината му е RSI. Превключвай между твоите монети, топ 20 и AI монетите, и между 4 часа и 1 ден. Периодът е написан до всяко число, защото RSI на 4 часа и на 1 ден често са много различни. Твоят план гледа периода, който си избрал за него. Докосни монета, за да видиш уреда и историята за 30 дни.</li>
       <li><b>Аларми:</b> бърз старт: докосваш монета и ботът отваря аларма за нея.</li>
       <li><b>Моят план:</b> всеки твой план е роза, която се отваря според това колко близо са условията ти. Докосни я и виж кое е изпълнено, а след входа — как върви цената между целта и границата. Нов план и промени се правят в бота.</li>
       <li><b>Инструменти:</b> конвертор, „Ами ако?“, сравнение, DCA, злато и сребро, калкулатор за карати.</li>

@@ -7,13 +7,13 @@
 <meta name="description" content="Free crypto tools: live RSI for the top 20 coins, gold, silver, platinum and palladium prices, DCA and what-if calculators, price alerts in Telegram. Signals from your coins. The decision is yours. Not financial advice.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://irinkras.github.io/rosesignals/">
-<meta property="og:title" content="Rose Signals · Free crypto tools">
-<meta property="og:description" content="Live RSI · gold & metals · DCA calculator · alerts in Telegram. Signals from your coins, the decision is yours.">
-<meta property="og:image" content="https://irinkras.github.io/rosesignals/og.png?v=40">
+<meta property="og:title" content="Rose Signals: free crypto alerts in Telegram">
+<meta property="og:description" content="See your coins as a rose, write your own plan and get a message when your conditions are met. The decision is yours.">
+<meta property="og:image" content="https://irinkras.github.io/rosesignals/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og.png?v=40">
+<meta name="twitter:image" content="https://irinkras.github.io/rosesignals/og-share.jpg">
 <meta name="theme-color" content="#14070f">
 <link rel="icon" href="favicon.png?v=36">
 <link rel="manifest" href="manifest.webmanifest">
@@ -270,7 +270,8 @@
   .plstrip span{flex:1;min-width:0;text-align:center;display:block} .plstrip b{display:block;font-size:13.5px;font-weight:800;margin-top:2px}
   .plstrip small{color:var(--muted);font-size:11.5px;font-weight:600} .plmini{width:66px;height:66px;display:block;margin:0 auto}
   #planStrip>.lrow{margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-  .plan{text-align:center} .plan h2{margin:2px 0 0;font-size:24px;font-weight:800} .plrose{width:min(290px,76vw);aspect-ratio:1;display:block;margin:-18px auto -14px}
+  .plan{text-align:center} .plan h2{margin:2px 0 0;font-size:24px;font-weight:800} .pl4{font-style:normal;font-size:.55em;font-weight:700;vertical-align:.18em;padding:.18em .55em;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.plstrip .pl4{font-size:.72em;padding:.05em .4em;vertical-align:.05em}
+.plrose{width:min(290px,76vw);aspect-ratio:1;display:block;margin:-18px auto -14px}
   .plst{color:var(--rose2);font-size:13.5px;font-weight:700;margin:3px 0 8px} body.light .plst{color:var(--rose)}
   .pldemo{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--muted)}
   .pls{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45;font-weight:500} .pls.ok{color:var(--rose);font-weight:700}
@@ -595,9 +596,9 @@ const T={
  en:{tRose:"Rose",tAlarms:"Alarms",tTools:"Tools",back:"Back",roseH:"Your rose",roseHint:"Each petal is a coin. Long petal = the price rose fast. Tap a coin for details.",
   plH:"My plan",plTease:"Write your rules and watch the rose open",plSub:"Your own rules. The rose opens as your conditions get closer.",
   plW:"🕓 Waiting to get in",plI:"📈 In",plHo:"⏸ Waiting for your decision",plOf:(a,b)=>`${a} of ${b} conditions`,plOpen:"The rose opens as your conditions get closer.",plMet:"By the last closed candle all your conditions are met. The bot messages you after 8:00 Sofia time.",plMetL:"All your conditions are met right now. The bot messages you within minutes, at most once a day.",plNowV:x=>`now ${x}`,plLiveNow:"Right now",
-  plCr:x=>`Daily RSI under ${x}`,plCb:x=>`At least ${x}% under the 90-day high`,plCl:x=>`Coin price at ${x} or lower`,plLive:"Price right now",plLast:"Last closed daily candle",plHL:"Highest / lowest since entry",plRev:"Review",plNow:"now, in the bot",plIn:n=>n===1?"in 1 day":`in ${n} days`,
+  plCr:x=>`Daily RSI under ${x}`,plCr4:x=>`4-hour RSI under ${x}`,pl4:"4 hours",plLast4:"Last closed 4-hour candle",plMet4:"By the last closed 4-hour candle all your conditions are met. The bot messages you within minutes, at most once a day.",plCb:x=>`At least ${x}% under the 90-day high`,plCl:x=>`Coin price at ${x} or lower`,plLive:"Price right now",plLast:"Last closed daily candle",plHL:"Highest / lowest since entry",plRev:"Review",plNow:"now, in the bot",plIn:n=>n===1?"in 1 day":`in ${n} days`,
   plSince:(d,p,n)=>`In since ${d} at ${p} · ${n===1?"1 day":n+" days"}`,plTgt:"target",plLim:"limit",plEx:"Get out at the first of these",plDays:n=>`${n} days`,plOpenBot:"Open this plan in the bot",plNew:"➕ New plan",plMake:"🌹 Make your own plan",plDemo:"Example, not your plan",
-  plErr:"I couldn't load the prices. Try again in a bit.",plNote:"🔒 RSI and the drop use closed daily candles. A coin price is watched live. Prices in dollars. Your rules, not our advice. Your amount and your sentence stay in the bot.",
+  plErr:"I couldn't load the prices. Try again in a bit.",plNote:"🔒 RSI and the drop use closed candles. A coin price is watched live. Prices in dollars. Your rules, not our advice. Your amount and your sentence stay in the bot.",
   rTf4:"4 hours",rTf1:"1 day",rClosed:"last closed candle",rTfS4:"4h",rTfS1:"1d",
   rlLow:"below 30",rlMid:"30–70",rlHigh:"above 70",
   alH:"Alarms",alSub:"Your alarms live in the bot. Pick a coin here and the bot opens its alarm with one tap.",alPrice:"Price alarm",alRsi:"RSI alerts",alMore:"From the bot",
@@ -663,7 +664,7 @@ const T={
  bg:{tRose:"Роза",tAlarms:"Аларми",tTools:"Инструменти",back:"Назад",roseH:"Твоята роза",roseHint:"Всяко листенце е монета. Дълго листенце = цената се качи бързо. Докосни монета за подробности.",
   plH:"Моят план",plTease:"Напиши правилата си и гледай как розата се отваря",plSub:"Твоите правила. Розата се отваря, когато условията ти наближат.",
   plW:"🕓 Чака вход",plI:"📈 Във вход",plHo:"⏸ Чака твоето решение",plOf:(a,b)=>`${a} от ${b} условия`,plOpen:"Розата се отваря, когато условията ти наближат.",plMet:"По последната затворена свещ всичките ти условия са изпълнени. Ботът ти пише след 8:00.",plMetL:"В момента всичките ти условия са изпълнени. Ботът ти пише до няколко минути, най-много веднъж на ден.",plNowV:x=>`сега ${x}`,plLiveNow:"В момента",
-  plCr:x=>`Дневен RSI под ${x}`,plCb:x=>`Поне ${x}% под върха за 90 дни`,plCl:x=>`Цена на монетата до ${x}`,plLive:"Цена в момента",plLast:"Последна затворена дневна свещ",plHL:"Най-високо / най-ниско от входа",plRev:"Преглед",plNow:"сега, в бота",plIn:n=>n===1?"след 1 ден":`след ${n} дни`,
+  plCr:x=>`Дневен RSI под ${x}`,plCr4:x=>`RSI на 4 часа под ${x}`,pl4:"4 часа",plLast4:"Последна затворена 4-часова свещ",plMet4:"По последната затворена 4-часова свещ всичките ти условия са изпълнени. Ботът ти пише до няколко минути, най-много веднъж на ден.",plCb:x=>`Поне ${x}% под върха за 90 дни`,plCl:x=>`Цена на монетата до ${x}`,plLive:"Цена в момента",plLast:"Последна затворена дневна свещ",plHL:"Най-високо / най-ниско от входа",plRev:"Преглед",plNow:"сега, в бота",plIn:n=>n===1?"след 1 ден":`след ${n} дни`,
   plSince:(d,p,n)=>`Вход на ${d} при ${p} · ${n===1?"1 ден":n+" дни"}`,plTgt:"цел",plLim:"граница",plEx:"Изход при първото от тези",plDays:n=>`${n} дни`,plOpenBot:"Отвори плана в бота",plNew:"➕ Нов план",plMake:"🌹 Направи свой план",plDemo:"Пример, не е твой план",
   plErr:"Не успях да взема цените. Опитай след малко.",plNote:"🔒 Затворени дневни свещи, цени в долари. Твоите правила, не наш съвет. Сумата и изречението ти остават в бота.",
   rTf4:"4 часа",rTf1:"1 ден",rClosed:"последна затворена свещ",rTfS4:"4ч",rTfS1:"1д",
@@ -1535,9 +1536,9 @@ function paintSky(){
    Ботът подава само правилата (?pl=…&pv=…): без сумата и без изречението, те остават в бота.
    Смята се като в бота: затворени дневни свещи, цени в долари. */
 const PL_KEY="rs_pl_"+(inTg?((tg.initDataUnsafe||{}).user||{}).id||"":"web");
-function plParse(s){ return String(s||"").split("~").map(x=>{ const a=x.split("_"); if(a.length!==13||!/^[A-Z0-9]{1,12}$/.test(a[1])||!/^[wih]$/.test(a[2])) return null;
+function plParse(s){ return String(s||"").split("~").map(x=>{ const a=x.split("_"); if((a.length!==13&&a.length!==15)||!/^[A-Z0-9]{1,12}$/.test(a[1])||!/^[wih]$/.test(a[2])) return null;
   const n=i=>{ const v=parseFloat(a[i]); return isFinite(v)&&v>0?v:null; }, d=i=>/^\d{8}$/.test(a[i])?Date.UTC(+a[i].slice(0,4),+a[i].slice(4,6)-1,+a[i].slice(6))/1000:null;
-  const p={id:n(0),sym:a[1],st:a[2],er:n(3),eb:n(4),el:n(5),tp:n(6),rx:n(7),sl:n(8),rd:n(9)||90,ed:d(10),ep:n(11),ra:d(12)};
+  const p={id:n(0),sym:a[1],st:a[2],er:n(3),eb:n(4),el:n(5),tp:n(6),rx:n(7),sl:n(8),rd:n(9)||90,ed:d(10),ep:n(11),ra:d(12),tf:a[13]==="4"?"4h":"1d",et:n(14)};   /* v43: _4_моментНаВхода при план на 4 часа */
   return p.st!=="w"&&!(p.ed&&p.ep)?null:p; }).filter(Boolean).slice(0,10); }
 let PLANS=[];
 { let o=null; try{ o=JSON.parse(localStorage.getItem(PL_KEY)||"null"); }catch(e){}
@@ -1557,23 +1558,32 @@ async function plInd(sym){ return cached("plan_"+sym,5*60e3,async()=>{
 const plLiv={};
 async function plLiveGet(sym){ return cached("pll_"+sym,45e3,async()=>{ const r=await fetchJSON(`https://api.exchange.coinbase.com/products/${sym}-USD/ticker`,2), x=+r.price;
   if(!(x>0)||Date.now()-Date.parse(r.time)>18e5) throw new Error("old"); return x; }); }
+/* v43: план на 4 часа — 4-часовите свещи от часовите на Coinbase; върхът за 90 дни е от дневните затваряния, както в бота */
+async function plInd4(sym,since){ const h=Math.max(600,since?Math.min(2400,Math.ceil((Date.now()/1000-since)/3600)+80):0), rows=await cached("plan4_"+sym+"_"+Math.ceil(h/300),3*60e3,async()=>{
+    const now=Math.floor(Date.now()/1000), ends=[]; for(let e=now;e>now-h*3600;e-=299*3600) ends.push(e);
+    const m=new Map(), all=(await Promise.all(ends.map(e=>cbCandles(sym,3600,e)))).flat().sort((x,y)=>x[0]-y[0]); for(const [ts,c] of all) m.set(ts-ts%14400,c);
+    const r=[...m.entries()].filter(([ts])=>ts+14400<=now).sort((x,y)=>x[0]-y[0]).slice(1); if(r.length<30||now-(r[r.length-1][0]+14400)>28800) throw new Error("few"); return r; });
+  return {h4:rows,d1:await plInd(sym)}; }
+const plKey=p=>p.sym+(p.tf==="4h"?"|4h":"");
 const plNowPx=sym=>plLiv[sym]||(st.cur==="usd"&&(bySym(sym)||{}).p)||null;
 function plCalc(p,rows){
-  const cl=rows.map(r=>r[1]), px=cl[cl.length-1], rsi=wilder(cl), below=(1-px/Math.max(...cl.slice(-90)))*100, lv=plNowPx(p.sym), o={px,rsi,below,day:rows[rows.length-1][0]+86400};
+  const h4=p.tf==="4h", sz=h4?14400:86400, d1=h4?rows.d1:null; if(h4) rows=rows.h4;
+  const cl=rows.map(r=>r[1]), px=cl[cl.length-1], rsi=wilder(cl), peak=h4?Math.max(px,...d1.map(r=>r[1]).slice(-90)):Math.max(...cl.slice(-90)),
+    below=(1-px/peak)*100, lv=plNowPx(p.sym), o={px,rsi,below,day:rows[rows.length-1][0]+sz}, t0=h4?(p.et||p.ed):p.ed;
   if(p.st==="w"){
     const c=[], add=(k,met,raw,lab,val)=>c.push({k,met,x:met?1:Math.max(0,Math.min(.97,raw)),lab,val});
-    if(p.er) add("rsi",rsi<p.er,(70-rsi)/(70-p.er),t("plCr")(p.er),rsi.toFixed(1));
+    if(p.er) add("rsi",rsi<p.er,(70-rsi)/(70-p.er),t(h4?"plCr4":"plCr")(p.er),rsi.toFixed(1));
     if(p.eb) add("below",below>=p.eb,below/p.eb,t("plCb")(p.eb),below.toFixed(0)+"%");
     if(p.el) { const q=lv||px; add("level",q<=p.el,1-(q/p.el-1)/.5,t("plCl")(plUsd(p.el)),lv?t("plNowV")(plUsd(q)):plUsd(q)); }
     o.c=c; o.n=c.filter(x=>x.met).length; o.met=c.length>0&&o.n===c.length;
     o.b=o.met?1:Math.min(.95,c.reduce((a,x)=>a+(x.met?1:.75*x.x*x.x),0)/(c.length||1));
   }else{
     /* в деня на входа последното затваряне е отпреди входа → живата цена */
-    o.fresh=o.day<=p.ed; if(o.fresh) o.px=lv||p.ep;
-    const path=rows.filter(r=>r[0]+86400>p.ed).map(r=>(r[1]/p.ep-1)*100);
+    o.fresh=o.day<=t0; if(o.fresh) o.px=lv||p.ep;
+    const path=rows.filter(r=>r[0]+sz>t0).map(r=>(r[1]/p.ep-1)*100);
     o.path=[0,...(path.length?path:[(o.px/p.ep-1)*100])];
     o.ch=(o.px/p.ep-1)*100; o.hi=Math.max(0,...o.path); o.lo=Math.min(0,...o.path); o.b=1;
-    o.days=Math.max(0,Math.round((o.day-p.ed)/86400)); o.left=p.ra?Math.ceil((p.ra-Date.now()/1000)/86400):null;
+    o.days=Math.max(0,Math[h4?"floor":"round"]((o.day-t0)/86400)); o.left=p.ra?Math.ceil((p.ra-Date.now()/1000)/86400):null;
   }
   return o; }
 /* v41.1: рендирана триизмерна роза — 17 кадъра от пъпка до цвят в един файл (5 на ред) */
@@ -1605,32 +1615,36 @@ function plExits(p){ return `<div class="plx"><b>${t("plEx")}</b>${[p.tp?`🎯 +
 function plBody(p,o){
   if(!o) return `<div class="empty">${t("loading")}</div>`; if(o==="err") return `<div class="empty">${t("plErr")}</div>`;
   const cur=plNowPx(p.sym), live=cur&&!(p.st==="w"&&p.el)&&!o.fresh?`<div class="pll"><span>${t("plLive")}</span><b>${plUsd(cur)}</b></div>`:"";
-  if(p.st==="w") return `<p class="pls${o.met?" ok":""}">${t(o.met?(p.el?"plMetL":"plMet"):"plOpen")}</p>`+o.c.map(c=>`<div class="plc${c.met?" ok":""}"><div><span>${c.met?"✅ ":""}${c.lab}</span><b>${c.val}</b></div><i><u style="width:${Math.max(2,c.x*100).toFixed(0)}%"></u></i></div>`).join("")+live+plExits(p);
+  if(p.st==="w") return `<p class="pls${o.met?" ok":""}">${t(o.met?(p.el?"plMetL":p.tf==="4h"?"plMet4":"plMet"):"plOpen")}</p>`+o.c.map(c=>`<div class="plc${c.met?" ok":""}"><div><span>${c.met?"✅ ":""}${c.lab}</span><b>${c.val}</b></div><i><u style="width:${Math.max(2,c.x*100).toFixed(0)}%"></u></i></div>`).join("")+live+plExits(p);
   const due=o.left!=null&&o.left<=0;
   return `<div class="plbig ${o.ch>=0?"up":"dn"}">${plPct(o.ch,1)}</div><p class="pls">${t("plSince")(plDay(p.ed),plUsd(p.ep),o.days)}</p>${plChart(p,o)}
-    <div class="pll"><span>${t(o.fresh?"plLiveNow":"plLast")}</span><b>${plUsd(o.px)}</b></div>${live}<div class="pll"><span>${t("plHL")}</span><b>${plPct(o.hi)} / ${plPct(o.lo)}</b></div>
+    <div class="pll"><span>${t(o.fresh?"plLiveNow":p.tf==="4h"?"plLast4":"plLast")}</span><b>${plUsd(o.px)}</b></div>${live}<div class="pll"><span>${t("plHL")}</span><b>${plPct(o.hi)} / ${plPct(o.lo)}</b></div>
     <div class="pll"><span>${t("plRev")}</span><b>${p.st==="h"||due?t("plNow"):t("plIn")(o.left)}</b></div>`+plExits(p); }
 let plData={}, plBusy=false;
 function renderPlans(){
   const L=plList(), box=$("planBody"), strip=$("planStrip");
-  strip.innerHTML=PLANS.length?`<a class="plstrip" data-go="plan">${PLANS.map((p,i)=>{ const o=plData[p.sym]&&plData[p.sym]!=="err"?plCalc(p,plData[p.sym]):null;
-      return `<span><canvas class="plmini" data-w="66" data-i="${i}"></canvas><b>${p.sym}</b><small>${!o?"…":p.st==="w"?t("plOf")(o.n,o.c.length):p.st==="h"?t("plNow"):plPct(o.ch,1)}</small></span>`; }).join("")}</a>`
+  strip.innerHTML=PLANS.length?`<a class="plstrip" data-go="plan">${PLANS.map((p,i)=>{ const o=plData[plKey(p)]&&plData[plKey(p)]!=="err"?plCalc(p,plData[plKey(p)]):null;
+      return `<span><canvas class="plmini" data-w="66" data-i="${i}"></canvas><b>${p.sym}${p.tf==="4h"?` <i class="pl4">${st.lang==="bg"?"4ч":"4h"}</i>`:""}</b><small>${!o?"…":p.st==="w"?t("plOf")(o.n,o.c.length):p.st==="h"?t("plNow"):plPct(o.ch,1)}</small></span>`; }).join("")}</a>`
     :lrow("rose",t("plH"),t("plTease"),'data-go="plan"');
-  strip.querySelectorAll("canvas").forEach(cv=>{ const p=PLANS[+cv.dataset.i], d=plData[p.sym]; plDraw(cv,d&&d!=="err"?plCalc(p,d).b:.05); });
+  strip.querySelectorAll("canvas").forEach(cv=>{ const p=PLANS[+cv.dataset.i], d=plData[plKey(p)]; plDraw(cv,d&&d!=="err"?plCalc(p,d).b:.05); });
   if(st.tab!=="plan") return;
-  box.innerHTML=L.map((p,i)=>{ const d=plData[p.sym], o=!d?null:d==="err"?"err":plCalc(p,d);
+  box.innerHTML=L.map((p,i)=>{ const d=plData[plKey(p)], o=!d?null:d==="err"?"err":plCalc(p,d);
     return `<div class="panel plan">${p.demo?`<div class="pldemo">${t("plDemo")}</div>`:""}<canvas class="plrose" data-i="${i}" aria-hidden="true"></canvas>
-      <h2>${p.sym}</h2><div class="plst">${plState(p)}${o&&o.c?" · "+t("plOf")(o.n,o.c.length):""}</div>${plBody(p,o)}
+      <h2>${p.sym}${p.tf==="4h"?` <i class="pl4">${t("pl4")}</i>`:""}</h2><div class="plst">${plState(p)}${o&&o.c?" · "+t("plOf")(o.n,o.c.length):""}</div>${plBody(p,o)}
       ${p.demo?"":`<a class="ghost" data-plan="plan_${p.id}">${t("plOpenBot")}</a>`}</div>`; }).join("")
     +(PLANS.length<3?`<a class="cta" data-plan="plan_new">${t(PLANS.length?"plNew":"plMake")}</a>`:"")+`<div class="mnote">${t("plNote")}</div>`;
   box.querySelectorAll("[data-plan]").forEach(a=>a.href=`${BOT}?start=${a.dataset.plan}`);
-  box.querySelectorAll("canvas").forEach(cv=>{ const p=L[+cv.dataset.i], d=plData[p.sym]; if(d&&d!=="err") plBloom(cv,plCalc(p,d).b,p.sym+p.st+i18nKey(p)); else plDraw(cv,.05); });
+  box.querySelectorAll("canvas").forEach(cv=>{ const p=L[+cv.dataset.i], d=plData[plKey(p)]; if(d&&d!=="err") plBloom(cv,plCalc(p,d).b,p.sym+p.st+i18nKey(p)); else plDraw(cv,.05); });
 }
-const i18nKey=p=>[p.id,p.er,p.eb,p.el].join("|");
+const i18nKey=p=>[p.id,p.tf,p.er,p.eb,p.el].join("|");
 async function loadPlans(){
   if(plBusy) return; plBusy=true; const syms=[...new Set((st.tab==="plan"?plList():PLANS).map(p=>p.sym))];
   if(!mk) market().then(v=>{ mk=v; if(st.tab==="plan") renderPlans(); }).catch(()=>{});
-  await Promise.all(syms.map(async s=>{ const lv=plLiveGet(s).catch(()=>null); try{ plData[s]=await plInd(s); }catch(e){ if(!plData[s]) plData[s]="err"; } plLiv[s]=await lv; }));
+  const L4={}; (st.tab==="plan"?plList():PLANS).forEach(p=>{ (L4[p.sym]=L4[p.sym]||[]).push(p); });
+  await Promise.all(syms.map(async s=>{ const lv=plLiveGet(s).catch(()=>null), ps=L4[s]||[], h4=ps.filter(p=>p.tf==="4h"), put=async(k,f)=>{ try{ plData[k]=await f(); }catch(e){ if(!plData[k]) plData[k]="err"; } };
+    if(ps.some(p=>p.tf!=="4h")) await put(s,()=>plInd(s));
+    if(h4.length){ const et=h4.map(p=>p.st==="w"?0:p.et||p.ed).filter(Boolean); await put(s+"|4h",()=>plInd4(s,et.length?Math.min(...et):0)); }
+    plLiv[s]=await lv; }));
   plBusy=false; renderPlans(); }
 setInterval(()=>{ if(st.tab==="plan"&&!document.hidden) loadPlans(); },60e3);          /* v42: цената в плана е на живо */
 document.addEventListener("click",e=>{ const a=e.target.closest("a[data-plan]"); if(!a) return; gc("cta/plan-"+(a.dataset.plan==="plan_new"?"new":"open"));
