@@ -62,6 +62,7 @@
   .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
   .lbl{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose2);font-weight:800;margin:2px 0 9px}
   .row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  #rsiCoins{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px;-webkit-overflow-scrolling:touch}#rsiCoins::-webkit-scrollbar{display:none}#rsiCoins .chip{flex:none}
   .gauge{display:block;width:100%;max-width:360px;margin:0 auto}
   .needle{transition:transform 1.3s cubic-bezier(.2,.9,.25,1.15);transform-origin:160px 168px}
   .rsiv{text-align:center;margin-top:-6px}
@@ -295,6 +296,7 @@
   .lrow .chev{color:var(--muted)}
   .lrow .chev svg{width:16px;height:16px;display:block}
   a.chip{text-decoration:none;display:inline-block}
+  .tiles.two{grid-template-columns:1fr 1fr!important}
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .tile{border:1px solid var(--line);background:var(--card);border-radius:16px;min-height:82px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;
         color:var(--white);text-align:left;font:600 13.5px var(--ui);line-height:1.2;cursor:pointer;text-decoration:none}
@@ -523,15 +525,16 @@
   <!-- ─────────── АМИ АКО ─────────── -->
   <section id="s-whatif">
     <button class="back" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Back</span></button>
-    <h1 data-t="h1">What if you had bought…?</h1>
-    <p class="sub" data-t="sub">Pick a coin, an amount and a date. See what it would be worth today.</p>
+    <h1 id="wiH" data-t="h1">What if you had bought…?</h1>
+    <p class="sub" id="wiSub" data-t="sub">Pick a coin, an amount and a date. See what it would be worth today.</p>
     <div class="panel">
-      <div class="lbl" data-t="wiHow">How</div>
+      <div class="lbl" id="wiHowL" data-t="wiHow">How</div>
       <div class="row" id="wimodes"></div>
       <div class="lbl" data-t="coin">Coin</div>
       <div class="row" id="coins"></div>
       <div class="inp" style="margin-top:8px"><input id="wiSearch" type="text" autocomplete="off" autocapitalize="characters" data-tph="wiSearchPh" placeholder="🔍 Any coin from the top 250…"></div>
       <div class="row" id="wiSugg"></div>
+      <div id="cmpSlot"></div>
       <div class="lbl" id="amtLbl">Amount</div>
       <div class="inp"><input id="amount" type="number" inputmode="decimal" min="1" value="1000"><span style="font-weight:800" id="amtCur">$</span></div>
       <div class="lbl" data-t="when">When</div>
@@ -540,7 +543,7 @@
       <div class="err" id="err"></div>
     </div>
     <div id="res" style="display:none">
-      <div class="panel">
+      <div class="panel" id="wiRes">
         <div class="small" id="line1"></div>
         <div class="big" id="val"></div>
         <div class="pct" id="pct"></div>
@@ -554,14 +557,17 @@
         <div class="small" style="font-style:italic;margin-top:8px" data-t="note">The past doesn't guarantee the future. Not investment advice.</div>
       </div>
       <div class="panel" id="cmpBox" style="display:none">
+        <div id="cmpPick">
         <div class="lbl" data-t="cmpLbl">⚖️ Compare with</div>
         <div class="row" id="cmpCoins"></div>
         <div class="inp" style="margin-top:8px"><input id="cmpSearch" type="text" autocomplete="off" autocapitalize="characters" placeholder="🔍"></div>
         <div class="row" id="cmpSugg"></div>
+        </div>
         <div id="cmpRes"></div>
+        <div class="small" id="cmpNote" style="font-style:italic;margin-top:10px;display:none" data-t="note"></div>
         <canvas class="card" id="card-cmp" width="1080" height="1350"></canvas>
       </div>
-      <button class="ghost" data-share="whatif" data-t="shareImg">📸 Share as image</button>
+      <button class="ghost" id="wiShare" data-share="whatif" data-t="shareImg">📸 Share as image</button>
       <canvas class="card" id="card-whatif" width="1080" height="1350"></canvas>
     </div>
     <a class="cta" data-link="app_whatif" data-t="wiCta">🔮 More coins & dates in the bot</a>
@@ -605,9 +611,9 @@ const T={
   alRsiOn:"The bot messages you at 30 / 70",alRsiAdd:"Add a coin",alRsiAddS:"Pick it on the rose",alRsiManage:"Manage RSI alerts in the bot",
   alMetal:"Gold & silver alarm",alMetalS:"Gold, silver, platinum, palladium",alList:"My alarms",alListS:"See and delete them in the bot",alDigest:"Morning overview",alDigestS:"Time and on/off",
   toolsH:"Tools",tgMarket:"Market",tgCalc:"Calculators",tgMetals:"Metals",tgBot:"In the bot",tgSet:"Language and currency",tlMine:"My coins",tlCv:"Converter",tlRsi:"RSI gauge",
-  tlWhatif:"What if?",tlCmp:"Compare coins",tlDca:"DCA plan",tlGold:"Gold & silver",tlKarat:"Karat calculator",tlGoldAl:"Gold alarm",
+  tlWhatif:"What if?",tlCmp:"Compare coins",tlDca:"DCA plan",tlGold:"Gold, silver and karat calculator",tlGoldAl:"Gold alarm",
   tlBot:"More tools in the bot",tlBotS:"Portfolio, journal, risk calculator, lessons…",tlGuide:"Guide: RSI and everything in the bot",tlGuideS:"What under 30 and over 70 really mean",
-  rsiAlertShort:c=>`🔔 Message me about ${c} at 30 / 70`,rsiAlertOnShort:c=>`🔔 Already on for ${c} · my RSI coins`,
+  rsiAlertShort:c=>`🔔 Message me: ${c} 30 / 70`,rsiAlertOnShort:c=>`🔔 On for ${c} · my RSI coins`,
   tag:"CRYPTO TOOLS",openTg:"Open in Telegram →",tRsi:"RSI",tGold:"Gold",tWhatif:"What if",tCv:"Convert",
   rsiH:"RSI right now",rsiSub:"How hard the price moved over the last 14 candles, on a 0–100 scale.",
   lgLow:"below 30 · “oversold”",lgHigh:"above 70 · “overbought”",allRsi:"4h and 1 day side by side",
@@ -632,6 +638,7 @@ const T={
   agoH:(n)=>n<1?"under 1 h ago":`${n} h ago`,
   goldNote:"Via the PAXG and KAG tokens: 1 token = 1 troy ounce (31.1 g) of metal. Can differ slightly from spot, especially at weekends. Jewellery prices include workmanship.",
   goldCta:"🔔 Gold, silver, platinum & palladium price alarm",goldCta2:"🔔 Gold & silver price alarm",goldCtaM:{au:"🔔 Gold price alarm in the bot",ag:"🔔 Silver price alarm in the bot",pt:"🔔 Platinum price alarm in the bot",pd:"🔔 Palladium price alarm in the bot"},h24:"24h",
+  dcaH:"DCA: a little at a time",dcaSub:"The same amount every month or every week (DCA). See how it would have gone.",cmpH:"Compare two coins",cmpSub:"Same money, same date, two coins. See which did better.",cmpGo:"Compare",
   h1:"What if you had bought…?",sub:"Pick a coin, an amount and a date. See what it would be worth today.",coin:"Coin",amount:"Amount",when:"When",show:"Show result",
   cmpLbl:"⚖️ Compare with",shareCmpBtn:"📸 Share the comparison",shareCmp:"Same money, two choices — compare any coin or gold for free:",cCmpT:"Which did better?",cCmpO:(a,p)=>`${a} invested ${p} ago`,cCmpD:(a,f,p)=>`${a} ${f} for ${p}`,wiSearchPh:"🔍 Any coin from the top 250…",cmpMore:(w,d)=>`${w} did better by ${d}`,
   wiHow:"How",wiModes:{once:"All at once",m:"Every month",w:"Every week"},amtOnce:"Amount",amtEach:"Amount each time",
@@ -673,9 +680,9 @@ const T={
   alRsiOn:"Ботът ти пише при 30 / 70",alRsiAdd:"Добави монета",alRsiAddS:"Избери я в розата",alRsiManage:"Управлявай RSI известията в бота",
   alMetal:"Аларма за злато и сребро",alMetalS:"Злато, сребро, платина, паладий",alList:"Моите аларми",alListS:"Виж и изтрий ги в бота",alDigest:"Сутрешен преглед",alDigestS:"Час и вкл./изкл.",
   toolsH:"Инструменти",tgMarket:"Пазар",tgCalc:"Калкулатори",tgMetals:"Метали",tgBot:"В бота",tgSet:"Език и валута",tlMine:"Моите монети",tlCv:"Конвертор",tlRsi:"RSI уред",
-  tlWhatif:"Ами ако?",tlCmp:"Сравни монети",tlDca:"DCA план",tlGold:"Злато и сребро",tlKarat:"Калкулатор за карати",tlGoldAl:"Аларма за злато",
+  tlWhatif:"Ами ако?",tlCmp:"Сравни монети",tlDca:"DCA план",tlGold:"Злато, сребро и карати",tlGoldAl:"Аларма за злато",
   tlBot:"Още инструменти в бота",tlBotS:"Портфейл, дневник, риск калкулатор, уроци…",tlGuide:"Ръководство: RSI и всичко в бота",tlGuideS:"Какво наистина значат под 30 и над 70",
-  rsiAlertShort:c=>`🔔 Пиши ми за ${c} при 30 / 70`,rsiAlertOnShort:c=>`🔔 Вече ти пишем за ${c} · моите RSI монети`,
+  rsiAlertShort:c=>`🔔 Пиши ми: ${c} 30 / 70`,rsiAlertOnShort:c=>`🔔 Следя ${c} · моите монети`,
   tag:"КРИПТО ИНСТРУМЕНТИ",openTg:"Отвори в Telegram →",tRsi:"RSI",tGold:"Злато",tWhatif:"Ами ако",tCv:"Конвертор",
   rsiH:"RSI в момента",rsiSub:"Колко силно е мърдала цената за последните 14 свещи, по скала от 0 до 100.",
   lgLow:"под 30 · „препродаден“",lgHigh:"над 70 · „прекупен“",allRsi:"4ч и 1 ден едно до друго",
@@ -700,6 +707,7 @@ const T={
   agoH:(n)=>n<1?"преди по-малко от 1 ч":`преди ${n} ч`,
   goldNote:"По токените PAXG и KAG: 1 токен = 1 тройунция (31.1 г) метал. Може леко да се различава от борсовата, особено през уикенда. Бижутата струват повече заради изработката.",
   goldCta:"🔔 Аларма за злато, сребро, платина и паладий",goldCta2:"🔔 Аларма за цената на злато и сребро",goldCtaM:{au:"🔔 Аларма за цената на златото",ag:"🔔 Аларма за цената на среброто",pt:"🔔 Аларма за цената на платината",pd:"🔔 Аларма за цената на паладия"},h24:"24ч",
+  dcaH:"DCA: купуване по малко",dcaSub:"Една и съща сума всеки месец или всяка седмица (DCA). Виж как щеше да мине.",cmpH:"Сравни две монети",cmpSub:"Едни и същи пари, една и съща дата, две монети. Виж коя се е справила по-добре.",cmpGo:"Сравни",
   h1:"Ами ако беше купил…?",sub:"Избери монета, сума и дата. Виж колко щеше да струва днес.",coin:"Монета",amount:"Сума",when:"Кога",show:"Покажи резултата",
   cmpLbl:"⚖️ Сравни с",shareCmpBtn:"📸 Сподели сравнението",shareCmp:"Едни и същи пари, два избора — сравни всяка монета или злато безплатно:",cCmpT:"Кое е по-добре?",cCmpO:(a,p)=>`${a} вложени преди ${p}`,cCmpD:(a,f,p)=>`${a} ${f} за ${p}`,wiSearchPh:"🔍 Всяка монета от топ 250…",cmpMore:(w,d)=>`${w} — с ${d} повече`,
   wiHow:"Как",wiModes:{once:"Наведнъж",m:"Всеки месец",w:"Всяка седмица"},amtOnce:"Сума",amtEach:"Сума всеки път",
@@ -761,6 +769,7 @@ const CV_ASSETS=[["USD","usd"],["EUR","eur"],["BTC","bitcoin"],["ETH","ethereum"
 
 let st={lang:"en",cur:"usd",tab:"rose",roseTf:"1d",rsiSym:"BTC",rsiTf:"1d",coin:"BTC",period:"1y",wiMode:"once",metal:"au",karat:"24K",cvFrom:"BTC",cvTo:"USD"};
 try{Object.assign(st,JSON.parse(localStorage.getItem("rs_live")||"{}"))}catch(e){}
+if(!["one","cmp","dca"].includes(st.wv)||(st.wv==="dca")!==(st.wiMode!=="once")) st.wv=st.wiMode==="once"?"one":"dca";
 const tg=window.Telegram&&Telegram.WebApp; const inTg=!!(tg&&tg.initData);
 const SUBS={rsi:"rose",plan:"rose",mine:"tools",gold:"tools",whatif:"tools",cv:"tools"}, TABS=["rose","alarms","tools"];
 if(!TABS.includes(st.tab)&&!SUBS[st.tab]) st.tab="rose";
@@ -1025,7 +1034,7 @@ function drawMapCard(){
 function renderGrid(){
   const tfl=f=>st.lang==="bg"?(f==="1d"?"1д":"4ч"):f;
   let s=`<div></div>`+RSI_TFS.map(f=>`<div class="h">${tfl(f)}</div>`).join("");
-  const ex=st.rsiExtra&&!RSI_COINS.includes(st.rsiExtra)?st.rsiExtra:null;
+  const ex=RSI_COINS.includes(st.rsiSym)?null:st.rsiSym;   /* v43.5: само избраната в момента, без „останала“ монета */
   const rows=(ex?[ex]:[]).concat(RSI_COINS);   // v38.5: избраната монета винаги е в таблицата
   for(const c of rows){ s+=`<div>${c}</div>`; for(const f of RSI_TFS){ const r=rsiVals[c+f];
     s+=`<div class="c ${c===st.rsiSym&&f===st.rsiTf?"on":""}" data-pick="${c}|${f}" style="color:${r?zcol(r.v):"var(--muted)"}">${r?rsiR(r.v):"…"}</div>`; } }
@@ -1146,10 +1155,11 @@ async function runWhatif(){
       last={dca:true,mode:st.wiMode,sym:st.coin,amount,cur:st.cur,day:d.start,...d,mult:d.value/d.inv,per:st.period}; gc("whatif-dca/"+st.wiMode); }
     else{ const p=await getHist(st.coin,PERIODS[st.period]);
     last={sym:st.coin,amount,value:amount*p.now/p.then,pct:(p.now/p.then-1)*100,mult:p.now/p.then,then:p.then,now:p.now,day:p.day,cur:st.cur,per:st.period}; }
-    if(cmp&&cmp.sym!==st.coin){ try{ cmp=await calcFor(cmp.sym); }catch(e){ cmp=null; } } else cmp=null;
+    if(st.wv==="cmp"){ cmp=await calcFor(cmpOther()).catch(e=>{ throw {message:e&&e.message,sym:cmpSel}; }); gc("whatif-cmp/"+cmpSel); }
+    else if(cmp&&cmp.sym!==st.coin){ try{ cmp=await calcFor(cmp.sym); }catch(e){ cmp=null; } } else cmp=null;
     showWhatif(); $("res").style.display="block"; setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
-  }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=e&&e.message==="long"?t("wiLong")(wiName(st.coin)):t("err"); $("err").style.display="block"; }
-  $("go").disabled=false; $("go").textContent=t("show");
+  }catch(e){ last=null; $("res").style.display="none"; $("err").textContent=e&&e.message==="long"?t("wiLong")(wiName(e.sym||st.coin)):t("err"); $("err").style.display="block"; }
+  $("go").disabled=false; $("go").textContent=t(st.wv==="cmp"?"cmpGo":"show");
 }
 function showWhatif(){ if(!last) return; const r=last;
   $("dcaBox").style.display=r.dca?"block":"none";
@@ -1172,6 +1182,22 @@ function showWhatif(){ if(!last) return; const r=last;
 
 /* v36d: сравнение — същата сума, период и начин за друга монета или злато */
 let cmp=null;           // {sym, value, pct, inv}
+/* v43.5: трите плочки са три различни екрана: one = наведнъж, cmp = две монети, dca = всеки месец/седмица */
+let cmpSel="ETH";
+function wiView(v){ if(v!==st.wv||(v==="dca")!==(st.wiMode!=="once")){ last=null; cmp=null; $("res").style.display="none"; $("err").style.display="none"; $("card-whatif").style.display=""; $("card-cmp").style.display=""; }
+  const was=st.wiMode; st.wv=v; if(v==="dca"){ if(was==="once"){ st.wiMode="m"; $("amount").value=100; } if(st.period==="1m") st.period="3m"; }
+  else { st.wiMode="once"; if(was!=="once") $("amount").value=1000; } }
+function cmpOther(){ if(cmpSel===st.coin) cmpSel=st.coin==="BTC"?"ETH":"BTC"; return cmpSel; }
+function renderWiView(){ const v=st.wv||"one", two=v==="cmp";
+  if(v!=="one"){ $("wiH").textContent=t(v+"H"); $("wiSub").textContent=t(v+"Sub"); }
+  $("wiHowL").style.display=$("wimodes").style.display=v==="dca"?"":"none";
+  const pk=$("cmpPick"), home=two?$("cmpSlot"):$("cmpBox"); if(pk.parentNode!==home) home.insertBefore(pk,home.firstChild);
+  $("wiRes").style.display=$("wiShare").style.display=two?"none":""; $("cmpNote").style.display=two?"":"none";
+  if(!$("go").disabled) $("go").textContent=t(two?"cmpGo":"show"); if(two) renderCmpChips(); }
+function renderCmpChips(){ const two=st.wv==="cmp", me=two?st.coin:last&&last.sym, on=two?cmpOther():cmp&&cmp.sym;
+  const cl=COINS.map(([s])=>s).concat(on&&!COINS.some(c=>c[0]===on)?[on]:[]).filter(s=>s!==me);
+  $("cmpCoins").innerHTML=cl.map(s=>`<button class="chip sm ${on===s?"on":""}" data-cmp="${s}">${wiChip(s)}</button>`).join(""); }
+function pickCmp(s){ if(st.wv!=="cmp"){ runCmp(s); return; } cmpSel=s; renderCmpChips(); haptic(); if(last&&last.sym===st.coin&&last.per===st.period) runCmp(s); }
 async function calcFor(sym){ const r=last, days=PERIODS[st.period];
   if(r.dca){ const ser=await getSeries(sym,days), d=dcaCalc(ser,r.amount,r.mode,days); return {sym,value:d.value,pct:d.pct,inv:d.inv}; }
   const p=await getHist(sym,days); return {sym,value:r.amount*p.now/p.then,pct:(p.now/p.then-1)*100,inv:r.amount}; }
@@ -1180,8 +1206,7 @@ async function runCmp(sym){ if(!last) return; $("cmpRes").innerHTML=`<div class=
   renderCmp(); }
 function renderCmp(){ const box=$("cmpBox"); if(!box) return; if(!last){ box.style.display="none"; return; }
   box.style.display="block";
-  const cl=COINS.map(([s])=>s).concat(cmp&&!COINS.some(c=>c[0]===cmp.sym)?[cmp.sym]:[]).filter(s=>s!==last.sym);
-  $("cmpCoins").innerHTML=cl.map(s=>`<button class="chip sm ${cmp&&cmp.sym===s?"on":""}" data-cmp="${s}">${wiChip(s)}</button>`).join("");
+  renderCmpChips();
   if(!cmp||cmp.sym===last.sym){ $("cmpRes").innerHTML=""; return; }
   const [a,b]=cmpPair(), mx=Math.max(a.value,b.value,a.inv)||1;
   const col=v=>v>=0?"var(--green)":"var(--red)", pc=v=>(v>=0?"+":"")+v.toFixed(1)+"%";
@@ -1434,7 +1459,7 @@ function cardBase(c,title,tag){
 function fitFont(x,txt,size,w,weight){ let s=size; x.font=`${weight} ${s}px Montserrat`; while(x.measureText(txt).width>w&&s>16){s-=1;x.font=`${weight} ${s}px Montserrat`} }
 function drawRsiCard(){
   const c=$("card-rsi"), x=cardBase(c,t("cRsiT"),"rsicard"), W=c.width;
-  const cx=W/2, cy=640, R=250;
+  const cx=W/2, cy=657, R=235;
   for(const [a,b,col] of [[0,30,"#5a9bff"],[30,70,"#7a4a72"],[70,100,"#ffa02d"]]){ x.strokeStyle=col; x.lineWidth=40; x.lineCap="round";
     x.beginPath(); x.arc(cx,cy,R,(180+a*1.8+1)*Math.PI/180,(180+b*1.8-1)*Math.PI/180); x.stroke(); }
   const r=rsiVals[st.rsiSym+st.rsiTf]; if(r){ const a=(180+r.v*1.8)*Math.PI/180; x.strokeStyle="#fff"; x.lineWidth=12; x.lineCap="round";
@@ -1442,7 +1467,7 @@ function drawRsiCard(){
     x.fillStyle=zhex(r.v); x.beginPath(); x.arc(cx,cy,26,0,7); x.fill();
     x.fillStyle=zhex(r.v); x.font="900 120px Montserrat"; x.textAlign="center"; x.fillText(r.v.toFixed(1),cx,cy+150);
     x.fillStyle="#f6f2f6"; x.font="800 40px Montserrat"; x.fillText(`${st.rsiSym} · ${st.lang==="bg"?(st.rsiTf==="1d"?"1д":"4ч"):st.rsiTf}`,cx,cy+210); x.textAlign="left"; }
-  let y=380; x.font="700 30px Montserrat";
+  let y=352; x.font="700 30px Montserrat";
   const tfl=f=>st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours");   // v38.5: само избраната монета
   const both=RSI_TFS.map(f=>`${tfl(f)}: ${rsiVals[st.rsiSym+f]?rsiR(rsiVals[st.rsiSym+f].v):"—"}`).join("   ·   ");
   x.fillStyle="#a796ab"; x.fillText(`${st.rsiSym}   ·   ${both}`,70,y);
@@ -1685,8 +1710,8 @@ function renderTools(){
   const tile=(icon,label,attr)=>`<a class="tile" ${attr}>${svgI(icon)}<span>${label}</span></a>`;
   $("toolsBody").innerHTML=`<div class="lrows">${lrow("rose",t("plH"),t(PLANS.length?"plSub":"plTease"),'data-go="plan"')}</div>
    <div class="grp">${t("tgMarket")}</div><div class="tiles">${tile("star",t("tlMine"),'data-go="mine"')}${tile("swap",t("tlCv"),'data-go="cv"')}${tile("gauge",t("tlRsi"),'data-go="rsi"')}</div>
-   <div class="grp">${t("tgCalc")}</div><div class="tiles">${tile("whatif",t("tlWhatif"),'data-go="whatif"')}${tile("cmp",t("tlCmp"),'data-go="whatif"')}${tile("list",t("tlDca"),'data-go="whatif" data-wm="m"')}</div>
-   <div class="grp">${t("tgMetals")}</div><div class="tiles">${tile("gold",t("tlGold"),'data-go="gold"')}${tile("karat",t("tlKarat"),'data-go="gold" data-karat="1"')}${tile("bell",t("tlGoldAl"),'data-link="app_alarm_METALS"')}</div>
+   <div class="grp">${t("tgCalc")}</div><div class="tiles">${tile("whatif",t("tlWhatif"),'data-go="whatif" data-wv="one"')}${tile("cmp",t("tlCmp"),'data-go="whatif" data-wv="cmp"')}${tile("list",t("tlDca"),'data-go="whatif" data-wv="dca"')}</div>
+   <div class="grp">${t("tgMetals")}</div><div class="tiles two">${tile("gold",t("tlGold"),'data-go="gold"')}${tile("bell",t("tlGoldAl"),'data-link="app_alarm_METALS"')}</div>
    <div class="grp">${t("tgBot")}</div><div class="lrows">${lrow("tools",t("tlBot"),t("tlBotS"),'data-link="app_tools"')}${lrow("book",t("tlGuide"),t("tlGuideS"),'data-guide="1" href="guide.html"')}</div>`
    +(inTg?`<div class="grp">${t("tgSet")}</div><div class="row">${[["en","English"],["bg","Български"]].map(([k,l])=>`<button class="chip ${st.lang===k?"on":""}" data-l="${k}">${l}</button>`).join("")}${[["usd","$ USD"],["eur","€ EUR"]].map(([k,l])=>`<button class="chip ${st.cur===k?"on":""}" data-c="${k}">${l}</button>`).join("")}</div>`:"");
 }
@@ -1708,13 +1733,15 @@ function render(){
     ra.dataset.link=`app_rsion_${st.rsiSym}_${st.rsiTf}`; }
   $("goldCta").textContent=t(hasSpot()?"goldCta":"goldCta2");
   document.querySelectorAll("[data-link]").forEach(a=>a.href=botLink(a.dataset.link));
-  if(!RSI_COINS.includes(st.rsiSym)) st.rsiExtra=st.rsiSym;   // v38.5: избраната от розата монета остава като бутон
-  $("rsiCoins").innerHTML=(st.rsiExtra&&!RSI_COINS.includes(st.rsiExtra)?RSI_COINS.concat([st.rsiExtra]):RSI_COINS).map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
+  { const box=$("rsiCoins"), list=[...new Set(RSI_COINS.concat(mapMineList().slice(0,20),[st.rsiSym]))];   // v43.5: BTC, ETH, SOL и твоите монети
+    box.innerHTML=list.map(s=>`<button class="chip ${s===st.rsiSym?"on":""}" data-rs="${s}">${s}</button>`).join("");
+    const on=box.querySelector(".on"); if(on&&box.scrollWidth>box.clientWidth) box.scrollLeft=on.offsetLeft-box.offsetLeft-(box.clientWidth-on.offsetWidth)/2; }
   $("rsiTfs").innerHTML=RSI_TFS.map(f=>`<button class="chip sm ${f===st.rsiTf?"on":""}" data-rt="${f}">${st.lang==="bg"?(f==="1d"?"1 ден":"4 часа"):(f==="1d"?"1 day":"4 hours")}</button>`).join("");
   renderPick();
   $("coins").innerHTML=COINS.map(([s])=>s).concat(COINS.some(c=>c[0]===st.coin)?[]:[st.coin]).map(s=>`<button class="chip ${s===st.coin?"on":""}" data-coin="${s}">${wiChip(s)}</button>`).join("");
   $("wiSearch").placeholder=t("wiSearchPh"); $("cmpSearch").placeholder=t("wiSearchPh");
-  $("wimodes").innerHTML=["once","m","w"].map(k=>`<button class="chip ${k===st.wiMode?"on":""}" data-wm="${k}">${t("wiModes")[k]}</button>`).join("");
+  $("wimodes").innerHTML=["m","w"].map(k=>`<button class="chip ${k===st.wiMode?"on":""}" data-wm="${k}">${t("wiModes")[k]}</button>`).join("");
+  renderWiView();
   $("amtLbl").textContent=t(st.wiMode==="once"?"amtOnce":"amtEach");
   $("periods").innerHTML=Object.keys(PERIODS).map(k=>`<button class="chip ${k===st.period?"on":""}" data-p="${k}">${t("p")[k]}</button>`).join("");
   $("amtCur").textContent=SIGN[st.cur];
@@ -1748,9 +1775,9 @@ document.addEventListener("click",e=>{
   if(gd){ e.preventDefault(); gc("guide-from-app"); const u=new URL("guide.html",location.href); if(st.lang==="bg") u.searchParams.set("lang","bg"); u.searchParams.set("s",inTg?"app":"live");
     if(inTg){ try{ tg.openLink(u.href); }catch(_){ location.href=u.href; } } else location.href=u.href; return; }
   const ms=e.target.closest("[data-msym]");     // v38: монета от розата → екранът на монетата
-  if(ms){ st.rsiSym=ms.getAttribute("data-msym"); if(!RSI_COINS.includes(st.rsiSym)) st.rsiExtra=st.rsiSym; st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
+  if(ms){ st.rsiSym=ms.getAttribute("data-msym"); st.rsiTf=st.roseTf||"1d"; gc("rsi-map-pick"); show("rsi"); return; }
   const go=e.target.closest("[data-go]");
-  if(go){ e.preventDefault(); const d=go.dataset; if(d.wm){ st.wiMode=d.wm; const am=$("amount"); if(am&&(!(parseFloat(am.value)>0)||parseFloat(am.value)>=1000)) am.value=100; } show(d.go);
+  if(go){ e.preventDefault(); const d=go.dataset; if(d.wv) wiView(d.wv); show(d.go);
     if(d.karat){ const g=$("grams"); if(g) setTimeout(()=>g.scrollIntoView({behavior:"smooth",block:"center"}),80); } return; }
   if(e.target.closest("[data-back]")){ show(SUBS[st.tab]||"rose"); return; }
   const rtf=e.target.closest("[data-rtf]"); if(rtf){ st.roseTf=rtf.dataset.rtf; save(); renderMap(); refreshCards(); haptic(); return; }
@@ -1761,12 +1788,12 @@ document.addEventListener("click",e=>{
   else if(d.mf){ st.mapF=d.mf; save(); renderMapTabs(); loadMap(); haptic(); }
   else if(d.rs){ st.rsiSym=d.rs; save(); render(); loadRsi(); haptic(); tgButtons(); }
   else if(d.rt){ st.rsiTf=d.rt; save(); render(); loadRsi(); haptic(); tgButtons(); }
-  else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); }
+  else if(d.pick){ [st.rsiSym,st.rsiTf]=d.pick.split("|"); save(); render(); loadRsi(); haptic(); tgButtons(); }
   else if(d.mt){ st.metal=d.mt; save(); render(); }
   else if(d.k){ st.karat=d.k; save(); render(); }
   else if(d.wpick){ WI_EXTRA[d.wpick]=d.wid; st.coin=d.wpick; $("wiSearch").value=""; $("wiSugg").innerHTML=""; save(); render(); haptic(); gc("whatif-any/"+d.wpick); }
-  else if(d.cpick){ WI_EXTRA[d.cpick]=d.wid; $("cmpSearch").value=""; $("cmpSugg").innerHTML=""; runCmp(d.cpick); }
-  else if(d.cmp) runCmp(d.cmp);
+  else if(d.cpick){ WI_EXTRA[d.cpick]=d.wid; $("cmpSearch").value=""; $("cmpSugg").innerHTML=""; pickCmp(d.cpick); }
+  else if(d.cmp) pickCmp(d.cmp);
   else if(d.coin){ st.coin=d.coin; save(); render(); }
   else if(d.p){ st.period=d.p; save(); render(); }
   else if(d.wm){ st.wiMode=d.wm; if(d.wm!=="once"){ const v=parseFloat($("amount").value); if(!(v>0)||v>=1000) $("amount").value=d.wm==="w"?25:100; if(d.wm==="m"&&st.period==="1m") st.period="3m"; } else { $("amount").value=1000; }
@@ -1782,7 +1809,8 @@ $("go").onclick=runWhatif;
 $("mineAdd").onclick=()=>addCoin($("mineIn").value);
 $("mineIn").oninput=()=>renderMine();
 $("wiSearch").oninput=()=>wiSuggest("wiSearch","wiSugg","wpick",null);
-$("cmpSearch").oninput=()=>wiSuggest("cmpSearch","cmpSugg","cpick",last&&last.sym);
+if(st.wiMode!=="once") $("amount").value=st.wiMode==="w"?25:100;
+$("cmpSearch").oninput=()=>wiSuggest("cmpSearch","cmpSugg","cpick",st.wv==="cmp"?st.coin:last&&last.sym);
 $("mineIn").onkeydown=e=>{ if(e.key==="Enter") addCoin($("mineIn").value); };
 $("mineEdit").onclick=()=>{ editing=!editing; renderMine(); };
 $("grams").oninput=calcGold;
