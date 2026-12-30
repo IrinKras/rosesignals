@@ -793,8 +793,8 @@ if(inTg){tg.ready();tg.expand();applyTheme();try{tg.onEvent("themeChanged",apply
 /* v31: откъде идва човекът — ?from=fb|ig|tt|x (или utm_source / fbclid) */
 const SRC_MAP={facebook:"fb",fb:"fb",instagram:"ig",ig:"ig",tiktok:"tt",tt:"tt",x:"x",twitter:"x",linkedin:"li",li:"li"};
 const qs=new URLSearchParams(location.search);
-/* v41.3: езикът следва бота, но само когато там се е сменил — изборът в самото приложение остава */
-if(inTg) try{ const l=qs.get("l"); if((l==="bg"||l==="en")&&localStorage.getItem("rs_bot_lang")!==l){ localStorage.setItem("rs_bot_lang",l); if(st.lang!==l){ st.lang=l; save(); } } }catch(e){}
+/* v44: отворено от бота → винаги на езика на бота (преди стар избор в приложението го надделяваше) */
+if(inTg){ const l=qs.get("l"); if((l==="bg"||l==="en")&&st.lang!==l){ st.lang=l; save(); } }
 let SRC=(qs.get("from")||qs.get("utm_source")||"").toLowerCase().trim();
 SRC=SRC_MAP[SRC]||(/^[a-z0-9]{1,12}$/.test(SRC)?SRC:"");
 if(!SRC&&qs.get("fbclid")) SRC="fb";
