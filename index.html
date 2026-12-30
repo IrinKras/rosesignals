@@ -236,7 +236,8 @@
   body.tg.sub .wrap{padding-bottom:30px}
   .back{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--muted);font:600 14px var(--ui);padding:4px 0;margin:0 0 4px;cursor:pointer}
   .back svg{width:18px;height:18px}
-  body.tg .back{display:none}
+  /* v43.7: стрелката „Назад“ се вижда и в Telegram и стои горе при превъртане; не разчитаме само на бутона на Telegram */
+  body.tg .back{position:sticky;top:8px;z-index:20;padding:8px 14px 8px 10px;margin:0 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--white)}
   body.tg header{display:none}
   body.tg .wrap{padding-top:10px}
   .seg{display:flex;background:var(--glass);border-radius:12px;padding:3px;gap:2px;margin:6px 0 4px}
