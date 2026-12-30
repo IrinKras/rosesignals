@@ -1,7 +1,7 @@
 {
   "name": "Rose Signals · Crypto Tools",
   "short_name": "Rose Signals",
-  "description": "Free crypto tools: RSI on closed candles, your coins as a rose, alarms in Telegram. Information, not financial advice.",
+  "description": "Free crypto alerts and your own plan, as a rose. RSI on closed candles, alarms in Telegram. No ads.",
   "id": "./",
   "start_url": "./?pwa=1",
   "scope": "./",
