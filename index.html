@@ -272,13 +272,15 @@
   .plstrip{display:flex;justify-content:space-around;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:10px 8px;cursor:pointer;margin:0 0 12px;text-decoration:none;color:var(--white)}
   .plstrip span{flex:1;min-width:0;text-align:center;display:block} .plstrip b{display:block;font-size:13.5px;font-weight:800;margin-top:2px}
   .plstrip small{color:var(--muted);font-size:11.5px;font-weight:600} .plmini{width:66px;height:66px;display:block;margin:0 auto}
-  #yrStrip .lrow{margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
   #yrCv{display:block;width:100%;height:auto;border-radius:20px;margin:12px 0 10px}
-  #yrSearch{font-size:16px;font-weight:600;padding:9px 12px} #yrCoins{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} #yrCoins::-webkit-scrollbar{display:none} #yrCoins .chip{flex:none}
+  #yrSearch{font-size:16px;font-weight:600;padding:9px 12px} #yrCoins,#yrYears{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} #yrCoins::-webkit-scrollbar,#yrYears::-webkit-scrollbar{display:none} #yrCoins .chip,#yrYears .chip{flex:none}
+  #yrH{font-size:clamp(19px,5.9vw,26px)}
   .yrres{text-align:center;margin:0 0 12px;line-height:1.5} .yrres b{font-size:17px} .yrres .small{margin-top:3px}
   .yrtag{display:inline-block;margin-top:8px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:13.5px;background:var(--glass)}
   body.ad.yr .hero,body.ad.yr .stick{display:none}
-  #planStrip>.lrow{margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+  #planStrip>.lrow,#yrStrip .lrow{margin-bottom:12px;border:1.5px solid #ffb58ccc;border-radius:18px;background:linear-gradient(100deg,#7a2440,#a5404a 55%,#c0664a);box-shadow:0 6px 20px #e0575033;transition:filter .15s,transform .15s}
+  #planStrip>.lrow .li,#yrStrip .lrow .li{background:#ffe3c8;color:#b02a55} #planStrip>.lrow .lt b,#yrStrip .lrow .lt b{color:#fff} #planStrip>.lrow .lt small,#yrStrip .lrow .lt small{color:#ffe6d6} #planStrip>.lrow .chev,#yrStrip .lrow .chev{color:#ffe3c8}
+  #planStrip>.lrow:hover,#yrStrip .lrow:hover{filter:brightness(1.1)} #planStrip>.lrow:active,#yrStrip .lrow:active{transform:scale(.985)}
   .plan{text-align:center} .plan h2{margin:2px 0 0;font-size:24px;font-weight:800} .pl4{font-style:normal;font-size:.55em;font-weight:700;vertical-align:.18em;padding:.18em .55em;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.plstrip .pl4{font-size:.72em;padding:.05em .4em;vertical-align:.05em}
 .plrose{width:min(290px,76vw);aspect-ratio:1;display:block;margin:-18px auto -14px}
   .plst{color:var(--rose2);font-size:13.5px;font-weight:700;margin:3px 0 8px} body.light .plst{color:var(--rose)}
@@ -591,6 +593,7 @@
     <div class="row" id="yrCoins"></div>
     <div class="inp" style="margin:8px 0"><input id="yrSearch" type="text" autocomplete="off" autocapitalize="characters" placeholder="🔍"></div>
     <div class="row" id="yrSugg"></div>
+    <div class="row" id="yrYears"></div>
     <div id="yrBody"></div>
     <canvas class="card" id="card-year" width="1080" height="1350"></canvas>
   </section>
@@ -621,11 +624,11 @@
 <script>
 /* ═══════════ Тексто ═══════════ */
 const T={
- en:{yrH:y=>`Any coin's ${y} in 12 petals`,yrHs:(s,y)=>`${s}'s ${y} in 12 petals`,yrSub:"Each petal is one month. Warm = up, blue = down, longer = bigger move.",yrStripS:"Pick any coin and see its year. No sign-up.",
-  yrMon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],yrUp:"up",yrDn:"down",yrLong:"longer = bigger move",yrBecame:"$100 became",yrFrom:m=>`$100 since ${m}`,yrTot:p=>p>=0?`up ${p}%`:`down ${-p}%`,
+ en:{yrH:y=>`Any coin's ${y} in 12 petals`,yrHs:(s,y)=>`${s}'s ${y} in 12 petals`,yrSub:"Each petal is one month. Warm = up, blue = down, longer = bigger move.",yrStripS:(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?"Pick a coin and a year":"Pick any coin and see its year. No sign-up.",
+  yrMon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],yrUp:"up",yrDn:"down",yrLong:"longer = bigger move",yrBecame:"$100 became",yrFrom:m=>`$100 since ${m}`,yrTot:p=>!p?"no change":p>0?`up ${p}%`:`down ${-p}%`,
   yrCount:(u,d)=>`${u} ${u===1?"month":"months"} up, ${d} down`,yrBW:(b,w)=>`Best: ${b} · Worst: ${w}`,yrPart:"Empty petals: no price data for those months.",yrRetry:"↻ Try again",
   yrCh:{wild:"Wild",calm:"Calm",late:"Late bloomer",early:"Early bloomer",sunny:"Sunny",cold:"Wintry",moody:"Moody"},yrChL:(c,y)=>`${y} character: ${c}`,
-  yrCta:s=>`🌹 Make my Rose Plan for ${s}`,yrErr:s=>`I couldn't get ${s}'s monthly prices. Try again in a moment, or pick another coin.`,yrNote:"Month-end prices in dollars (UTC). The past doesn't guarantee the future.",shareYear:(s,y)=>`${s}'s ${y} in 12 petals 🌹 See your coin's year:`,
+  yrCta:s=>`🌹 Make my Rose Plan for ${s}`,yrErr:(s,y)=>`No prices for ${s} in ${y}. The coin may not have been trading yet. Pick another year, or try again.`,yrNote:"Month-end prices in dollars (UTC). The past doesn't guarantee the future.",shareYear:(s,y)=>`${s}'s ${y} in 12 petals 🌹 See your coin's year:`,
   tRose:"Rose",tAlarms:"Alarms",tTools:"Tools",back:"Back",roseH:"Your rose",roseHint:"Each petal is a coin. Long petal = the price rose fast. Tap a coin for details.",
   plH:"My plan",plTease:"Write your rules and watch the rose open",plSub:"Your own rules. The rose opens as your conditions get closer.",
   plW:"🕓 Waiting to get in",plI:"📈 In",plHo:"⏸ Waiting for your decision",plOf:(a,b)=>`${a} of ${b} conditions`,plOpen:"The rose opens as your conditions get closer.",plMet:"By the last closed candle all your conditions are met. The bot messages you after 8:00 Sofia time.",plMetL:"All your conditions are met right now. The bot messages you within minutes, at most once a day.",plNowV:x=>`now ${x}`,plLiveNow:"Right now",
@@ -695,11 +698,11 @@ const T={
   minePh:"Add a coin: BTC, PEPE…",mineMax:"Up to 12 coins.",mineOld:(m)=>`⏳ Prices from ${m} min ago — refreshing soon`,mineWait:"⏳ Price source is busy. Retrying in a minute…",mineType:"✍️ Type a coin first (e.g. PEPE) or tap a suggestion below.",mineNo:(x)=>`${x} isn't in the top 250 coins.`,wiMetalNo:(m)=>`${m}: there is no free price history for “What if” yet.`,wiMetalToday:"Price today",wiMetalAlarm:"Alarm in the bot",
   syncTg:"☁️ Saved in your Telegram — on every device",syncLocal:"Saved on this device",
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
- bg:{yrH:y=>`${y} на всяка монета в 12 листенца`,yrHs:(s,y)=>`${y} на ${s} в 12 листенца`,yrSub:"Всяко листенце е един месец. Топло = нагоре, синьо = надолу, по-дълго = по-голямо движение.",yrStripS:"Избери монета и виж годината ѝ. Без регистрация.",
-  yrMon:["яну","фев","мар","апр","май","юни","юли","авг","сеп","окт","ное","дек"],yrUp:"нагоре",yrDn:"надолу",yrLong:"по-дълго = по-голямо",yrBecame:"100 $ станаха",yrFrom:m=>`100 $ от ${m}`,yrTot:p=>p>=0?`нагоре с ${p}%`:`надолу с ${-p}%`,
+ bg:{yrH:y=>`${y} на всяка монета в 12 листенца`,yrHs:(s,y)=>`${y} на ${s} в 12 листенца`,yrSub:"Всяко листенце е един месец. Топло = нагоре, синьо = надолу, по-дълго = по-голямо движение.",yrStripS:(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?"Избери монета и година":"Избери монета и виж годината ѝ. Без регистрация.",
+  yrMon:["яну","фев","мар","апр","май","юни","юли","авг","сеп","окт","ное","дек"],yrUp:"нагоре",yrDn:"надолу",yrLong:"по-дълго = по-голямо",yrBecame:"100 $ станаха",yrFrom:m=>`100 $ от ${m}`,yrTot:p=>!p?"без промяна":p>0?`нагоре с ${p}%`:`надолу с ${-p}%`,
   yrCount:(u,d)=>`${u} ${u===1?"месец":"месеца"} нагоре, ${d} надолу`,yrBW:(b,w)=>`Най-силен: ${b} · Най-слаб: ${w}`,yrPart:"Празни листенца: няма цени за тези месеци.",yrRetry:"↻ Опитай пак",
   yrCh:{wild:"Дива",calm:"Спокойна",late:"Късно цъфтяща",early:"Ранно цъфтяща",sunny:"Слънчева",cold:"Зимна",moody:"Капризна"},yrChL:(c,y)=>`Характер за ${y}: ${c}`,
-  yrCta:s=>`🌹 Направи си Rose Plan за ${s}`,yrErr:s=>`Не успях да взема месечните цени на ${s}. Опитай след малко или избери друга монета.`,yrNote:"Цени в края на месеца, в долари (UTC). Миналото не гарантира бъдещето.",shareYear:(s,y)=>`${y} на ${s} в 12 листенца 🌹 Виж годината на твоята монета:`,
+  yrCta:s=>`🌹 Направи си Rose Plan за ${s}`,yrErr:(s,y)=>`Няма цени на ${s} за ${y}. Може монетата още да не се е търгувала. Избери друга година или опитай пак.`,yrNote:"Цени в края на месеца, в долари (UTC). Миналото не гарантира бъдещето.",shareYear:(s,y)=>`${y} на ${s} в 12 листенца 🌹 Виж годината на твоята монета:`,
   tRose:"Роза",tAlarms:"Аларми",tTools:"Инструменти",back:"Назад",roseH:"Твоята роза",roseHint:"Всяко листенце е монета. Дълго листенце = цената се качи бързо. Докосни монета за подробности.",
   plH:"Моят план",plTease:"Напиши правилата си и гледай как розата се отваря",plSub:"Твоите правила. Розата се отваря, когато условията ти наближат.",
   plW:"🕓 Чака вход",plI:"📈 Във вход",plHo:"⏸ Чака твоето решение",plOf:(a,b)=>`${a} от ${b} условия`,plOpen:"Розата се отваря, когато условията ти наближат.",plMet:"По последната затворена свещ всичките ти условия са изпълнени. Ботът ти пише след 8:00.",plMetL:"В момента всичките ти условия са изпълнени. Ботът ти пише до няколко минути, най-много веднъж на ден.",plNowV:x=>`сега ${x}`,plLiveNow:"В момента",
@@ -848,6 +851,8 @@ if(qs.has("w")){ BOT_W=(qs.get("w")||"").split(".").filter(x=>/^[A-Z0-9]{2,10}$/
 /* v45: ?year=SOL — от споделена картинка направо годината на монетата */
 const YR=new Date().getUTCFullYear()-1;
 { const y=(qs.get("year")||"").toUpperCase(); if(/^[A-Z0-9]{2,10}$/.test(y)){ st.yrSym=y; st.tab="year"; } }
+/* v45.1: избор на година; помни се само докато приложението е отворено */
+const YR0=2017; let yrY=+qs.get("y"); if(!(yrY>=YR0&&yrY<=YR)) yrY=YR;
 if(!/^[A-Z0-9]{2,10}$/.test(st.yrSym||"")) st.yrSym="BTC";
 const $=id=>document.getElementById(id);
 const t=k=>T[st.lang][k];
@@ -1568,8 +1573,8 @@ async function share(kind){
   const c=$("card-"+kind); c.style.display="block";
   const b=await new Promise(res=>c.toBlob(res,"image/png")); const name=`rose-signals-${kind}.png`;
   const f=new File([b],name,{type:"image/png"});
-  const text=kind==="year"?`${t("shareYear")(yr.sym,YR)} https://rosesignals.app/?year=${yr.sym}&from=share`:`${t({rsi:"shareRsi",gold:"shareGold",whatif:"shareWi",map:"shareMap",cmp:"shareCmp"}[kind])} ${BOT}?start=webshare`;
-  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],text}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  const text=kind==="year"?`${t("shareYear")(yr.sym,yr.y)} https://rosesignals.app/?year=${yr.sym}${yr.y===YR?"":"&y="+yr.y}&from=share`:`${t({rsi:"shareRsi",gold:"shareGold",whatif:"shareWi",map:"shareMap",cmp:"shareCmp"}[kind])} ${BOT}?start=webshare`;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ if(kind==="year") c.style.display=""; await navigator.share({files:[f],text}); return; }catch(e){ if(e.name==="AbortError") return; c.style.display="block"; } }
   const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click();
 }
 
@@ -1725,25 +1730,26 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a[data-plan]");
   if(inTg){ e.preventDefault(); tg.openTelegramLink(a.href); setTimeout(()=>tg.close(),400); } });
 
 /* ═══════════ v45: Годината на твоята монета — 12 листенца ═══════════ */
-let yr={sym:null,d:null,err:false,busy:false}, yrAnim=0;
+let yr={sym:null,y:YR,d:null,err:false,busy:false}, yrAnim=0;
 /* 13 месечни затваряния: [дек. предната, яну … дек]; null = няма данни */
-const yrEnds=()=>Array.from({length:13},(_,i)=>Date.UTC(YR,i,1));
-function yrFromDaily(rows){ const E=yrEnds(), c=Array(13).fill(null); rows=[...rows].sort((a,b)=>a[0]-b[0]);
+const yrEnds=Y=>Array.from({length:13},(_,i)=>Date.UTC(Y,i,1));
+function yrFromDaily(rows,Y){ const E=yrEnds(Y), c=Array(13).fill(null); rows=[...rows].sort((a,b)=>a[0]-b[0]);
   for(const [ts,p] of rows) for(let i=0;i<13;i++) if(p>0&&ts<E[i]&&ts>=E[i]-3*DAY) c[i]=p; return c; }
-async function yrCb(sym){ const a=Date.UTC(YR-1,11,28), m=a+290*DAY, z=Date.UTC(YR+1,0,1)-DAY;
+async function yrCb(sym,Y){ const a=Date.UTC(Y-1,11,28), m=a+290*DAY, z=Date.UTC(Y+1,0,1)-DAY;
   const first=await cbDaily(`${sym}-USD`,m+DAY,z), rest=await cbDaily(`${sym}-USD`,a,m);
-  return yrFromDaily([...first,...rest].map(k=>[k[0]*1000,k[4]])); }
-async function yrBn(sym){ const k=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}USDT&interval=1M&startTime=${Date.UTC(YR-1,11,1)}&limit=13`,2);
-  const c=Array(13).fill(null); for(const x of k){ const d=new Date(x[0]), i=(d.getUTCFullYear()-YR)*12+d.getUTCMonth()+1; if(i>=0&&i<13&&parseFloat(x[4])>0) c[i]=parseFloat(x[4]); } return c; }
-async function yrCg(sym){ const id=await idOfAsync(sym); if(!id) throw new Error("noid");
+  return yrFromDaily([...first,...rest].map(k=>[k[0]*1000,k[4]]),Y); }
+async function yrBn(sym,Y){ const k=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}USDT&interval=1M&startTime=${Date.UTC(Y-1,11,1)}&limit=13`,2);
+  const c=Array(13).fill(null); for(const x of k){ const d=new Date(x[0]), i=(d.getUTCFullYear()-Y)*12+d.getUTCMonth()+1; if(i>=0&&i<13&&parseFloat(x[4])>0) c[i]=parseFloat(x[4]); } return c; }
+async function yrCg(sym,Y){ if(Y!==YR) throw new Error("range");   // безплатно: само последните 365 дни
+  const id=await idOfAsync(sym); if(!id) throw new Error("noid");
   const j=await cgFetch(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=365&interval=daily`);
-  return yrFromDaily((j.prices||[]).map(x=>[x[0]-DAY,x[1]])); }   // точката в 00:00 = затварянето на предния ден
+  return yrFromDaily((j.prices||[]).map(x=>[x[0]-DAY,x[1]]),Y); }   // точката в 00:00 = затварянето на предния ден
 const yrN=c=>c?c.slice(1).filter((x,i)=>x&&c[i]).length:0;
-async function yrData(sym){ return cached(`yr_${YR}_${sym}`,12*3600e3,async()=>{
+async function yrData(sym,Y){ if(sym==="LUNA"&&Y<2023) throw new Error("other coin"); return cached(`yr_${Y}_${sym}`,12*3600e3,async()=>{
   let best=null; const now=bySym(sym), rate=st.cur==="eur"?1.15:1;
-  const ok=c=>{ const l=c[12]; return !l||!now||!now.p||(l/(now.p*rate)<12&&(now.p*rate)/l<12); };   // същият символ, но друга монета → не я вземаме
+  const ok=c=>{ const l=c[12]; return Y!==YR||!l||!now||!now.p||(l/(now.p*rate)<12&&(now.p*rate)/l<12); };   // същият символ, но друга монета → не я вземаме
   for(const f of [yrCb,yrBn,yrCg]){ if(yrN(best)>=12||(f===yrCg&&yrN(best)>=1)) break;
-    try{ const c=await f(sym); if(ok(c)&&yrN(c)>yrN(best)) best=c; }catch(e){} }
+    try{ const c=await f(sym,Y); if(ok(c)&&yrN(c)>yrN(best)) best=c; }catch(e){} }
   if(!yrN(best)) throw new Error("nohist");
   const m=best.slice(1).map((x,i)=>x&&best[i]?(x/best[i]-1)*100:null), a=m.findIndex(x=>x!=null), b=11-[...m].reverse().findIndex(x=>x!=null);
   return {m,a,b,full:yrN(best)===12,tot:(best[b+1]/best[a]-1)*100}; }); }
@@ -1765,7 +1771,7 @@ function yrFlower(x,d,cx,cy,q){ const top=Math.max(25,...d.m.map(v=>Math.abs(v||
     if(on){ x.globalAlpha=Math.min(1,p*5); x.shadowColor="rgba(10,0,8,.6)"; x.shadowBlur=16; yrPetal(x,r); const g=x.createLinearGradient(0,-r,0,-112);
       (up?["#ffd79a","#ff7f86","#c21f5c"]:["#a9b6ff","#6a72ea","#37308f"]).forEach((c,j)=>g.addColorStop([0,.45,1][j],c)); x.fillStyle=g; x.fill(); x.shadowColor="transparent"; x.lineWidth=2.5; x.strokeStyle=up?"rgba(255,240,215,.6)":"rgba(220,226,255,.5)"; x.stroke(); }
     x.restore();
-    const s=Math.sin(a), c=Math.cos(a), lr=r+56, xx=cx+s*(lr+s*s*(Math.abs(c)>.1?30:20)), X=Math.max(84,Math.min(996,xx)), Y=cy-c*lr, al=x.globalAlpha;
+    const s=Math.sin(a), c=Math.cos(a), lr=r+54+Math.abs(s*c)*26, xx=cx+s*(lr+s*s*(Math.abs(c)>.1?30:20)), X=Math.max(84,Math.min(996,xx)), Y=cy-c*lr, al=x.globalAlpha;
     yrTxt(x,M[i],600,33,X,Y-4,on?"#f3d3df":"rgba(243,211,223,.5)"); if(v==null) yrTxt(x,"–",700,34,X,Y+32,"rgba(243,211,223,.45)");
     else if(p>0){ x.globalAlpha=Math.min(1,p*3); yrTxt(x,yrP(v),800,v===B||v===Wo?45:39,X,Y+(v===B||v===Wo?40:36),up?"#ffc29a":"#b3bdff"); x.globalAlpha=al; } });
   x.beginPath(); x.arc(cx,cy,122,0,7); x.fillStyle="#1c0516"; x.fill(); x.lineWidth=4; x.strokeStyle="#ffd98a"; x.stroke();
@@ -1779,23 +1785,24 @@ function yrOpen(){ cancelAnimationFrame(yrAnim); if(matchMedia("(prefers-reduced
 function yrBW(d){ const M=t("yrMon"), v=d.m.map((x,i)=>[x,i]).filter(x=>x[0]!=null), b=v.reduce((a,c)=>c[0]>a[0]?c:a), w=v.reduce((a,c)=>c[0]<a[0]?c:a); return t("yrBW")(`${M[b[1]]} ${yrP(b[0])}`,`${M[w[1]]} ${yrP(w[0])}`); }
 const yrCnt=d=>{ const v=d.m.filter(x=>x!=null), u=v.filter(x=>x>0).length; return t("yrCount")(u,v.length-u); };
 function drawYearCard(){ if(!yr.d) return; const c=$("card-year"), x=c.getContext("2d"), d=yr.d; yrBg(x,1080,1350,540,690);
-  yrTxt(x,t("yrHs")(yr.sym,YR),800,66,540,118,"#fff",960); yrLegend(x,540,180); yrFlower(x,d,540,690,12);
+  yrTxt(x,t("yrHs")(yr.sym,yr.y),800,66,540,118,"#fff",960); yrLegend(x,540,180); yrFlower(x,d,540,690,12);
   yrTxt(x,yrCnt(d),800,42,540,1228,"#fff",960); x.font=yrFont(600,34); const w=x.measureText("rosesignals.app").width; if(LOGO.complete&&LOGO.naturalWidth) x.drawImage(LOGO,540-w/2-38,1262,60,60);
   x.fillStyle="#f3d3df"; x.textAlign="left"; x.fillText("rosesignals.app",540-w/2+34,1304); }
 function renderYear(){ const jan=new Date().getUTCMonth()<2;
   $("yrStrip").innerHTML=jan?lrow("rose",t("yrH")(YR),t("yrStripS"),'data-go="year"'):"";
-  if(st.tab!=="year") return; $("yrH").textContent=yr.d?t("yrHs")(st.yrSym,YR):t("yrH")(YR); $("yrSearch").placeholder=t("wiSearchPh");
+  if(st.tab!=="year") return; $("yrH").textContent=t("yrHs")(st.yrSym,yrY); $("yrSearch").placeholder=t("wiSearchPh");
   const L=[...new Set([st.yrSym,...mapMineList().filter(s=>/^[A-Z0-9]{2,10}$/.test(s)).slice(0,5),"BTC","ETH","SOL","XRP","BNB","DOGE"])].slice(0,9);
   $("yrCoins").innerHTML=L.map(s=>`<button class="chip ${s===st.yrSym?"on":""}" data-yc="${s}">${s}</button>`).join("");
+  $("yrYears").innerHTML=Array.from({length:YR-YR0+1},(_,i)=>YR-i).map(y=>`<button class="chip ${y===yrY?"on":""}" data-yy="${y}">${y}</button>`).join(""); { const w=$("yrYears"), e=w.querySelector(".on"); if(e) w.scrollLeft=Math.max(0,e.offsetLeft-w.offsetLeft-w.clientWidth/2+e.offsetWidth/2); }
   const box=$("yrBody"), d=yr.d; if(yr.busy){ box.innerHTML=`<div class="empty">${t("loading")}</div>`; return; }
-  if(yr.err){ box.innerHTML=`<div class="empty">${t("yrErr")(st.yrSym)}<br><button class="ghost" data-yretry="1" style="margin-top:12px">${t("yrRetry")}</button></div>`; return; }
+  if(yr.err){ box.innerHTML=`<div class="empty">${t("yrErr")(st.yrSym,yrY)}<br><button class="ghost" data-yretry="1" style="margin-top:12px">${t("yrRetry")}</button></div>`; return; }
   if(!d){ box.innerHTML=""; return; } const ch=yrChar(d);
-  box.innerHTML=`<canvas id="yrCv" width="1080" height="1080" role="img" aria-label="${t("yrHs")(yr.sym,YR)}"></canvas><div class="yrres"><b>${yrCnt(d)}</b><div class="small">${yrBW(d)}</div>${ch?`<span class="yrtag">${t("yrChL")(t("yrCh")[ch],YR)}</span>`:""}${d.full?"":`<div class="small">${t("yrPart")}</div>`}</div>
+  box.innerHTML=`<canvas id="yrCv" width="1080" height="1080" role="img" aria-label="${t("yrHs")(yr.sym,yr.y)}"></canvas><div class="yrres"><b>${yrCnt(d)}</b><div class="small">${yrBW(d)}</div>${ch?`<span class="yrtag">${t("yrChL")(t("yrCh")[ch],yr.y)}</span>`:""}${d.full?"":`<div class="small">${t("yrPart")}</div>`}</div>
    <a class="cta" data-link="app_year_${yr.sym}" href="${botLink("app_year_"+yr.sym)}">${t("yrCta")(yr.sym)}</a><button class="ghost" data-share="year">${t("shareImg")}</button><div class="mnote">${t("yrNote")}</div>`;
   yrDraw(12); }
-async function loadYear(force){ const s=st.yrSym; if(yr.sym===s&&yr.d&&!force) { yrOpen(); return; } if(yr.busy&&yr.sym===s) return;
-  yr={sym:s,d:null,err:false,busy:true}; $("card-year").style.display=""; renderYear(); let d=null; try{ d=await yrData(s); }catch(e){} if(yr.sym!==s) return;
-  yr={sym:s,d,err:!d,busy:false}; gc((d?"year/":"year-miss/")+s); renderYear(); if(d){ try{ await Promise.all([document.fonts.load("800 40px Geologica"),document.fonts.load("600 30px Geologica")]); }catch(e){} if(yr.d===d&&st.tab==="year") yrOpen(); } }
+async function loadYear(force){ const s=st.yrSym, y=yrY, same=()=>yr.sym===s&&yr.y===y; if(same()&&yr.d&&!force) { yrOpen(); return; } if(yr.busy&&same()) return;
+  yr={sym:s,y,d:null,err:false,busy:true}; $("card-year").style.display=""; renderYear(); let d=null; try{ d=await yrData(s,y); }catch(e){} if(!same()) return;
+  yr={sym:s,y,d,err:!d,busy:false}; gc((d?"year/":"year-miss/")+s+(y===YR?"":"-"+y)); renderYear(); if(d){ try{ await Promise.all([document.fonts.load("800 40px Geologica"),document.fonts.load("600 30px Geologica")]); }catch(e){} if(yr.d===d&&st.tab==="year") yrOpen(); } }
 function pickYear(s){ st.yrSym=s; save(); haptic(); loadYear(); }
 
 /* ═══════════ Изглед ═══════════ */
@@ -1918,6 +1925,7 @@ document.addEventListener("click",e=>{
   else if(d.wpick){ WI_EXTRA[d.wpick]=d.wid; st.coin=d.wpick; $("wiSearch").value=""; $("wiSugg").innerHTML=""; save(); render(); haptic(); gc("whatif-any/"+d.wpick); }
   else if(d.cpick){ WI_EXTRA[d.cpick]=d.wid; $("cmpSearch").value=""; $("cmpSugg").innerHTML=""; pickCmp(d.cpick); }
   else if(d.ypick||d.yc){ if(d.wid) WI_EXTRA[d.ypick]=d.wid; $("yrSearch").value=""; $("yrSugg").innerHTML=""; pickYear(d.ypick||d.yc); }
+  else if(d.yy){ yrY=+d.yy; haptic(); loadYear(); }
   else if(d.yretry) loadYear(true);
   else if(d.cmp) pickCmp(d.cmp);
   else if(d.coin){ st.coin=d.coin; save(); render(); }
