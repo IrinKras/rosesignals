@@ -123,7 +123,7 @@
   .skel{opacity:.35}
   footer{color:#8a7a8e;font-size:11.5px;text-align:center;margin-top:20px;line-height:1.6}
   .a2badge{display:block;width:171px;margin:16px auto 6px} .a2badge[hidden]{display:none} .a2badge img{display:block;width:171px;height:58px}
-  .privlink{text-align:center;margin:6px 0 4px}.privlink a{color:#8a7a8e;font-size:11.5px}
+  .privlink{text-align:center;margin:6px 0 4px}.privlink a{color:#8a7a8e;font-size:11.5px} .privlink.mail a{display:inline-block;padding:8px 12px;font-size:13px;color:var(--muted)}
   .tgbar{display:none;text-align:center;margin:4px 0 12px}
   .tgbar a{color:var(--rose2);font-weight:700;font-size:13.5px;text-decoration:none}
   /* ═══ v31: вход за хора от реклама (?from=fb|ig|tt|x) ═══ */
@@ -619,6 +619,7 @@
   <footer data-t="foot">Prices: CoinGecko, Coinbase and Binance. Information and tools, not financial advice. The decision is yours.</footer>
   <a class="a2badge" id="a2badge" hidden href="https://alternativeto.net/software/rose-signals/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener"></a>
   <div class="privlink"><a href="privacy.html" data-t="privLink">Privacy</a></div>
+  <div class="privlink mail"><a href="mailto:hello@rosesignals.app" id="mailLink">✉️ hello@rosesignals.app</a></div>
 </div>
 
 <div class="stick" id="stick"><a class="bigcta" data-ad="1" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg><span data-t="adCta">Open the free bot</span></a></div>
@@ -628,7 +629,7 @@
 const T={
  en:{yrH:y=>`Any coin's ${y} in 12 petals`,yrHs:(s,y)=>`${s}'s ${y} in 12 petals`,yrSub:"Each petal is one month. Warm = up, blue = down, longer = bigger move.",yrStripS:(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?"Pick a coin and a year":"Pick any coin and see its year. No sign-up.",
   yrMon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],yrUp:"up",yrDn:"down",yrLong:"longer = bigger move",yrBecame:"$100 became",yrFrom:m=>`$100 since ${m}`,yrTot:p=>!p?"no change":p>0?`up ${p}%`:`down ${-p}%`,
-  yrCount:(u,d)=>`${u} ${u===1?"month":"months"} up, ${d} down`,yrBW:(b,w)=>`Best: ${b} · Worst: ${w}`,yrPart:"Empty petals: no price data for those months.",yrRetry:"↻ Try again",yrCap:"This is the image you share 👇",
+  yrCount:(u,d)=>`${u} ${u===1?"month":"months"} up, ${d} down`,yrBW:(b,w)=>`Best: ${b} · Worst: ${w}`,yrPart:"Empty petals: no price data for those months.",mailCopied:"✓ Email copied",yrRetry:"↻ Try again",yrCap:"This is the image you share 👇",
   yrCh:{wild:"Wild",calm:"Calm",late:"Late bloomer",early:"Early bloomer",sunny:"Sunny",cold:"Wintry",moody:"Moody"},yrChL:(c,y)=>`${y} character: ${c}`,
   yrCta:s=>`🌹 Make my Rose Plan for ${s}`,yrErr:(s,y)=>`No prices for ${s} in ${y}. The coin may not have been trading yet. Pick another year, or try again.`,yrNote:"Month-end prices in dollars (UTC). The past doesn't guarantee the future.",shareYear:(s,y)=>`${s}'s ${y} in 12 petals 🌹 See your coin's year:`,
   tRose:"Rose",tAlarms:"Alarms",tTools:"Tools",back:"Back",roseH:"Your rose",roseHint:"Each petal is a coin. Long petal = the price rose fast. Tap a coin for details.",
@@ -702,7 +703,7 @@ const T={
   mineCta:"🔔 Price alarms for these coins in the bot",homeBtn:"📲 Add to home screen",homeAdded:"✅ On your home screen",rsiNA:"RSI —"},
  bg:{yrH:y=>`${y} на всяка монета в 12 листенца`,yrHs:(s,y)=>`${y} на ${s} в 12 листенца`,yrSub:"Всяко листенце е един месец. Топло = нагоре, синьо = надолу, по-дълго = по-голямо движение.",yrStripS:(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?"Избери монета и година":"Избери монета и виж годината ѝ. Без регистрация.",
   yrMon:["яну","фев","мар","апр","май","юни","юли","авг","сеп","окт","ное","дек"],yrUp:"нагоре",yrDn:"надолу",yrLong:"по-дълго = по-голямо",yrBecame:"100 $ станаха",yrFrom:m=>`100 $ от ${m}`,yrTot:p=>!p?"без промяна":p>0?`нагоре с ${p}%`:`надолу с ${-p}%`,
-  yrCount:(u,d)=>`${u} ${u===1?"месец":"месеца"} нагоре, ${d} надолу`,yrBW:(b,w)=>`Най-силен: ${b} · Най-слаб: ${w}`,yrPart:"Празни листенца: няма цени за тези месеци.",yrRetry:"↻ Опитай пак",yrCap:"Това е картинката, която споделяш 👇",
+  yrCount:(u,d)=>`${u} ${u===1?"месец":"месеца"} нагоре, ${d} надолу`,yrBW:(b,w)=>`Най-силен: ${b} · Най-слаб: ${w}`,yrPart:"Празни листенца: няма цени за тези месеци.",mailCopied:"✓ Имейлът е копиран",yrRetry:"↻ Опитай пак",yrCap:"Това е картинката, която споделяш 👇",
   yrCh:{wild:"Дива",calm:"Спокойна",late:"Късно цъфтяща",early:"Ранно цъфтяща",sunny:"Слънчева",cold:"Зимна",moody:"Капризна"},yrChL:(c,y)=>`Характер за ${y}: ${c}`,
   yrCta:s=>`🌹 Направи си Rose Plan за ${s}`,yrErr:(s,y)=>`Няма цени на ${s} за ${y}. Може монетата още да не се е търгувала. Избери друга година или опитай пак.`,yrNote:"Цени в края на месеца, в долари (UTC). Миналото не гарантира бъдещето.",shareYear:(s,y)=>`${y} на ${s} в 12 листенца 🌹 Виж годината на твоята монета:`,
   tRose:"Роза",tAlarms:"Аларми",tTools:"Инструменти",back:"Назад",roseH:"Твоята роза",roseHint:"Всяко листенце е монета. Дълго листенце = цената се качи бързо. Докосни монета за подробности.",
@@ -1973,6 +1974,10 @@ document.querySelector(".privlink a").addEventListener("click",e=>{
   const u=new URL("privacy.html?lang="+st.lang,location.href).href;
   if(inTg&&tg.openLink){ e.preventDefault(); tg.openLink(u); } else e.currentTarget.href=u;
 });
+
+$("mailLink").addEventListener("click",e=>{ try{ gc("mail"); }catch(_){}
+  if(!inTg) return; e.preventDefault(); const a=e.currentTarget, done=()=>{ a.textContent=t("mailCopied"); setTimeout(()=>{ a.textContent="✉️ hello@rosesignals.app"; },2500); };
+  try{ navigator.clipboard.writeText("hello@rosesignals.app").then(done,()=>{}); }catch(_){} });
 
 /* v40: инсталиране като приложение (PWA) — само в браузъра, не в Telegram */
 if(!inTg&&"serviceWorker" in navigator&&location.protocol==="https:") addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
